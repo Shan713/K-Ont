@@ -1,0 +1,17 @@
+<section id="k-rows">
+<p class="eyebrow">K-Ont · training</p>
+<h2>Training rows and the two losses</h2>
+<div class="row" style="gap:40px;">
+<div class="col" style="flex:1;">
+<table>
+<tr><th style="width:28%">Row</th><th style="width:72%">Example</th></tr>
+<tr><td>Type</td><td>V(LiFePO4) ⊑ “substance”, negative “crystal structure”</td></tr>
+<tr><td>Hard type</td><td>same, negative = a crystal from the same chemical system</td></tr>
+<tr><td>Relation</td><td>V(LiFePO4), “has structure”, V(its crystal)</td></tr>
+</table>
+</div>
+<div class="fig" style="padding:8px;"><img src="/_blob/80d15f17c93aa1ee51b1883ebb88d103" alt="Left disk: the material must be nearer its class than the negative class. Right disk: the class sits on a smaller circle than the material, nearer the centre." style="width:800px; height:335px;"></div>
+</div>
+<div class="eq">contrastive = max(0, d(child, parent) − d(child, negative) + 3.0)<br>centripetal = max(0, d0(parent) − d0(child) + 0.5)<br>score(x ⊑ y) = −[ d(x, y) + λ·(d0(y) − d0(x)) ],   λ = 0 in the release run</div>
+<aside>Release run: 62,355 type rows (3,982 of them with a hard crystal negative, one per material) and 5,740 relation rows; after merging with OnT’s class rows the trainer reads 73,317 and 6,043. Contrastive: the material must be nearer its class than a wrong class, by a margin of 3. Centripetal: the class must be nearer the centre than the material, by 0.5, so individuals end up as leaves. λ was picked on validation and came out as zero, so the score is just minus the distance.</aside>
+</section>

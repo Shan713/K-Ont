@@ -1,0 +1,431 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+<owl:Ontology rdf:about="http://dl-learner.org/carcinogenesis"/>
+<owl:ObjectProperty rdf:about="http://dl-learner.org/carcinogenesis#hasAtom"><rdfs:label xml:lang="en">has atom</rdfs:label></owl:ObjectProperty>
+<owl:ObjectProperty rdf:about="http://dl-learner.org/carcinogenesis#hasBond"><rdfs:label xml:lang="en">has bond</rdfs:label></owl:ObjectProperty>
+<owl:ObjectProperty rdf:about="http://dl-learner.org/carcinogenesis#hasStructure"><rdfs:label xml:lang="en">has structure</rdfs:label></owl:ObjectProperty>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Alcohol"><rdfs:label xml:lang="en">alcohol</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Alkyl_halide"><rdfs:label xml:lang="en">alkyl halide</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Halide"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Amine"><rdfs:label xml:lang="en">amine</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Amino"><rdfs:label xml:lang="en">amino</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Ar_halide"><rdfs:label xml:lang="en">ar halide</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Halide"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Arsenic"><rdfs:label xml:lang="en">arsenic</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Arsenic-101"><rdfs:label xml:lang="en">arsenic 101</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Arsenic"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Atom"><rdfs:label xml:lang="en">atom</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Barium"><rdfs:label xml:lang="en">barium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Barium-115"><rdfs:label xml:lang="en">barium 115</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Barium"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Bond"><rdfs:label xml:lang="en">bond</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Bond-1"><rdfs:label xml:lang="en">bond 1</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Bond"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Bond-2"><rdfs:label xml:lang="en">bond 2</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Bond"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Bond-3"><rdfs:label xml:lang="en">bond 3</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Bond"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Bond-7"><rdfs:label xml:lang="en">bond 7</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Bond"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Bromine"><rdfs:label xml:lang="en">bromine</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Bromine-94"><rdfs:label xml:lang="en">bromine 94</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Bromine"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Calcium"><rdfs:label xml:lang="en">calcium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Calcium-84"><rdfs:label xml:lang="en">calcium 84</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Calcium"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon"><rdfs:label xml:lang="en">carbon</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-10"><rdfs:label xml:lang="en">carbon 10</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-14"><rdfs:label xml:lang="en">carbon 14</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-15"><rdfs:label xml:lang="en">carbon 15</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-16"><rdfs:label xml:lang="en">carbon 16</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-17"><rdfs:label xml:lang="en">carbon 17</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-19"><rdfs:label xml:lang="en">carbon 19</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-191"><rdfs:label xml:lang="en">carbon 191</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-192"><rdfs:label xml:lang="en">carbon 192</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-193"><rdfs:label xml:lang="en">carbon 193</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-21"><rdfs:label xml:lang="en">carbon 21</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-22"><rdfs:label xml:lang="en">carbon 22</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-232"><rdfs:label xml:lang="en">carbon 232</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-26"><rdfs:label xml:lang="en">carbon 26</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-27"><rdfs:label xml:lang="en">carbon 27</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Carbon-29"><rdfs:label xml:lang="en">carbon 29</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Carbon"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Chlorine"><rdfs:label xml:lang="en">chlorine</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Chlorine-93"><rdfs:label xml:lang="en">chlorine 93</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Chlorine"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Compound"><rdfs:label xml:lang="en">compound</rdfs:label>
+  <rdfs:subClassOf><owl:Restriction><owl:onProperty rdf:resource="http://dl-learner.org/carcinogenesis#hasAtom"/><owl:someValuesFrom rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/></owl:Restriction></rdfs:subClassOf>
+  <rdfs:subClassOf><owl:Restriction><owl:onProperty rdf:resource="http://dl-learner.org/carcinogenesis#hasBond"/><owl:someValuesFrom rdf:resource="http://dl-learner.org/carcinogenesis#Bond"/></owl:Restriction></rdfs:subClassOf>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Copper"><rdfs:label xml:lang="en">copper</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Copper-96"><rdfs:label xml:lang="en">copper 96</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Copper"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Cyanate"><rdfs:label xml:lang="en">cyanate</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di"><rdfs:label xml:lang="en">di</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di10"><rdfs:label xml:lang="en">di 10</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di227"><rdfs:label xml:lang="en">di 227</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di23"><rdfs:label xml:lang="en">di 23</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di232"><rdfs:label xml:lang="en">di 232</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di260"><rdfs:label xml:lang="en">di 260</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di281"><rdfs:label xml:lang="en">di 281</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di48"><rdfs:label xml:lang="en">di 48</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di51"><rdfs:label xml:lang="en">di 51</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di64"><rdfs:label xml:lang="en">di 64</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di66"><rdfs:label xml:lang="en">di 66</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di67a"><rdfs:label xml:lang="en">di 67 a</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Di8"><rdfs:label xml:lang="en">di 8</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Di"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Ester"><rdfs:label xml:lang="en">ester</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Ether"><rdfs:label xml:lang="en">ether</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Ethoxy"><rdfs:label xml:lang="en">ethoxy</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Five_ring"><rdfs:label xml:lang="en">five ring</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Ring"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Fluorine"><rdfs:label xml:lang="en">fluorine</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Fluorine-92"><rdfs:label xml:lang="en">fluorine 92</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Fluorine"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Gallium"><rdfs:label xml:lang="en">gallium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Halide"><rdfs:label xml:lang="en">halide</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Halide10"><rdfs:label xml:lang="en">halide 10</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Halide"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Hydrogen"><rdfs:label xml:lang="en">hydrogen</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Hydrogen-1"><rdfs:label xml:lang="en">hydrogen 1</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Hydrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Hydrogen-2"><rdfs:label xml:lang="en">hydrogen 2</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Hydrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Hydrogen-3"><rdfs:label xml:lang="en">hydrogen 3</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Hydrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Hydrogen-8"><rdfs:label xml:lang="en">hydrogen 8</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Hydrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Imine"><rdfs:label xml:lang="en">imine</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Iodine"><rdfs:label xml:lang="en">iodine</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Iodine-95"><rdfs:label xml:lang="en">iodine 95</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Iodine"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Ketone"><rdfs:label xml:lang="en">ketone</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Krypton"><rdfs:label xml:lang="en">krypton</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Krypton-83"><rdfs:label xml:lang="en">krypton 83</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Krypton"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Lead"><rdfs:label xml:lang="en">lead</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Lead-121"><rdfs:label xml:lang="en">lead 121</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Lead"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Manganese"><rdfs:label xml:lang="en">manganese</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Manganese-85"><rdfs:label xml:lang="en">manganese 85</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Manganese"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Mercury"><rdfs:label xml:lang="en">mercury</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Mercury-120"><rdfs:label xml:lang="en">mercury 120</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Mercury"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Methanol"><rdfs:label xml:lang="en">methanol</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Methoxy"><rdfs:label xml:lang="en">methoxy</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Methyl"><rdfs:label xml:lang="en">methyl</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Molybdenum"><rdfs:label xml:lang="en">molybdenum</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitro"><rdfs:label xml:lang="en">nitro</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen"><rdfs:label xml:lang="en">nitrogen</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-31"><rdfs:label xml:lang="en">nitrogen 31</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-32"><rdfs:label xml:lang="en">nitrogen 32</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-33"><rdfs:label xml:lang="en">nitrogen 33</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-34"><rdfs:label xml:lang="en">nitrogen 34</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-35"><rdfs:label xml:lang="en">nitrogen 35</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-36"><rdfs:label xml:lang="en">nitrogen 36</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-37"><rdfs:label xml:lang="en">nitrogen 37</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-38"><rdfs:label xml:lang="en">nitrogen 38</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Nitrogen-499"><rdfs:label xml:lang="en">nitrogen 499</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Nitrogen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Non_ar_5c_ring"><rdfs:label xml:lang="en">non ar 5 c ring</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Ring"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Non_ar_6c_ring"><rdfs:label xml:lang="en">non ar 6 c ring</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Ring"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Non_ar_hetero_5_ring"><rdfs:label xml:lang="en">non ar hetero 5 ring</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Ring"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Non_ar_hetero_6_ring"><rdfs:label xml:lang="en">non ar hetero 6 ring</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Ring"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen"><rdfs:label xml:lang="en">oxygen</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-40"><rdfs:label xml:lang="en">oxygen 40</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-41"><rdfs:label xml:lang="en">oxygen 41</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-42"><rdfs:label xml:lang="en">oxygen 42</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-45"><rdfs:label xml:lang="en">oxygen 45</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-49"><rdfs:label xml:lang="en">oxygen 49</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-50"><rdfs:label xml:lang="en">oxygen 50</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-51"><rdfs:label xml:lang="en">oxygen 51</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-52"><rdfs:label xml:lang="en">oxygen 52</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Oxygen-53"><rdfs:label xml:lang="en">oxygen 53</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Oxygen"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Phenol"><rdfs:label xml:lang="en">phenol</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Phosphorus"><rdfs:label xml:lang="en">phosphorus</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Phosphorus-60"><rdfs:label xml:lang="en">phosphorus 60</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Phosphorus"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Phosphorus-61"><rdfs:label xml:lang="en">phosphorus 61</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Phosphorus"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Phosphorus-62"><rdfs:label xml:lang="en">phosphorus 62</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Phosphorus"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Ring"><rdfs:label xml:lang="en">ring</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Ring_size_4"><rdfs:label xml:lang="en">ring size 4</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Ring"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Selenium"><rdfs:label xml:lang="en">selenium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Selenium-102"><rdfs:label xml:lang="en">selenium 102</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Selenium"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Six_ring"><rdfs:label xml:lang="en">six ring</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Ring"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sodium"><rdfs:label xml:lang="en">sodium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sodium-81"><rdfs:label xml:lang="en">sodium 81</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sodium"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Structure"><rdfs:label xml:lang="en">structure</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfide"><rdfs:label xml:lang="en">sulfide</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfo"><rdfs:label xml:lang="en">sulfo</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Structure"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur"><rdfs:label xml:lang="en">sulfur</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-70"><rdfs:label xml:lang="en">sulfur 70</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-72"><rdfs:label xml:lang="en">sulfur 72</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-74"><rdfs:label xml:lang="en">sulfur 74</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-75"><rdfs:label xml:lang="en">sulfur 75</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-76"><rdfs:label xml:lang="en">sulfur 76</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-77"><rdfs:label xml:lang="en">sulfur 77</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-78"><rdfs:label xml:lang="en">sulfur 78</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Sulfur-79"><rdfs:label xml:lang="en">sulfur 79</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Sulfur"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Tellurium"><rdfs:label xml:lang="en">tellurium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Tellurium-129"><rdfs:label xml:lang="en">tellurium 129</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Tellurium"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Tin"><rdfs:label xml:lang="en">tin</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Tin-113"><rdfs:label xml:lang="en">tin 113</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Tin"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Titanium"><rdfs:label xml:lang="en">titanium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Titanium-134"><rdfs:label xml:lang="en">titanium 134</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Titanium"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Vanadium"><rdfs:label xml:lang="en">vanadium</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Zinc"><rdfs:label xml:lang="en">zinc</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Atom"/>
+</owl:Class>
+<owl:Class rdf:about="http://dl-learner.org/carcinogenesis#Zinc-87"><rdfs:label xml:lang="en">zinc 87</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://dl-learner.org/carcinogenesis#Zinc"/>
+</owl:Class>
+</rdf:RDF>

@@ -1,0 +1,37 @@
+{
+ "model": "Hui97/OnT-MiniLM-L12-galen",
+ "ontology": "GALEN",
+ "curvature": 0.0026041900273412466,
+ "concepts_in_hierarchy": 26365,
+ "subclass_axioms": 31059,
+ "child_farther_pct": 92.0,
+ "spearman_depth_vs_d0": 0.156,
+ "median_d0_by_depth": {
+  "0": 13.65,
+  "1": 14.48,
+  "2": 14.33,
+  "3": 14.21,
+  "4": 14.25,
+  "5": 13.65,
+  "6": 13.37,
+  "7": 13.28,
+  "8": 14.44,
+  "9": 14.71,
+  "10": 14.18
+ },
+ "d0_range": [
+  9.49,
+  16.46
+ ],
+ "map": {
+  "branches": [
+   "generic internal structure",
+   "pathological body structure",
+   "blood vessel",
+   "body region",
+   "artery"
+  ],
+  "points": 832,
+  "sammon_stress": 0.2219
+ }
+}

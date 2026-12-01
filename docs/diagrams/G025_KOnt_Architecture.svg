@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2010" height="1290" viewBox="0 0 2010 1290" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="2010" height="1290" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F">K-Ont architecture</text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563">Ontology Transformer (OnT) extended to knowledge-graph individuals: one shared encoder places classes and materials in a Poincaré ball</text>
+<rect x="30" y="100" width="1950" height="130" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="44.0" y="121.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">INPUTS</text>
+<rect x="30" y="250" width="1950" height="300" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="44.0" y="271.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">TRAINING-DATA CONSTRUCTION</text>
+<rect x="30" y="570" width="1950" height="230" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="44.0" y="591.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">MODEL — ONE SET OF WEIGHTS FOR CLASSES, INDIVIDUALS AND RELATIONS</text>
+<rect x="30" y="820" width="1950" height="150" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="44.0" y="841.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">TRAINING OBJECTIVE</text>
+<rect x="30" y="990" width="1950" height="260" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="44.0" y="1011.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">SCORING AND OUTPUTS</text>
+<polyline points="185.0,205 185.0,290" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="815.0,205 815.0,420 185.0,420 185.0,450" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="310,325.0 375,325.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="310,485.0 375,485.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="625,485.0 690,485.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="940,485.0 1005,485.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="625,325.0 1445.0,325 1445.0,370" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1255,485.0 1445.0,485 1445.0,440" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="310,645.0 375,645.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="625,645.0 690,645.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="940,645.0 1005,645.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="310,747.0 375,747.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="625,747.0 690,747.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1570,405.0 1695,405 1695,560 185.0,560 185.0,610" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1663.6" y="472" width="62.9" height="15" fill="white"/>
+<text x="1666.6" y="482.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">training rows</text>
+<polyline points="1570,170.0 1745,170 1745,600 500.0,600 500.0,610" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,5" marker-end="url(#a)"/>
+<rect x="1711.9" y="252" width="66.2" height="15" fill="white"/>
+<text x="1714.9" y="262.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">initial weights</text>
+<polyline points="1130.0,680 1130.0,858" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1114.3" y="761.0" width="31.4" height="15" fill="white"/>
+<text x="1117.3" y="771.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">x, p, n</text>
+<polyline points="815.0,782 815.0,858" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="798.8" y="812.0" width="32.5" height="15" fill="white"/>
+<text x="801.8" y="822.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">R_θ(y)</text>
+<polyline points="185.0,928 185.0,945" fill="none" stroke="#475569" stroke-width="1.6"/>
+<polyline points="500.0,928 500.0,945" fill="none" stroke="#475569" stroke-width="1.6"/>
+<polyline points="815.0,928 815.0,945" fill="none" stroke="#475569" stroke-width="1.6"/>
+<polyline points="1130.0,928 1130.0,945" fill="none" stroke="#475569" stroke-width="1.6"/>
+<polyline points="185.0,945 1445.0,945 1445.0,928" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1570,893.0 1665,893 1665,1012 1445.0,1012 1445.0,1028" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1628.2" y="947" width="73.6" height="15" fill="white"/>
+<text x="1631.2" y="957.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">trained encoder</text>
+<polyline points="1445.0,1098 1445.0,1116" fill="none" stroke="#475569" stroke-width="1.6"/>
+<polyline points="185.0,1116 1445.0,1116" fill="none" stroke="#475569" stroke-width="1.6"/>
+<polyline points="185.0,1116 185.0,1098" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="500.0,1116 500.0,1098" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="815.0,1116 815.0,1098" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1130.0,1116 1130.0,1098" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1445.0,1116 1445.0,1150" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1570,1185.0 1635,1185.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="500.0,1116 500.0,1132 342.5,1132 342.5,1150" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60" y="135" width="250" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="102.3" y="166.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">battGPT ontology (TBox)</text>
+<text x="95.7" y="185.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">32 classes · subclass and ∃ axioms</text>
+<rect x="690" y="135" width="250" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="732.1" y="166.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Knowledge graph (ABox)</text>
+<text x="738.0" y="185.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">5,000 materials · 5.6 M triples</text>
+<rect x="1320" y="135" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="1367.9" y="166.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">OnT-MiniLM-L12-galen</text>
+<text x="1371.0" y="185.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">published OnT start weights</text>
+<rect x="60" y="290" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="117.3" y="321.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">DeepOnto verbaliser</text>
+<text x="139.3" y="340.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">axioms → English</text>
+<rect x="375" y="290" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="465.6" y="321.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">TBox rows</text>
+<text x="455.6" y="340.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">C ⊑ D,   C ⊑ ∃r.D</text>
+<rect x="60" y="450" width="250" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="162.0" y="481.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Extract</text>
+<text x="103.6" y="500.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">RDF → one record per material</text>
+<rect x="375" y="450" width="250" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="469.8" y="481.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Verbalise</text>
+<text x="439.5" y="500.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">“Label: value” sentence</text>
+<rect x="690" y="450" width="250" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="800.1" y="481.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Split</text>
+<text x="744.4" y="500.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">3,982 train · 1,018 held out</text>
+<rect x="1005" y="450" width="250" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="1079.4" y="481.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Individual rows</text>
+<text x="1089.3" y="500.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">x ⊑ C,   x ⊑ ∃r.y</text>
+<rect x="1320" y="370" width="250" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="1423.6" y="401.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Merge</text>
+<text x="1384.0" y="420.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">TBox rows fixed at 15%</text>
+<rect x="60" y="610" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="153.0" y="641.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Tokeniser</text>
+<text x="117.1" y="660.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">WordPiece · ≤ 256 tokens</text>
+<rect x="375" y="610" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="460.3" y="641.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">MiniLM-L12</text>
+<text x="451.6" y="660.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">12 layers · d = 384</text>
+<rect x="690" y="610" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="769.1" y="641.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Mean pooling</text>
+<text x="794.3" y="660.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">x ∈ ℝ³⁸⁴</text>
+<rect x="1005" y="610" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="1087.5" y="641.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Poincaré ball</text>
+<text x="1078.1" y="660.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">curvature c = 1/384</text>
+<rect x="60" y="712" width="250" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="137.5" y="743.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Relation name</text>
+<text x="135.4" y="762.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">e.g. “has structure”</text>
+<rect x="375" y="712" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="444.1" y="743.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Relation encoder</text>
+<text x="454.6" y="762.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">Linear 384 → 193</text>
+<rect x="690" y="712" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="772.7" y="743.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Rotation R_θ</text>
+<text x="779.6" y="762.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">point for ∃r.C</text>
+<rect x="60" y="858" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="137.1" y="889.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Clustering loss</text>
+<text x="113.5" y="908.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">child on its parent&#x27;s branch</text>
+<rect x="375" y="858" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="449.2" y="889.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Centripetal loss</text>
+<text x="435.8" y="908.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">parent nearer the centre</text>
+<rect x="690" y="858" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="770.1" y="889.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Existence loss</text>
+<text x="772.3" y="908.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">x close to R_θ(y)</text>
+<rect x="1005" y="858" width="250" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="1073.3" y="889.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">In-batch contrast</text>
+<text x="1044.9" y="908.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">another row&#x27;s target as negative</text>
+<rect x="1320" y="858" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="1413.8" y="889.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Total loss</text>
+<text x="1378.1" y="908.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">sum · 3 epochs · batch 32</text>
+<rect x="60" y="1028" width="250" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="162.2" y="1059.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Typing</text>
+<text x="145.7" y="1078.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">32 class names</text>
+<rect x="375" y="1028" width="250" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="446.8" y="1059.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Structure family</text>
+<text x="475.1" y="1078.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">9 families</text>
+<rect x="690" y="1028" width="250" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="776.1" y="1059.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Battery role</text>
+<text x="771.3" y="1078.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">cathode / anode</text>
+<rect x="1005" y="1028" width="250" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="1091.4" y="1059.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Own crystal</text>
+<text x="1070.2" y="1078.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">1,018 held-out crystals</text>
+<rect x="1320" y="1028" width="250" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="1381.9" y="1059.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Subsumption score</text>
+<text x="1383.6" y="1078.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">−[d(x,C) + λ(‖C‖ − ‖x‖)]</text>
+<rect x="60" y="1150" width="565" height="70" rx="1" fill="#F3EDE2" stroke="#B48A4A" stroke-width="1.3"/>
+<text x="276.4" y="1181.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Held-out evaluation</text>
+<text x="223.2" y="1200.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">untrained OnT scored on the same sentences</text>
+<rect x="1320" y="1150" width="250" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="1383.4" y="1181.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Retrieval fine-tune</text>
+<text x="1352.8" y="1200.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">“has the framework of” + retention</text>
+<rect x="1635" y="1150" width="250" height="70" rx="1" fill="#E1EEE6" stroke="#2F6B45" stroke-width="2.6"/>
+<text x="1710.2" y="1181.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">K-Ont retriever</text>
+<text x="1699.3" y="1200.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">→ template generation</text>
+<rect x="60" y="1262" width="26" height="16" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="94.0" y="1274.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">OnT component (unchanged)</text>
+<rect x="293.0" y="1262" width="26" height="16" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="327.0" y="1274.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">Added in K-Ont</text>
+<rect x="453.4" y="1262" width="26" height="16" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="487.4" y="1274.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">Data</text>
+<rect x="547.8" y="1262" width="26" height="16" rx="1" fill="#F3EDE2" stroke="#B48A4A" stroke-width="1.3"/>
+<text x="581.8" y="1274.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">Evaluation</text>
+<rect x="681.8" y="1262" width="26" height="16" rx="1" fill="#E1EEE6" stroke="#2F6B45" stroke-width="2.6"/>
+<text x="715.8" y="1274.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">Output used downstream</text>
+</svg>

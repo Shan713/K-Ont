@@ -270,7 +270,7 @@ def main():
         pick = {"C": np.arange(len(classes)), "E": np.arange(len(els)),
                 "X": np.array([i for i, x in enumerate(crys) if fam_of[x]]),
                 "M": np.array(sorted([i for i, m in enumerate(mats) if role_of[m]] +
-                                     rs.choice([i for i, m in enumerate(mats) if not role_of[m]], 600, replace=False).tolist()))}
+                                     rs.choice([i for i, m in enumerate(mats) if not role_of[m]], min(600, sum(1 for m in mats if not role_of[m])), replace=False).tolist()))}
         full = {"C": C, "E": E, "X": X, "M": M}
         P = torch.cat([full[k][pick[k]] for k in "CEXM"])
         Dt = pdist(P, P)

@@ -1,0 +1,22 @@
+<section id="b2-store">
+<p class="eyebrow">Box2EL · what it stores</p>
+<h2>Every class, individual and role owns its own learned numbers</h2>
+<div class="row">
+<div class="col" style="flex:1.25;">
+<table>
+<tr><th style="width:24%">Item</th><th style="width:46%">Geometry</th><th style="width:30%">Numbers (n dims)</th></tr>
+<tr><td>Class C</td><td>Box: lower and upper corner</td><td>2n</td></tr>
+<tr><td>Individual a</td><td>Point e_a = a box of zero size</td><td>n</td></tr>
+<tr><td>Class or individual</td><td>Bump: one learned arrow</td><td>n</td></tr>
+<tr><td>Role r</td><td>Head box + Tail box</td><td>4n</td></tr>
+</table>
+<p class="small">n is a setting tuned per dataset. OnT re-ran Box2EL with n = 200; our drawings use n = 2.</p>
+</div>
+<div class="col" style="flex:1;">
+<h3>“One row per individual”</h3>
+<div class="mono">row 0  mp-1   ( 1.0, 0.0 )<br>row 1  mp-2   ( 3.0, 1.0 )<br>row 2  cr-1   ( 7.0, 1.0 )<br>row 3  cr-2   ( 8.0, 3.0 )<br>row 4  mp-3   — no row —</div>
+<p class="small">An individual <b>is</b> its row number. Names and properties are never read. Our graph at n = 200: about 4 million numbers tied to specific IDs (points + bumps).</p>
+</div>
+</div>
+<aside>Box2EL is a lookup-table model. Points and bumps for 10,000 materials and crystals at n = 200 come to about 2 million numbers each. A new material, mp-3, has no row, so it cannot be placed without retraining.</aside>
+</section>

@@ -1,0 +1,10 @@
+<section id="b2-train">
+<p class="eyebrow">Box2EL · training</p>
+<h2>Pull true pairs in, push wrong pairs out</h2>
+<div class="fig"><img src="/_blob/ecb91f29b1bdea684d1fabfb45297d2a" alt="Left: a true pair’s bumped point starts 0.3 below the Head box and training moves the point, the partner’s bump and the box edge until it is inside. Right: a random wrong partner only 0.15 outside is pushed out until it is at least a margin delta outside." style="width:1240px; height:406px;"></div>
+<div class="grid2">
+<p class="small"><b>Positive axiom:</b> loss = how far the bumped point sits outside the box. One gradient step moves the point, the partner’s bump and the box edges together.</p>
+<p class="small"><b>Negative sampling:</b> for each true link, random wrong partners b′ are penalised until they are at least a margin δ outside.</p>
+</div>
+<aside>With many individuals, each individual’s arrow is reused in every one of its links, so it must send all its true partners in and keep the rest out. More individuals and links need a larger n to fit. The numbers on this figure are illustrative.</aside>
+</section>

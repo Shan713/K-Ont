@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+<owl:Ontology rdf:about="http://swrc.ontoware.org/ontology"/>
+<owl:ObjectProperty rdf:about="http://swrc.ontoware.org/ontology#publication"><rdfs:label xml:lang="en">has publication</rdfs:label></owl:ObjectProperty>
+<owl:ObjectProperty rdf:about="http://swrc.ontoware.org/ontology#isAbout"><rdfs:label xml:lang="en">is about</rdfs:label></owl:ObjectProperty>
+<owl:ObjectProperty rdf:about="http://swrc.ontoware.org/ontology#worksAtProject"><rdfs:label xml:lang="en">works at project</rdfs:label></owl:ObjectProperty>
+<owl:ObjectProperty rdf:about="http://swrc.ontoware.org/ontology#author"><rdfs:label xml:lang="en">author</rdfs:label></owl:ObjectProperty>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#AcademicStaff"><rdfs:label xml:lang="en">academic staff</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Employee"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#AdministrativeStaff"><rdfs:label xml:lang="en">administrative staff</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Employee"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Article"><rdfs:label xml:lang="en">article</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#AssistantProfessor"><rdfs:label xml:lang="en">assistant professor</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#FacultyMember"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#AssociateProfessor"><rdfs:label xml:lang="en">associate professor</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#FacultyMember"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Association"><rdfs:label xml:lang="en">association</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Organization"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Book"><rdfs:label xml:lang="en">book</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Booklet"><rdfs:label xml:lang="en">booklet</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Conference"><rdfs:label xml:lang="en">conference</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Event"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Department"><rdfs:label xml:lang="en">department</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Organization"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#DevelopmentProject"><rdfs:label xml:lang="en">development project</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Project"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Employee"><rdfs:label xml:lang="en">employee</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Person"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Enterprise"><rdfs:label xml:lang="en">enterprise</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Organization"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Event"><rdfs:label xml:lang="en">event</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Exhibition"><rdfs:label xml:lang="en">exhibition</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Event"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#FacultyMember"><rdfs:label xml:lang="en">faculty member</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#AcademicStaff"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#FullProfessor"><rdfs:label xml:lang="en">full professor</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#FacultyMember"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Graduate"><rdfs:label xml:lang="en">graduate</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Student"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#InBook"><rdfs:label xml:lang="en">in book</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#InCollection"><rdfs:label xml:lang="en">in collection</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#InProceedings"><rdfs:label xml:lang="en">in proceedings</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Institute"><rdfs:label xml:lang="en">institute</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Organization"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Lecture"><rdfs:label xml:lang="en">lecture</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Event"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Lecturer"><rdfs:label xml:lang="en">lecturer</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#AcademicStaff"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Manager"><rdfs:label xml:lang="en">manager</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Employee"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Manual"><rdfs:label xml:lang="en">manual</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#MasterThesis"><rdfs:label xml:lang="en">master thesis</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Thesis"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Meeting"><rdfs:label xml:lang="en">meeting</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Event"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Misc"><rdfs:label xml:lang="en">misc</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Organization"><rdfs:label xml:lang="en">organization</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Person"><rdfs:label xml:lang="en">person</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#PhDStudent"><rdfs:label xml:lang="en">ph d student</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Graduate"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#PhDThesis"><rdfs:label xml:lang="en">ph d thesis</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Thesis"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Proceedings"><rdfs:label xml:lang="en">proceedings</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Product"><rdfs:label xml:lang="en">product</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Project"><rdfs:label xml:lang="en">project</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#ProjectMeeting"><rdfs:label xml:lang="en">project meeting</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Meeting"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#ProjectReport"><rdfs:label xml:lang="en">project report</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Report"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Publication"><rdfs:label xml:lang="en">publication</rdfs:label>
+  <rdfs:subClassOf><owl:Restriction><owl:onProperty rdf:resource="http://swrc.ontoware.org/ontology#author"/><owl:someValuesFrom rdf:resource="http://swrc.ontoware.org/ontology#Person"/></owl:Restriction></rdfs:subClassOf>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Report"><rdfs:label xml:lang="en">report</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#ResearchGroup"><rdfs:label xml:lang="en">research group</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Organization"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#ResearchProject"><rdfs:label xml:lang="en">research project</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Project"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#ResearchTopic"><rdfs:label xml:lang="en">research topic</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Topic"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#SoftwareComponent"><rdfs:label xml:lang="en">software component</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Product"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#SoftwareProject"><rdfs:label xml:lang="en">software project</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#DevelopmentProject"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Student"><rdfs:label xml:lang="en">student</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Person"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#TechnicalReport"><rdfs:label xml:lang="en">technical report</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Report"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#TechnicalStaff"><rdfs:label xml:lang="en">technical staff</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Employee"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Thesis"><rdfs:label xml:lang="en">thesis</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Topic"><rdfs:label xml:lang="en">topic</rdfs:label>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Undergraduate"><rdfs:label xml:lang="en">undergraduate</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Student"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#University"><rdfs:label xml:lang="en">university</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Organization"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Unpublished"><rdfs:label xml:lang="en">unpublished</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Publication"/>
+</owl:Class>
+<owl:Class rdf:about="http://swrc.ontoware.org/ontology#Workshop"><rdfs:label xml:lang="en">workshop</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://swrc.ontoware.org/ontology#Event"/>
+</owl:Class>
+</rdf:RDF>

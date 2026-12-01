@@ -1,0 +1,15 @@
+<section id="k-many">
+<p class="eyebrow">Box2EL vs K-Ont · many individuals</p>
+<h2>How each handles many individuals</h2>
+<table style="font-size:25px;">
+<tr><th style="width:24%">Situation</th><th style="width:38%">Box2EL</th><th style="width:38%">K-Ont</th></tr>
+<tr><td>Many in one class</td><td>all inside one box, which stretches</td><td>near the class point, further out</td></tr>
+<tr><td>One in two classes</td><td>point in the overlap of two boxes</td><td>two type rows, near both classes</td></tr>
+<tr><td>Which partner</td><td>pair-specific bumps</td><td>a row per pair, hard negatives</td></tr>
+<tr><td>Similar ones</td><td>unrelated unless axioms link them</td><td>similar text, nearby points</td></tr>
+<tr><td>Training on one</td><td>moves only its row and bump</td><td>moves the shared encoder</td></tr>
+<tr><td>New individual</td><td>no row: retrain</td><td>write its text, encode once</td></tr>
+<tr><td>Same descriptions</td><td>separate rows, always distinct</td><td style="color:#B91C1C">identical points (distance 0.0)</td></tr>
+</table>
+<aside>The last row is K-Ont’s main weakness: in Step 73, AIFB’s 176 people produced only 135 distinct points because some descriptions were identical. Box2EL never collides, because every ID has its own row. Training on one material moves the encoder, so related materials move too: that is what lets unseen ones be placed.</aside>
+</section>

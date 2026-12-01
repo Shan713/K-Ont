@@ -1,0 +1,643 @@
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 0 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 1 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 2 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 3 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 4 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 5 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 6 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 7 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 8 done
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+fold 9 done
+{
+ "dataset": "aifb",
+ "n": 176,
+ "classes": 4,
+ "raw_dims": 199,
+ "distinct_points": {
+  "ont": 133,
+  "kont": 135
+ },
+ "typing_top_class": {
+  "ont": 0.0,
+  "kont_heldout_mean": 0.8038
+ },
+ "mean": {
+  "LogReg": {
+   "raw": {
+    "acc": 0.8125,
+    "auc": 0.9355,
+    "f1": 0.7471
+   },
+   "raw+ont": {
+    "acc": 0.8412,
+    "auc": 0.9184,
+    "f1": 0.7684
+   },
+   "raw+kont": {
+    "acc": 0.8496,
+    "auc": 0.9468,
+    "f1": 0.7866
+   },
+   "raw+base": {
+    "acc": 0.8524,
+    "auc": 0.9455,
+    "f1": 0.7782
+   },
+   "ont": {
+    "acc": 0.8353,
+    "auc": 0.9078,
+    "f1": 0.755
+   },
+   "kont": {
+    "acc": 0.8355,
+    "auc": 0.9287,
+    "f1": 0.7567
+   },
+   "base": {
+    "acc": 0.8353,
+    "auc": 0.933,
+    "f1": 0.7508
+   }
+  },
+  "RandomForest": {
+   "raw": {
+    "acc": 0.8156,
+    "auc": 0.9011,
+    "f1": 0.747
+   },
+   "raw+ont": {
+    "acc": 0.8154,
+    "auc": 0.9233,
+    "f1": 0.7331
+   },
+   "raw+kont": {
+    "acc": 0.8296,
+    "auc": 0.9259,
+    "f1": 0.7442
+   },
+   "raw+base": {
+    "acc": 0.8296,
+    "auc": 0.9332,
+    "f1": 0.7394
+   },
+   "ont": {
+    "acc": 0.801,
+    "auc": 0.9005,
+    "f1": 0.6985
+   },
+   "kont": {
+    "acc": 0.8212,
+    "auc": 0.9278,
+    "f1": 0.7416
+   },
+   "base": {
+    "acc": 0.8381,
+    "auc": 0.9293,
+    "f1": 0.7425
+   }
+  },
+  "SVM": {
+   "raw": {
+    "acc": 0.7129,
+    "auc": 0.8586,
+    "f1": 0.6338
+   },
+   "raw+ont": {
+    "acc": 0.7414,
+    "auc": 0.8715,
+    "f1": 0.6549
+   },
+   "raw+kont": {
+    "acc": 0.7558,
+    "auc": 0.8735,
+    "f1": 0.6773
+   },
+   "raw+base": {
+    "acc": 0.7671,
+    "auc": 0.8899,
+    "f1": 0.6835
+   },
+   "ont": {
+    "acc": 0.8268,
+    "auc": 0.9113,
+    "f1": 0.7592
+   },
+   "kont": {
+    "acc": 0.8495,
+    "auc": 0.9339,
+    "f1": 0.7724
+   },
+   "base": {
+    "acc": 0.8751,
+    "auc": 0.9363,
+    "f1": 0.8185
+   }
+  },
+  "GradBoost": {
+   "raw": {
+    "acc": 0.6791,
+    "auc": 0.8256,
+    "f1": 0.5316
+   },
+   "raw+ont": {
+    "acc": 0.8013,
+    "auc": 0.9051,
+    "f1": 0.6989
+   },
+   "raw+kont": {
+    "acc": 0.8267,
+    "auc": 0.9036,
+    "f1": 0.7378
+   },
+   "raw+base": {
+    "acc": 0.8297,
+    "auc": 0.9184,
+    "f1": 0.7399
+   },
+   "ont": {
+    "acc": 0.7783,
+    "auc": 0.8888,
+    "f1": 0.6749
+   },
+   "kont": {
+    "acc": 0.8295,
+    "auc": 0.9143,
+    "f1": 0.7451
+   },
+   "base": {
+    "acc": 0.821,
+    "auc": 0.9202,
+    "f1": 0.7306
+   }
+  },
+  "MLP": {
+   "raw": {
+    "acc": 0.673,
+    "auc": 0.7899,
+    "f1": 0.4771
+   },
+   "raw+ont": {
+    "acc": 0.702,
+    "auc": 0.8593,
+    "f1": 0.5511
+   },
+   "raw+kont": {
+    "acc": 0.7215,
+    "auc": 0.8666,
+    "f1": 0.5914
+   },
+   "raw+base": {
+    "acc": 0.7387,
+    "auc": 0.876,
+    "f1": 0.6006
+   },
+   "ont": {
+    "acc": 0.6732,
+    "auc": 0.7571,
+    "f1": 0.5043
+   },
+   "kont": {
+    "acc": 0.7331,
+    "auc": 0.8392,
+    "f1": 0.5875
+   },
+   "base": {
+    "acc": 0.7132,
+    "auc": 0.7685,
+    "f1": 0.5643
+   }
+  }
+ },
+ "paired": {
+  "LogReg": {
+   "kont - ont": {
+    "acc": {
+     "diff": 0.0002,
+     "wins": 4,
+     "losses": 3,
+     "p": 1.0
+    },
+    "auc": {
+     "diff": 0.021,
+     "wins": 7,
+     "losses": 3,
+     "p": 0.0488
+    }
+   },
+   "kont - base": {
+    "acc": {
+     "diff": 0.0002,
+     "wins": 4,
+     "losses": 4,
+     "p": 0.5312
+    },
+    "auc": {
+     "diff": -0.0043,
+     "wins": 4,
+     "losses": 6,
+     "p": 0.375
+    }
+   },
+   "raw+kont - raw+ont": {
+    "acc": {
+     "diff": 0.0084,
+     "wins": 4,
+     "losses": 3,
+     "p": 0.4219
+    },
+    "auc": {
+     "diff": 0.0284,
+     "wins": 8,
+     "losses": 2,
+     "p": 0.0273
+    }
+   },
+   "raw+kont - raw": {
+    "acc": {
+     "diff": 0.0371,
+     "wins": 6,
+     "losses": 0,
+     "p": 0.0312
+    },
+    "auc": {
+     "diff": 0.0113,
+     "wins": 6,
+     "losses": 4,
+     "p": 0.4922
+    }
+   }
+  },
+  "RandomForest": {
+   "kont - ont": {
+    "acc": {
+     "diff": 0.0202,
+     "wins": 6,
+     "losses": 2,
+     "p": 0.2422
+    },
+    "auc": {
+     "diff": 0.0273,
+     "wins": 8,
+     "losses": 2,
+     "p": 0.0195
+    }
+   },
+   "kont - base": {
+    "acc": {
+     "diff": -0.0169,
+     "wins": 2,
+     "losses": 6,
+     "p": 0.3828
+    },
+    "auc": {
+     "diff": -0.0015,
+     "wins": 5,
+     "losses": 5,
+     "p": 0.9219
+    }
+   },
+   "raw+kont - raw+ont": {
+    "acc": {
+     "diff": 0.0142,
+     "wins": 5,
+     "losses": 2,
+     "p": 0.3438
+    },
+    "auc": {
+     "diff": 0.0027,
+     "wins": 5,
+     "losses": 5,
+     "p": 0.6953
+    }
+   },
+   "raw+kont - raw": {
+    "acc": {
+     "diff": 0.014,
+     "wins": 4,
+     "losses": 2,
+     "p": 0.5312
+    },
+    "auc": {
+     "diff": 0.0249,
+     "wins": 7,
+     "losses": 3,
+     "p": 0.1309
+    }
+   }
+  },
+  "SVM": {
+   "kont - ont": {
+    "acc": {
+     "diff": 0.0227,
+     "wins": 5,
+     "losses": 3,
+     "p": 0.1719
+    },
+    "auc": {
+     "diff": 0.0226,
+     "wins": 7,
+     "losses": 3,
+     "p": 0.1055
+    }
+   },
+   "kont - base": {
+    "acc": {
+     "diff": -0.0256,
+     "wins": 2,
+     "losses": 7,
+     "p": 0.125
+    },
+    "auc": {
+     "diff": -0.0024,
+     "wins": 6,
+     "losses": 4,
+     "p": 0.7695
+    }
+   },
+   "raw+kont - raw+ont": {
+    "acc": {
+     "diff": 0.0144,
+     "wins": 5,
+     "losses": 2,
+     "p": 0.3594
+    },
+    "auc": {
+     "diff": 0.002,
+     "wins": 6,
+     "losses": 4,
+     "p": 0.6953
+    }
+   },
+   "raw+kont - raw": {
+    "acc": {
+     "diff": 0.0429,
+     "wins": 7,
+     "losses": 1,
+     "p": 0.0234
+    },
+    "auc": {
+     "diff": 0.0149,
+     "wins": 8,
+     "losses": 2,
+     "p": 0.0273
+    }
+   }
+  },
+  "GradBoost": {
+   "kont - ont": {
+    "acc": {
+     "diff": 0.0512,
+     "wins": 7,
+     "losses": 2,
+     "p": 0.0156
+    },
+    "auc": {
+     "diff": 0.0255,
+     "wins": 9,
+     "losses": 1,
+     "p": 0.0371
+    }
+   },
+   "kont - base": {
+    "acc": {
+     "diff": 0.0085,
+     "wins": 5,
+     "losses": 3,
+     "p": 0.8125
+    },
+    "auc": {
+     "diff": -0.0058,
+     "wins": 4,
+     "losses": 6,
+     "p": 0.625
+    }
+   },
+   "raw+kont - raw+ont": {
+    "acc": {
+     "diff": 0.0253,
+     "wins": 7,
+     "losses": 3,
+     "p": 0.334
+    },
+    "auc": {
+     "diff": -0.0014,
+     "wins": 5,
+     "losses": 5,
+     "p": 0.9219
+    }
+   },
+   "raw+kont - raw": {
+    "acc": {
+     "diff": 0.1475,
+     "wins": 10,
+     "losses": 0,
+     "p": 0.002
+    },
+    "auc": {
+     "diff": 0.0781,
+     "wins": 9,
+     "losses": 1,
+     "p": 0.0039
+    }
+   }
+  },
+  "MLP": {
+   "kont - ont": {
+    "acc": {
+     "diff": 0.0599,
+     "wins": 7,
+     "losses": 3,
+     "p": 0.082
+    },
+    "auc": {
+     "diff": 0.0821,
+     "wins": 8,
+     "losses": 2,
+     "p": 0.0488
+    }
+   },
+   "kont - base": {
+    "acc": {
+     "diff": 0.0199,
+     "wins": 5,
+     "losses": 4,
+     "p": 0.6758
+    },
+    "auc": {
+     "diff": 0.0707,
+     "wins": 7,
+     "losses": 3,
+     "p": 0.1055
+    }
+   },
+   "raw+kont - raw+ont": {
+    "acc": {
+     "diff": 0.0195,
+     "wins": 6,
+     "losses": 3,
+     "p": 0.5781
+    },
+    "auc": {
+     "diff": 0.0073,
+     "wins": 7,
+     "losses": 3,
+     "p": 0.4473
+    }
+   },
+   "raw+kont - raw": {
+    "acc": {
+     "diff": 0.0485,
+     "wins": 7,
+     "losses": 2,
+     "p": 0.0547
+    },
+    "auc": {
+     "diff": 0.0767,
+     "wins": 8,
+     "losses": 2,
+     "p": 0.0195
+    }
+   }
+  }
+ }
+}

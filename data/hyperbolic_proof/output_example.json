@@ -1,0 +1,192 @@
+{
+ "material": "material/mp-17967",
+ "crystal": "crystal/mp-17967",
+ "held_out": true,
+ "formula": "NaMnPO4",
+ "true": {
+  "role": "PositiveElectrode",
+  "family": "OlivineStructure"
+ },
+ "sentence": "Material: NaMnPO4 (mp-17967)\nType: substance\nFormula: NaMnPO4\nChemical system: Mn-Na-O-P\nMetallic: false\nStable: false\nBand gap: 3.06 eV (indirect)\nFormation energy: -2.561 eV/atom\nEnergy above hull: 0.011 eV/atom\nFermi energy: 2.95 eV\nTotal magnetization: 0.00 µB\nSpace group: Pnma (#62)\nCrystal system: Orthorhombic\nStructure: Crystal structure of NaMnPO4\nLattice: a=5.1724, b=6.9806, c=9.2138 Å; α=90.0, β=90.0, γ=90.0°\nVolume: 332.68 Å³\nDensity: 3.45 g/cm³\nSites: 28 (Na:4, P:4, O:16, Mn:4)",
+ "crystal_sentence": "Type: crystal structure\nSpace group: Pnma (#62)\nCrystal system: Orthorhombic\nLattice: a=5.1724, b=6.9806, c=9.2138 Å; α=90.0, β=90.0, γ=90.0°\nVolume: 332.68 Å³\nSites: 28 (Na:4, P:4, O:16, Mn:4)",
+ "lambda": 0.0,
+ "curvature": 0.0026041900273412466,
+ "OnT": {
+  "embedding_dim": 384,
+  "dist_from_origin": 14.44,
+  "typing_top5": [
+   [
+    "crystal structure",
+    -14.19
+   ],
+   [
+    "chemical element",
+    -14.62
+   ],
+   [
+    "layered oxide structure",
+    -14.67
+   ],
+   [
+    "oxide structure family",
+    -14.75
+   ],
+   [
+    "substance",
+    -15.0
+   ]
+  ],
+  "rank_of_substance": 5,
+  "family_ranking": [
+   [
+    "layered oxide",
+    -14.26
+   ],
+   [
+    "perovskite",
+    -15.27
+   ],
+   [
+    "rock salt",
+    -15.49
+   ],
+   [
+    "garnet",
+    -15.62
+   ]
+  ],
+  "role_ranking": [
+   [
+    "NegativeElectrode",
+    -17.65
+   ],
+   [
+    "PositiveElectrode",
+    -18.18
+   ]
+  ]
+ },
+ "K-Ont": {
+  "embedding_dim": 384,
+  "dist_from_origin": 18.7,
+  "typing_top5": [
+   [
+    "substance",
+    -18.67
+   ],
+   [
+    "positive electrode role",
+    -20.52
+   ],
+   [
+    "battery role",
+    -23.45
+   ],
+   [
+    "electrolyte role",
+    -24.07
+   ],
+   [
+    "crystal structure",
+    -24.36
+   ]
+  ],
+  "rank_of_substance": 1,
+  "family_ranking": [
+   [
+    "olivine",
+    -14.02
+   ],
+   [
+    "perovskite",
+    -16.59
+   ],
+   [
+    "NASICON",
+    -18.25
+   ],
+   [
+    "rock salt",
+    -19.18
+   ]
+  ],
+  "role_ranking": [
+   [
+    "PositiveElectrode",
+    -13.59
+   ],
+   [
+    "NegativeElectrode",
+    -22.93
+   ]
+  ]
+ },
+ "framework_query": "Material: Li3Al3V2O10 (gen30k)\nType: substance\nFormula: Li3Al3V2O10\nChemical system: Al-Li-O-V\nSites: 36 (Li:6, Al:6, V:4, O:20)",
+ "framework_ranking": {
+  "K-Ont retriever": [
+   [
+    "mp-752510",
+    "Li3Ti2V3O10",
+    "P-1 (#2)",
+    0.908
+   ],
+   [
+    "mp-849418",
+    "Li3V3Cr2O10",
+    "P-1 (#2)",
+    0.841
+   ],
+   [
+    "mp-753035",
+    "Li3Ti2Mn3O10",
+    "P-1 (#2)",
+    0.78
+   ],
+   [
+    "mp-1177722",
+    "Li3Co2Ni3O10",
+    "P2/m (#10)",
+    0.684
+   ],
+   [
+    "mp-770155",
+    "Li3V3(BO5)2",
+    "P2_1 (#4)",
+    0.667
+   ]
+  ],
+  "OnT (untrained for this)": [
+   [
+    "mp-849418",
+    "Li3V3Cr2O10",
+    "P-1 (#2)",
+    0.75
+   ],
+   [
+    "mp-767778",
+    "Li2V3Si3O10",
+    "C2/c (#15)",
+    0.748
+   ],
+   [
+    "mp-757421",
+    "Li2Cr3Si3O10",
+    "C2/c (#15)",
+    0.744
+   ],
+   [
+    "mp-757200",
+    "Li3Si2Bi3O10",
+    "Pc (#7)",
+    0.739
+   ],
+   [
+    "mp-1177722",
+    "Li3Co2Ni3O10",
+    "P2/m (#10)",
+    0.734
+   ]
+  ]
+ },
+ "framework_candidates": 24
+}

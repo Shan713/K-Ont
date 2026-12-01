@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="900" height="520" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F"></text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563"></text>
+<polyline points="230.0,86 230,105 155,105 155.0,125" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="350.0,86 350,105 425,105 425.0,125" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="155.0,189 155,210 200,210 200.0,228" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="425.0,189 425,210 380,210 380.0,228" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="290.0,292 290.0,328" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="290.0,392 290.0,428" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="490,463.0 540,463 540,360 590,360.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="725.0,392 725.0,428" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M140,27 L140,79 A150.0,7 0 0 0 440,79 L440,27" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<ellipse cx="290.0" cy="27" rx="150.0" ry="7" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="213.8" y="49.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Populated battery KG</text>
+<text x="206.9" y="69.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">battgpt:kg — 5,000 materials</text>
+<rect x="40" y="125" width="230" height="64" rx="5" fill="#EFEFEF" stroke="#9A9A9A" stroke-width="1.4"/>
+<text x="137.1" y="153.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">TBox</text>
+<text x="82.3" y="173.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">classes + subclass axioms</text>
+<rect x="310" y="125" width="230" height="64" rx="5" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="406.3" y="153.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">ABox</text>
+<text x="350.8" y="173.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">verbalised individuals V(a)</text>
+<rect x="90" y="228" width="400" height="64" rx="5" fill="#EEE6F6" stroke="#9474C0" stroke-width="1.4"/>
+<text x="239.7" y="256.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Training Rows</text>
+<text x="161.8" y="276.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">TBox (fixed 15%) + type rows + relation rows</text>
+<rect x="90" y="328" width="400" height="64" rx="5" fill="#EFEFEF" stroke="#9A9A9A" stroke-width="1.4"/>
+<text x="216.7" y="356.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">OnT Trainer (reused)</text>
+<text x="145.8" y="376.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">hierarchy + centripetal losses + in-batch negatives</text>
+<rect x="90" y="428" width="400" height="70" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="238.4" y="459.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">K-Ont Encoder</text>
+<text x="167.5" y="479.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">classes and individuals in one Poincaré ball</text>
+<rect x="590" y="328" width="270" height="64" rx="5" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="658.0" y="356.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Retrieval Fine-tune</text>
+<text x="640.6" y="376.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">learns “has the framework of”</text>
+<rect x="590" y="428" width="270" height="70" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="658.5" y="451.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Framework Ranker</text>
+<text x="653.7" y="471.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">ranks known frameworks</text>
+<text x="659.2" y="488.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">→ template generation</text>
+<text x="590.0" y="162.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">Same encoder and losses as OnT; what changes</text>
+<text x="590.0" y="178.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">is the data (individuals as sentences) and the</text>
+<text x="590.0" y="195.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">negatives.</text>
+</svg>

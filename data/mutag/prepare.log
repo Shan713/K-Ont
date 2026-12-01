@@ -1,0 +1,24 @@
+C:\Users\Shantharam P\Documents\GitHub\K-Ont\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-11-11 15:03:39,941 - INFO - Running OnT's prepare_ontology_data() on data\mutag\tbox.owl -> data\mutag\ont_tbox
+2026-11-11 15:03:39,941 - INFO - Loading ontology from C:\Users\Shantharam P\Documents\GitHub\K-Ont\data\mutag\tbox.owl
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jpype.JPypeContext in an unnamed module (file:/C:/Users/Shantharam%20P/Documents/GitHub/K-Ont/.venv/Lib/site-packages/org.jpype.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-11-11 15:03:53,131 - INFO - 8g maximum memory allocated to JVM.
+2026-11-11 15:03:53,131 - INFO - JVM started successfully.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.github.benmanes.caffeine.cache.UnsafeAccess (file:/C:/Users/Shantharam%20P/Documents/GitHub/K-Ont/.venv/Lib/site-packages/deeponto/lib/caffeine-2.8.6.jar)
+WARNING: Please consider reporting this to the maintainers of class com.github.benmanes.caffeine.cache.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-11-11 15:03:58,001 - INFO - Extracting role inclusions
+2026-11-11 15:03:58,002 - INFO - Processing ontology axioms
+2026-11-11 15:03:58,174 - INFO - Saving OnT training data
+2026-11-11 15:03:58,174 - INFO - nf1_org: 138, nf2_org: 0, nf3_org: 2, nf4_org: 0
+2026-11-11 15:03:58,177 - INFO - train.jsonl: 140, train_exist.jsonl: 2, train_conj.jsonl: 0
+2026-11-11 15:03:58,178 - INFO - val.json: 14 eval queries (sampled from train)
+2026-11-11 15:03:58,180 - INFO - concepts: 142, roles: 3
+2026-11-11 15:03:58,180 - INFO - OnT data generation complete.
+2026-11-11 15:03:58,181 - INFO - Done.

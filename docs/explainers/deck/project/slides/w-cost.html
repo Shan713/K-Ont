@@ -1,0 +1,13 @@
+<section id="w-cost">
+<p class="eyebrow">Why hyperbolic · the honest cost</p>
+<h2>What we give up by not using boxes</h2>
+<table>
+<tr><th style="width:24%">Property</th><th style="width:40%">Boxes (Box2EL)</th><th style="width:36%">K-Ont / OnT points</th></tr>
+<tr><td>Exact AND</td><td>two boxes overlap in a box, so C ⊓ D is exact</td><td>approximated by a loss</td></tr>
+<tr><td>Disjointness</td><td>C ⊓ D ⊑ ⊥ keeps boxes apart</td><td>not represented</td></tr>
+<tr><td>Guarantee</td><td>loss 0 means the boxes form a valid model</td><td>none; scores are soft rankings</td></tr>
+<tr><td>Many-to-many links</td><td>bumps were built for this</td><td>tested on one-to-one links</td></tr>
+</table>
+<div class="callout">Supported: hierarchy quality, ranking, and placing new individuals. Not supported: logical guarantees.</div>
+<aside>A reviewer may ask about these. Box2EL proves that if its loss reaches zero, the boxes are a model of the ontology; OnT and K-Ont make no such claim. Our relation rows were tested mainly on one material to one crystal, plus DBpedia and AIFB relation rows.</aside>
+</section>

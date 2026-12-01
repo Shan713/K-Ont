@@ -85,8 +85,8 @@ def main():
     for zoom, fname, how in ((False, "fig_poincare_disk.png", "Poincaré disk (true scale). Radius = exact hyperbolic distance from the origin"),
                              (True, "fig_poincare_zoom.png", "Radially zoomed: radius = hyperbolic distance from the origin, drawn from 10 (centre) to 20 (rim)")):
         fig, axs = plt.subplots(1, 2, figsize=(13, 6.8))
-        disk(axs[0], m["base"], lab, "Before: OnT-MiniLM-L12-galen (never saw the battery graph)", rep["curvature"], zoom)
-        disk(axs[1], m["kont"], lab, "After: K-Ont (5,000-material graph)", rep["curvature"], zoom)
+        disk(axs[0], m["base"], lab, "Before training: plain OnT encoder", rep["curvature"], zoom)
+        disk(axs[1], m["kont"], lab, "After training: K-Ont", rep["curvature"], zoom)
         h, l = axs[1].get_legend_handles_labels()
         fig.legend(h, l, loc="lower center", ncol=7, fontsize=7, markerscale=2.5, frameon=False)
         fig.text(0.5, 0.075, how + "; angles fitted so 2-D hyperbolic distances match the model's pairwise distances.\n"

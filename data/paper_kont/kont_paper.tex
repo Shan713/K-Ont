@@ -1,0 +1,279 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\definecolor{kont}{HTML}{B3123F}
+\newcommand{\kont}{K-Ont}
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dblfloatpagefraction}{0.75}\setcounter{totalnumber}{5}\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}
+\begin{document}
+\title{K-Ont: Embedding Knowledge-Graph Individuals\\ in Hyperbolic Ontology Space}
+\author{
+\IEEEauthorblockN{Gowtham Ramesh}\IEEEauthorblockA{Dept. of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Coimbatore, India\\ {[email]}} \and
+\IEEEauthorblockN{Shantharam P}\IEEEauthorblockA{Dept. of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Coimbatore, India\\ {[email]}} \and
+\IEEEauthorblockN{Sarvesha Nandhakumar}\IEEEauthorblockA{Dept. of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Coimbatore, India\\ {[email]}} \and
+\IEEEauthorblockN{Akshay KS}\IEEEauthorblockA{Dept. of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Coimbatore, India\\ {[email]}} \and
+\IEEEauthorblockN{RD Tarun}\IEEEauthorblockA{Dept. of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Coimbatore, India\\ {[email]}} \and
+\IEEEauthorblockN{S Ajeth}\IEEEauthorblockA{Dept. of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Coimbatore, India\\ {[email]}}
+}
+\maketitle
+
+\begin{abstract}
+Language-model ontology encoders such as HiT and OnT embed the \emph{concepts} of an ontology in a Poincar\'e ball, where subsumption and existential restrictions become geometric. They do not, however, embed the \emph{individuals} of a knowledge graph (KG) --- the entities one actually queries. We present \kont{}, which places KG individuals in the same hyperbolic space as their ontology without adding any parameter. Each individual is written as a short text description, and the ontology's axioms, the individual's type and relation facts, and the classes a reasoner entails for it are all trained as ordinary OnT rows. Because an individual is encoded from its text, individuals never seen in training are embedded without retraining. We extend OnT's own ranking benchmark to individuals on five KGs (DBpedia, WordNet, AIFB, MUTAG and a 5,000-material battery KG; 17 test sets, 3 seeds) and compare \kont{} with 12 baselines: the OnT family, three KG embeddings, five graph neural networks (GNNs) and a sentence encoder. \kont{} beats the best OnT-family model on 12 sets (3 ties, 2 losses) and the best GNN on 10 (2 ties, 5 losses), is the top model on 10 of the 17 sets, wins type inference for unseen individuals on every dataset that has it, and keeps OnT's GALEN performance. Inside the ball, depth follows the ontology (16/16 subclass axioms ordered) and held-out individuals fall into their own branch (95\%). A controlled test shows that hyperbolic geometry helps hierarchical inference and low-dimensional embeddings but is neutral elsewhere.
+\end{abstract}
+\begin{IEEEkeywords}
+ontology embedding, knowledge graph, hyperbolic embedding, description logic, inductive representation learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+Ontologies fix the vocabulary of a domain --- its classes, their hierarchy and the relations between them --- and knowledge graphs (KGs) populate that vocabulary with \emph{individuals}: the entities, people, compounds or materials that one actually wants to query. Embedding both in one geometric space would let a single model answer \emph{which classes does this individual belong to}, \emph{what is it related to}, and \emph{what follows from the hierarchy}, including for individuals that arrive after training.
+
+Two lines of work cover half of this each. Language-model ontology encoders --- HiT~\cite{he2024hit} and OnT~\cite{yang2025ont} --- fine-tune a sentence encoder~\cite{reimers2019sbert,wang2020minilm} so that the \emph{names} of concepts live in a Poincar\'e ball~\cite{nickel2017poincare}: general concepts near the origin, specific ones near the boundary, subsumption scored by hyperbolic distance and norm, and existential restrictions $\exists r.D$ by a learned role rotation. These encoders represent concepts (the TBox) only. KG embeddings and relational graph networks~\cite{bordes2013transe,sun2019rotate,trouillon2016complex,schlichtkrull2018rgcn,vashishth2020compgcn} do represent individuals (the ABox), but as per-entity vectors without the ontology's logic and without a way to embed an entity never seen in training.
+
+\kont{} closes this gap with a deliberately small change to OnT. An individual is turned into text --- its label and attribute facts, never the facts we test --- and enters the ball through the same encoder as the concepts. Its type and relation facts become ordinary OnT training rows, alongside the TBox; one row per class the reasoner entails gives the hierarchy explicitly. Nothing in the architecture changes, so the model keeps OnT's concept reasoning and can embed any new individual that has a description.
+
+The result is a single model that answers three kinds of question about individuals --- their types, their relations, and the types that follow only from the hierarchy --- for individuals it has and has not seen. On 17 test sets over five KGs it is the best model on 10, and it is the only ontology model that answers all 17.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item \kont{}, a parameter-free extension of hyperbolic ontology encoders to KG individuals, with a training-row construction (verbalisation, typed negatives, relation rows with in-batch negatives, reasoner closure) that is inductive by design (Sec.~\ref{sec:method}).
+\item OnT's ranking benchmark extended to individuals on five KGs, with seen and unseen individuals and unseen classes, and a comparison against 12 baselines --- the OnT family, three KG embeddings, five graph neural networks and a sentence encoder --- under one protocol (Sec.~\ref{sec:setup}, \ref{sec:results}).
+\item A controlled hyperbolic-versus-Euclidean test, and an analysis of the learned ball showing that its geometry follows the ontology (Sec.~\ref{sec:geo}, \ref{sec:space}).
+\end{itemize}
+
+\section{Related Work}
+\textbf{Hyperbolic and language-model ontology embeddings.} Poincar\'e embeddings~\cite{nickel2017poincare} showed that hyperbolic space embeds trees with low distortion. HiT~\cite{he2024hit} re-trains a sentence encoder so that its outputs lie in a Poincar\'e ball and encode subsumption through a clustering and a centripetal loss. OnT~\cite{yang2025ont} extends HiT to $\mathcal{EL}$ ontologies, adding role rotations for existential restrictions and a logical loss for conjunctions, and evaluates on GALEN, GO and ANATOMY. Geometric $\mathcal{EL}$ embeddings such as ELEm~\cite{kulmanov2019elem} and Box2EL~\cite{jackermeier2024box2el}, and OWL2Vec$^*$~\cite{chen2021owl2vec}, also handle individuals, but as symbols or graph nodes; Box2EL in particular rewrites an assertion $C(a)$ as a nominal subsumption $\{a\}\sqsubseteq C$. Ontology preprocessing commonly relies on DeepOnto~\cite{he2024deeponto}.
+
+\textbf{KG embeddings and graph networks.} Translational, rotational and bilinear models~\cite{bordes2013transe,sun2019rotate,trouillon2016complex} and relational GNNs~\cite{schlichtkrull2018rgcn,vashishth2020compgcn} learn a vector per entity and cannot score an entity absent from training. JOIE~\cite{hao2019joie} jointly embeds an instance view and an ontology view, again per name. Inductive GNNs over node features~\cite{hamilton2017sage,velickovic2018gat} embed new nodes from their features and edges, but do not model subsumption.
+
+\kont{} differs from all of these: individuals and concepts share one encoder and one hyperbolic space, an individual is embedded from its description alone, and OnT's subsumption and existential scores apply to individuals unchanged.
+
+\section{Background: OnT}
+OnT maps a text $x$ (a concept name) through a sentence encoder with mean pooling to a point $f(x)$ in a Poincar\'e ball $\mathbb{B}_c^d$ of curvature $-c$, $c=1/d$, so the ball radius is $\sqrt{d}$ ($\approx 19.6$ for $d=384$). The hyperbolic distance is
+\begin{equation}
+d_c(u,v)=\tfrac{1}{\sqrt{c}}\operatorname{arcosh}\!\Big(1+\tfrac{2c\,\lVert u-v\rVert^2}{(1-c\lVert u\rVert^2)(1-c\lVert v\rVert^2)}\Big),
+\end{equation}
+and $\lVert u\rVert_c=d_c(0,u)$. A subsumption $C\sqsubseteq D$ is scored as
+\begin{equation}
+s(C,D)=-\big(d_c(f(C),f(D))+\lambda(\lVert f(D)\rVert_c-\lVert f(C)\rVert_c)\big),
+\label{eq:score}
+\end{equation}
+so a subclass should be close to its superclass and farther from the origin. Training uses HiT's two triplet losses on rows (child, parent, negative): a clustering loss $\max(0, d_c(a,p)-d_c(a,n)+\alpha)$ and a centripetal loss $\max(0, \beta+\lVert p\rVert_c-\lVert a\rVert_c)$ ($\alpha=3$, $\beta=0.5$). An existential restriction $\exists r.D$ is embedded by a rotation $f_r(D)$ of $f(D)$ whose angles are produced from the role's text, and an existential row $C\sqsubseteq\exists r.D$ is trained with the same two losses between $f(C)$ and $f_r(D)$, symmetrised.
+
+\section{\kont{}}
+\label{sec:method}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_arch.pdf}
+\caption{\kont{}. (1) An ontology and a KG over its vocabulary. (2) Each individual is verbalised from its label and attribute facts; test targets are never in the text. (3) The individual's facts become OnT training rows next to a replay of the TBox; in-batch negatives make an individual prefer its own relation filler, and closure rows state the classes the reasoner entails. (4) One shared encoder places concepts and individuals in a Poincar\'e ball; roles act as rotations. (5) OnT's subsumption and existential scores rank types, relations and inferred types; OnT's own ontology benchmark is kept. No parameter is added per individual, so unseen individuals are embedded from their text.}
+\label{fig:arch}
+\end{figure*}
+\kont{} keeps OnT's encoder, scores and losses and changes only what the model is trained on (Fig.~\ref{fig:arch}).
+
+\subsection{Verbalising individuals}
+Each individual $a$ is rendered as a short multi-line description $\mathrm{desc}(a)$: its label followed by its attribute facts (Fig.~\ref{fig:arch}, panel 2) --- an entity abstract for DBpedia, a gloss for WordNet, a publication summary for an AIFB researcher, atom and bond counts for a MUTAG compound, and composition, properties and lattice for a battery material. Lines that state a test target --- the individual's types and the relation being predicted --- are removed. Because the encoder reads only text, an individual unseen in training is embedded by the same template with no new parameters; this is what makes \kont{} inductive.
+
+\subsection{Training rows}
+Following Box2EL's rewrite, an assertion $C(a)$ becomes the subsumption $\{a\}\sqsubseteq C$ and $r(a,b)$ becomes $\{a\}\sqsubseteq\exists r.\{b\}$ --- but the nominal $\{a\}$ is named by $\mathrm{desc}(a)$ rather than by its label. Four kinds of rows are mixed (Fig.~\ref{fig:arch}, panel 3):
+\begin{itemize}
+\item \textbf{TBox replay.} The ontology's own normalised axioms, as 15\% of the type rows, so the concept hierarchy is not forgotten.
+\item \textbf{Type rows.} $\mathrm{desc}(a)\sqsubseteq C$ for every stated type, each with two negatives: a sibling of $C$ (a child of one of $C$'s parents that $a$ does not belong to) and a random class.
+\item \textbf{Relation rows.} $\mathrm{desc}(a)\sqsubseteq\exists r.\mathrm{desc}(b)$, trained with OnT's existential loss. Because OnT draws existential negatives from the concurrent type batch (mostly short class names), we add an \textbf{in-batch} clustering term: $\mathrm{desc}(a_i)$ must be closer to $f_r(\mathrm{desc}(b_i))$ than to $f_r(\mathrm{desc}(b_j))$ of another row with the same role and a different filler. Rows whose filler is a class name are excluded, since $a\sqsubseteq\exists r.C$ may be true for another row's class.
+\item \textbf{Closure rows.} Training only on direct types pulls an individual towards its leaf class and away from its ancestors. For every training individual we add one row $\mathrm{desc}(a)\sqsubseteq A$ per class $A$ the reasoner entails (all ancestors of its stated types), with a random non-entailed negative.
+\end{itemize}
+All rows share OnT's loss, $\mathcal{L}=\mathcal{L}_{\text{HiT}}(\text{type rows})+\mathcal{L}_{\exists}(\text{relation rows})+\mathcal{L}_{\text{in-batch}}$, with the conjunction loss of OnT kept for the TBox.
+
+\subsection{Scoring}
+Type prediction and type inference rank all classes $C$ by Eq.~\eqref{eq:score} with $\mathrm{desc}(a)$ as the child; $\lambda$ is chosen on validation individuals from $\{0,0.1,\dots,2\}$. Relation prediction $r(a,?)$ ranks candidate fillers $b$ by either the rotation distance $-d_c(f(\mathrm{desc}(a)), f_r(\mathrm{desc}(b)))$ or OnT's text form $s(\mathrm{desc}(a), \text{``}r\text{ some }b\text{''})$, whichever is better on validation.
+
+\subsection{Implementation}
+\begin{table}[t]
+\centering
+\caption{Implementation details (identical for every arm of the OnT family).}
+\label{tab:impl}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+Encoder & all-MiniLM-L12-v2 (12 layers, 33 M params), 384-d \\
+Initial weights & OnT-MiniLM-L12-galen (OnT's GALEN release) \\
+Ball & Poincar\'e, $c=1/384$, radius 19.6; role rotation as OnT \\
+Losses & HiT clustering $\alpha=3$, centripetal $\beta=0.5$, weights 1 \\
+Optimiser & AdamW, lr $10^{-5}$, linear warm-up and decay \\
+Batch, length & 32 rows; 128 (DBpedia, WordNet) / 256 tokens \\
+Step budget & $\max(2\text{ epochs}, 600)$ steps of \kont{}'s rows; \\
+ & every other arm gets exactly the same number \\
+Negatives & type: sibling + random; relation: in-batch, same role \\
+TBox replay & 15\% of type rows (repeated or sampled) \\
+Seeds & 0, 1, 2 \\
+Hardware & one laptop GPU (RTX 4060, 8 GB); 5--15 min per run \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\kont{} is implemented on OnT's public code (sentence-transformers trainer, gradient checkpointing); Table~\ref{tab:impl} lists every setting. The step budget is fixed by \kont{}'s rows and given unchanged to every other arm of the OnT family, so the learning-rate schedule is identical across arms; on WordNet the 70,798 closure rows are seen less than once in the 958 steps. A training run takes 5--15 minutes on a single 8 GB laptop GPU.
+
+\section{Experimental Setup}
+\label{sec:setup}
+\begin{table}[t]
+\centering
+\caption{Datasets. Individuals are split train / validation / test; test individuals never appear in training (\emph{unseen}).}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrl}
+\toprule
+KG & Classes & Indiv. & Types & Rel. facts & Description \\
+\midrule
+DBpedia & 298 & 17,295 & 17,295 & -- & abstract (49 w.) \\
+WordNet & 74,385 & 7,676 & 8,205 & 3,042 & gloss (16 w.) \\
+AIFB & 54 & 176 & 167 & 1,503 & publications (41 w.) \\
+MUTAG & 142 & 340 & 340 & 1,678 & atoms, bonds (50 w.) \\
+Battery & 23 & 10,000 & 10,000 & 6,211 & chemistry (43 w.) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\textbf{Datasets.} Table~\ref{tab:data}. DBpedia entities with their DBpedia-ontology types; WordNet instance nouns typed by synsets, with part-of between instances; the AIFB research-institute KG (positions, research topics, projects); the MUTAG mutagenicity KG (compounds linked to structure classes); and a battery-materials KG built from Materials Project data~\cite{jain2013mp} with a battery ontology (materials linked to crystals, electrode roles and structure families). The latter three come with their own small ontologies; for DBpedia and WordNet the TBox is the class hierarchy.
+
+\textbf{Tasks.} OnT's ranking protocol (its Tables 2--3), applied to individuals: \textbf{T1} type prediction over all classes; \textbf{T2} relation prediction $r(a,?)$ over all fillers of $r$; \textbf{T3} type inference, i.e.\ classes that hold only through the hierarchy and are never stated. Each is evaluated for \emph{seen} individuals (the facts held out) and \emph{unseen} individuals, plus DBpedia classes with no training individual at all. Ranking is filtered; we report MRR over up to 3,000 queries per set. Seen-individual inference is excluded because closure rows state those classes; T1 is not defined for MUTAG and battery (fewer than three direct types), giving 17 test sets.
+
+\textbf{Baselines.} (i) The \emph{OnT family}, all from the same checkpoint, TBox replay and step count as \kont{}: OnT as released~\cite{yang2025ont}; OnT-T, trained on the TBox only; and Box2EL-rw, OnT with the ABox rewritten as nominals named by their labels, rows written by OnT's own data preparation~\cite{jackermeier2024box2el}. (ii) \emph{KG embeddings} TransE, RotatE, ComplEx~\cite{bordes2013transe,sun2019rotate,trouillon2016complex}, with typing as one more relation. (iii) \emph{GNNs}: R-GCN, CompGCN, JOIE (per name) and GraphSAGE and GAT over frozen SBERT features of the same descriptions (inductive; an unseen individual keeps its graph edges)~\cite{schlichtkrull2018rgcn,vashishth2020compgcn,hao2019joie,hamilton2017sage,velickovic2018gat}; each tuned over dimension $\{64,128\}$ and learning rate $\{10^{-2},3\cdot10^{-3}\}$ with early stopping on held-out facts or validation individuals. (iv) \emph{SBERT} zero-shot~\cite{reimers2019sbert}, which compares the description with each class or filler name without any training. This gives 12 baselines in all.
+
+\textbf{Statistics.} Three seeds; per-query reciprocal ranks are averaged over seeds and differences tested with a paired bootstrap (2,000 resamples, 95\%)~\cite{efron1994bootstrap}. ``Better'' and ``worse'' below always mean significant.
+
+\section{Results}
+\label{sec:results}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_main.pdf}
+\caption{OnT's benchmark on individuals: MRR of \kont{} (red) and the best model of each baseline family per test set. Right: \kont{} minus the best of all 12 baselines on that set; $\blacktriangle$ significantly better, $\blacktriangledown$ worse, $\bullet$ tie.}
+\label{fig:main}
+\end{figure*}
+\begin{table*}[t]
+\centering
+\caption{OnT's ranking benchmark applied to KG individuals: MRR (3 seeds) of \kont{} and of the best model of each family on that set (small label). $^{-}$/$^{+}$: \kont{} significantly better / worse (paired bootstrap, 95\%). Bold: best on the set (ties counted for each). n/a: no model of the family can score the set. OnT-T: OnT trained on the TBox; Box2EL-rw: OnT with the ABox rewritten as nominals.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{table_main.tex}
+\end{table*}
+
+\textbf{Overview.} Table~\ref{tab:main} gives every number and Fig.~\ref{fig:main} shows the same results visually. In short: \kont{} is the best model on 10 of the 17 sets, more than any baseline family; it beats each family on most sets; it wins every type-inference set; and it loses only where graph structure, rather than text or hierarchy, carries the answer. The subsections below take these in turn.
+
+\subsection{\kont{} against its own family}
+Against hyperbolic ontology encoders given the same data, checkpoint and steps, \kont{} is better on 12 of the 17 sets, tied on 3 and worse on 2 (Fig.~\ref{fig:main}, Table~\ref{tab:main}). The margins are largest where the individual's text carries the signal: unseen DBpedia entities 0.91 vs 0.61 for released OnT ($+0.30$), DBpedia classes that have no training individual 0.70 vs 0.58, and WordNet typing and part-of $+0.11$ to $+0.22$ over OnT-T. Where names already identify the target, \kont{} matches or edges the nominal rewrite (battery $+0.02$, both significant; AIFB unseen typing tie). The two losses are AIFB seen typing (9 queries, seed s.d.\ 0.18) and MUTAG unseen relations ($-0.03$).
+
+\subsection{Type inference and unseen individuals}
+Type inference is the task that needs the ontology: the answer is never stated, only entailed. \kont{} wins it for unseen individuals on all three datasets against every baseline --- DBpedia 0.74 vs 0.72 (OnT-T), AIFB 0.88 vs 0.61 (Box2EL-rw), WordNet 0.09 vs 0.03 (OnT-T) --- while GNNs, which see the same hierarchy as edges, reach 0.02, 0.45 and 0.02. Unseen individuals are the second structural advantage. The six per-name models (TransE, RotatE, ComplEx, R-GCN, CompGCN, JOIE) can score only the six seen-individual sets (Fig.~\ref{fig:tally}, right); \kont{}, like OnT, answers all 17 without retraining.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_tally.pdf}
+\caption{Left: \kont{} against the best model of each family on the 17 test sets (paired bootstrap). Right: number of test sets each model can answer; per-name models cannot embed an individual that was not in training.}
+\label{fig:tally}
+\end{figure*}
+
+\subsection{\kont{} against graph models and text encoders}
+Against the best of five GNNs per set, \kont{} is better on 10, tied on 2 and worse on 5; against the best KG embedding it is better on 4 of the 6 sets those models can answer; against SBERT it is better on 14, tied on 1 and worse on 2. Graph models win where structure is the signal: the molecular graphs of MUTAG (GraphSAGE 0.53--0.59 vs 0.33), AIFB's nine seen typing queries (CompGCN 0.95), and WordNet typing, where an unseen noun keeps its synset edges (GAT 0.62 vs 0.50). SBERT's two wins are DBpedia classes with no training individual and AIFB relations of unseen individuals. Taking all 12 baselines together, \kont{} has the highest MRR on 10 of the 17 sets; no single baseline leads on more than 3 (SBERT 3, GAT 2, GraphSAGE 2, CompGCN 1, Box2EL-rw 1).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_disk.pdf}
+\caption{The battery KG in the Poincar\'e ball before (OnT-galen) and after \kont{} training. Radius is the exact hyperbolic distance from the origin (rings at 12--18, rim at 20); angles are fitted so that 2-D distances match the model's pairwise distances. After training, cathode and anode materials lie on separate arcs, each structure family forms its own sector beneath its class, and classes sit inside the individuals they type.}
+\label{fig:disk}
+\end{figure*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_depth.pdf}
+\caption{Distance from the origin by ontology level (battery KG). \kont{} orders roots $<$ families $<$ leaf families $<$ individuals; the starting model does not.}
+\label{fig:depth}
+\end{figure}
+\subsection{Ablations: descriptions and closure rows}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_ablation.pdf}
+\caption{Ablations on unseen individuals (MRR, 3 seeds, $\pm$ s.d.). Feeding \kont{} names instead of descriptions removes most of its advantage over the nominal rewrite; closure rows trade a little direct-type accuracy for large gains in type inference.}
+\label{fig:abl}
+\end{figure}
+Two choices carry \kont{}'s gains (Fig.~\ref{fig:abl}). \textbf{Descriptions:} the same \kont{} model queried with names instead of descriptions falls to the level of the rewrite (DBpedia unseen typing 0.30, WordNet 0.10), while the rewrite cannot exploit descriptions it was not trained on (battery 0.30 with descriptions vs 0.94 with names): the description is the signal, and only a model trained on descriptions uses it. \textbf{Closure rows:} without them \kont{} loses DBpedia type inference to OnT-T (0.40 vs 0.72); with them it reaches 0.74, and AIFB inference rises from 0.58 to 0.88 and WordNet from 0.04 to 0.09, at a cost on direct types (WordNet $-0.05$ to $-0.14$, DBpedia unseen classes $-0.07$) that leaves \kont{} above every OnT-family model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_geo.pdf}
+\caption{Geometry decision test: hyperbolic minus Euclidean MRR for the same rows, loss, steps, start checkpoint and dimension (95\% CI; filled = significant).}
+\label{fig:geo}
+\end{figure}
+\subsection{The ontology is kept}
+\begin{table}[t]
+\centering
+\caption{OnT's GALEN benchmark (OnT's evaluator, MRR, seed 0) after training on each KG. Pred.\ / inf.: prediction / inference test sets.}
+\label{tab:galen}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+ & DBpedia & WordNet & AIFB & MUTAG & Battery \\
+\midrule
+\multicolumn{6}{l}{\emph{Prediction} (OnT as released: 0.339)} \\
+OnT-T & 0.327 & 0.328 & 0.333 & 0.342 & 0.335 \\
+Box2EL-rw & 0.331 & 0.331 & 0.325 & 0.338 & 0.346 \\
+\textbf{\kont{}} & 0.308 & 0.321 & 0.330 & 0.332 & 0.335 \\
+\midrule
+\multicolumn{6}{l}{\emph{Inference} (OnT as released: 0.022)} \\
+OnT-T & 0.017 & 0.023 & 0.021 & 0.028 & 0.011 \\
+Box2EL-rw & 0.023 & 0.023 & 0.023 & 0.022 & 0.018 \\
+\textbf{\kont{}} & 0.018 & 0.030 & 0.008 & 0.019 & 0.008 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Training on a KG should not erase the ontology the encoder started from. On OnT's GALEN benchmark, evaluated with OnT's own code, \kont{} stays at 0.31--0.34 prediction MRR against 0.339 for the released model --- the same small cost that OnT-T and the rewrite pay for training on a new TBox (Table~\ref{tab:galen}). GALEN inference MRR is low for every model under OnT's unfiltered protocol (0.008--0.030 vs 0.022).
+
+\subsection{Is hyperbolic geometry the reason?}
+\label{sec:geo}
+
+To separate geometry from everything else, we keep everything fixed except the space. A text encoder is trained on \kont{}'s rows twice: once in a Poincar\'e ball (distance logits, HiT's centripetal term, Eq.~\eqref{eq:score} for scoring) and once in Euclidean space (cosine logits). Rows, loss, steps, starting checkpoint and dimension are identical within each pair, and both arms use the same in-batch softmax loss so that the loss cannot favour either space. We run three matched pairs: from SBERT at 384-d, from OnT at 384-d, and from SBERT projected to 32-d (Fig.~\ref{fig:geo}). Geometry is not a general advantage at this scale: hyperbolic is better on 2, 2 and 4 of the 17 sets, tied on 10, 11 and 6, and worse on 5, 4 and 7. Where it helps is exactly where theory predicts~\cite{nickel2017poincare}: hierarchical inference --- AIFB type inference for unseen individuals $+0.13$ [0.07, 0.19], $+0.11$ [0.06, 0.17] and $+0.14$ [0.10, 0.19] in the three pairs --- and compact embeddings of a deep hierarchy (DBpedia inference at 32-d, $+0.03$). It costs on flat relations at low dimension (battery at 32-d, $-0.10$).
+
+\subsection{The learned space follows the ontology}
+\label{sec:space}
+
+A hyperbolic ontology embedding should put general concepts near the origin, specific ones farther out, and individuals in their own branch. We measured this in \kont{}'s ball on the battery KG, against the starting OnT model (Figs.~\ref{fig:disk}, \ref{fig:depth}). \textbf{Depth follows the hierarchy:} median distance from the origin grows from tree roots (11.5--11.8) to families and roles (14.3), leaf families (16.7), elements (18.5), materials (18.8) and crystals (19.0; radius 19.6); every subclass axiom puts the child farther out than its parent (16/16, vs 12/16 before training; Spearman between depth and radius 0.81 vs 0.67). \textbf{Individuals fall in the right branch:} for held-out crystals, the own structure family is the nearest of nine classes 95\% of the time by plain distance (before: 30\%, majority class: 47\%), and 98.8\% through the learned relation; the ten nearest crystals share the family 95\% of the time (chance 33\%). \textbf{The geometry is faithful to the ontology graph:} the ontology's subclass edges can be recovered from distances alone with MAP 0.94 (before 0.40, random 0.24), and graph path length correlates with distance at Spearman 0.83 (before 0.43).
+
+\begin{table}[t]
+\centering
+\caption{Battery KG, 1,018 held-out materials (H@1; MRR for the TBox). Role and family are predicted with those lines removed from the description.}
+\label{tab:battery}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Model & Mat. type & Cryst. type & Role & Family & TBox MRR \\
+\midrule
+OnT-galen (start) & 0.000 & \textbf{1.000} & 0.67 & 0.30 & 0.28 \\
+\textbf{\kont{}} & \textbf{1.000} & 0.997 & \textbf{1.000} & \textbf{0.988} & \textbf{0.969} \\
+\kont{} without TBox rows & 0.641 & 0.639 & \textbf{1.000} & 0.977 & 0.313 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\textbf{The axioms matter.} On the battery KG with 1,018 held-out materials (Table~\ref{tab:battery}), removing the TBox replay while keeping every KG fact drops material and crystal typing from 1.00 to 0.64 and the hierarchy's MRR from 0.97 to 0.31, while roles and families, which come from relation facts, survive. The ontology is what gives \kont{} its type reasoning.
+
+\section{Discussion and Limitations}
+\begin{itemize}
+\item \textbf{Where \kont{} loses.} Graph networks win when graph structure is the signal (MUTAG molecules, AIFB's nine seen queries, WordNet typing via synset edges). \kont{} reads an individual's text, not its neighbourhood; adding neighbour facts to the description is a direct way to close this gap.
+\item \textbf{Geometry.} The hyperbolic ball helps hierarchical inference and low dimensions; for flat relations and large dimensions it is neutral, and at 32-d it can cost.
+\item \textbf{Closure rows} trade some direct-type accuracy for inference; they are the right default when ancestors matter.
+\item \textbf{Descriptions.} \kont{} needs a textual description per individual; where only an opaque identifier exists, it reduces to the nominal rewrite.
+\item \textbf{Scale.} The largest ontology is WordNet (74k classes); the battery KG's role and family labels are rule-assigned, so near-perfect scores there partly reflect the rules.
+\end{itemize}
+
+\section{Conclusion}
+\kont{} extends hyperbolic language-model ontology encoders from concepts to the individuals of a knowledge graph, without new parameters and inductively. On OnT's own benchmark extended to five KGs it outperforms the OnT family and graph networks on most test sets, is the only ontology model that handles unseen individuals throughout, wins type inference everywhere, and keeps the ontology it started from. Its ball is organised by the ontology: general classes near the centre, specific ones farther out, and each individual in its own branch. Adding graph-neighbour facts to the descriptions and scaling to larger ontologies are the next steps.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

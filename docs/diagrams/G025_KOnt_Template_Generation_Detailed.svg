@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1965" viewBox="0 0 2600 1965" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="2600" height="1965" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F">K-Ont template generation</text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563">From a chemical system to ranked crystal structures: K-Ont chooses known frameworks; chemistry rules build and check the structures; CHGNet selects; every step with its check against the previous method</text>
+<rect x="30" y="100" width="2540" height="215" rx="6" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+<path d="M30,128 L30,106 Q30,100 36,100 L2564,100 Q2570,100 2570,106 L2570,128 z" fill="#1F3A5F"/>
+<text x="42.0" y="118.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">0 · Prepared once — resources R1–R6 used by the steps below</text>
+<rect x="30" y="333" width="2540" height="180" rx="6" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+<path d="M30,361 L30,339 Q30,333 36,333 L2564,333 Q2570,333 2570,339 L2570,361 z" fill="#1F3A5F"/>
+<text x="42.0" y="351.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">1 · B1 Formula generation  (abox/gen30k_compositions.py)</text>
+<rect x="30" y="533" width="1260" height="790" rx="6" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+<path d="M30,561 L30,539 Q30,533 36,533 L1284,533 Q1290,533 1290,539 L1290,561 z" fill="#1F3A5F"/>
+<text x="42.0" y="551.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">2A · Path A — one-to-one templates  (abox/gen30k_templates.py)</text>
+<rect x="1310" y="533" width="1260" height="790" rx="6" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+<path d="M1310,561 L1310,539 Q1310,533 1316,533 L2564,533 Q2570,533 2570,539 L2570,561 z" fill="#1F3A5F"/>
+<text x="1322.0" y="551.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">2B · Path B — host-based templates, mixed-site  (abox/gen30k_mixed.py)</text>
+<rect x="30" y="1343" width="2540" height="140" rx="6" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+<path d="M30,1371 L30,1349 Q30,1343 36,1343 L2564,1343 Q2570,1343 2570,1349 L2570,1371 z" fill="#86215D"/>
+<text x="42.0" y="1361.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">3 · Optional proposer — CrystaLLM-large  (abox/gen30k_large.py)</text>
+<rect x="30" y="1503" width="2540" height="225" rx="6" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+<path d="M30,1531 L30,1509 Q30,1503 36,1503 L2564,1503 Q2570,1503 2570,1509 L2570,1531 z" fill="#4C3577"/>
+<text x="42.0" y="1521.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">4 · B7 Physics-based selection  (abox/gen30k_audit.py · abox/gen30k_rerank.py)</text>
+<rect x="30" y="1748" width="2540" height="203" rx="6" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+<path d="M30,1776 L30,1754 Q30,1748 36,1748 L2564,1748 Q2570,1748 2570,1754 L2570,1776 z" fill="#1F3A5F"/>
+<text x="42.0" y="1766.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">5 · Release and hand-off  (abox/gen30k_package.py)</text>
+<polyline points="1338,435.0 1356,435.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="418.0,741 418.0,759" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="418.0,927 418.0,945" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="418.0,1113 418.0,1131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1698.0,741 1698.0,759" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1698.0,927 1698.0,945" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1698.0,1113 1698.0,1131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1506.0,499 1506,521 603,521 603.0,573" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="962.3" y="513" width="175.4" height="15" fill="white"/>
+<text x="965.3" y="523.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">formulas with a same-pattern template</text>
+<polyline points="1506,521 1957,521 1957.0,573" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1687.9" y="513" width="144.3" height="15" fill="white"/>
+<text x="1690.9" y="523.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">formulas with a same-ratio host</text>
+<polyline points="521.6,1587.0 555.6,1587.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1029.2,1587.0 1063.2,1587.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1536.8000000000002,1587.0 1570.8000000000002,1587.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="2044.4,1587.0 2078.4,1587.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="418.0,1299 418,1333 40,1333 40,1587 48.0,1587.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1698.0,1299 1698,1333 418,1333" fill="none" stroke="#475569" stroke-width="1.6"/>
+<polyline points="282.0,1469 282.0,1541" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,5" marker-end="url(#a)"/>
+<polyline points="40,1587 40,1883 48,1861.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="659.0,1861.0 679.0,1861.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1290.0,1861.0 1310.0,1861.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="2315.2000000000003,1633 2315.2000000000003,1786" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,5" marker-end="url(#a)"/>
+<rect x="2255.2" y="1730" width="120.0" height="15" fill="white"/>
+<text x="2258.2" y="1740.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">planned: B7 on the release</text>
+<rect x="1340" y="22" width="196" height="30" rx="5" fill="#E7F4EC" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="1376.1" y="41.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="11" font-weight="bold" fill="#1F5A38">K-Ont (learned ranking)</text>
+<rect x="1544" y="22" width="196" height="30" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="1604.4" y="41.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="11" font-weight="bold" fill="#264D6E">Chemistry rule</text>
+<rect x="1748" y="22" width="196" height="30" rx="5" fill="#F1ECF8" stroke="#6B4FA0" stroke-width="1.25"/>
+<text x="1800.7" y="41.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="11" font-weight="bold" fill="#4C3577">Physics (CHGNet)</text>
+<rect x="1952" y="22" width="196" height="30" rx="5" fill="#FCEAF3" stroke="#B83280" stroke-width="1.25"/>
+<text x="1994.7" y="41.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="11" font-weight="bold" fill="#86215D">Generative (optional)</text>
+<rect x="2156" y="22" width="196" height="30" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.25"/>
+<text x="2214.2" y="41.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="11" font-weight="bold" fill="#374151">Data / resource</text>
+<rect x="2360" y="22" width="196" height="30" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="2411.9" y="41.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="11" font-weight="bold" fill="#7A5410">Check vs previous</text>
+<rect x="48.0" y="138" width="404.0" height="162" rx="5" fill="#E7F4EC" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="57.0" y="161.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F5A38">R1  K-Ont retriever</text>
+<text x="57.0" y="181.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">data/runs/kont_fw_minimal_plain/final</text>
+<text x="57.0" y="198.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">composition-only query → cosine over known materials</text>
+<text x="57.0" y="215.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">trained on K-Ont-seen materials only (internal-architecture</text>
+<text x="57.0" y="233.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">diagram, lane 5)</text>
+<rect x="468.0" y="138" width="404.0" height="162" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.25"/>
+<text x="477.0" y="161.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#374151">R2  Known-structure pool · 10,267</text>
+<text x="477.0" y="181.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">5,000 knowledge-graph + 5,267 extra Materials Project materials</text>
+<text x="477.0" y="198.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">full sentence + CIF per material</text>
+<text x="477.0" y="215.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">indexed by anonymous formula and O count</text>
+<rect x="888.0" y="138" width="404.0" height="162" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.25"/>
+<text x="897.0" y="161.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#374151">R3  Host library · 254 hosts</text>
+<text x="897.0" y="181.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">single-metal Li–M–O oxides, E_hull ≤ 0.05 eV/atom, primitive ≤ 24</text>
+<text x="897.0" y="198.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">atoms</text>
+<text x="897.0" y="215.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">lowest energy per formula + space group</text>
+<text x="897.0" y="233.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">LiMO₂ 34 · Li₂MO₃ 25 · Li₂MO₂ 14 · LiM₂O₄ 13 · …</text>
+<rect x="1308.0" y="138" width="404.0" height="162" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="1317.0" y="161.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">R4  Bond floors · 451 real oxides</text>
+<text x="1317.0" y="181.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">shortest distances in real MP Li–M–O oxides</text>
+<text x="1317.0" y="198.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">cation–O 1.70 Å · O–O 2.30 Å · cation–cation 2.30 Å</text>
+<text x="1317.0" y="215.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">real oxides pass 92.5%</text>
+<rect x="1728.0" y="138" width="404.0" height="162" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.25"/>
+<text x="1737.0" y="161.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#374151">R5  Reference hull · 2,566 entries</text>
+<text x="1737.0" y="181.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Materials Project GGA/GGA+U entries for Li–Al–Fe–Mn–Ni–V–O</text>
+<text x="1737.0" y="198.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">and its sub-systems</text>
+<text x="1737.0" y="215.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">pymatgen PhaseDiagram per chemical system</text>
+<rect x="2148.0" y="138" width="404.0" height="162" rx="5" fill="#F1ECF8" stroke="#6B4FA0" stroke-width="1.25"/>
+<text x="2157.0" y="161.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#4C3577">R6  CHGNet force field</text>
+<text x="2157.0" y="181.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">machine-learned interatomic potential (Deng et al., 2023)</text>
+<text x="2157.0" y="198.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">energies on the MP-corrected scale</text>
+<text x="2157.0" y="215.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">MAE 0.022 eV/atom on 60 known cathodes (Step 31)</text>
+<rect x="48" y="371" width="1290" height="128" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="85.2" y="394.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Enumerate charge-balanced compositions for each chemical system</text>
+<text x="85.2" y="414.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">system = Li + 1–5 of {Al, Fe, Mn, Ni, V} + O (31 systems); integer amounts in lowest terms; ≤ 30 atoms per formula unit; Li 15–75% of cations; metals ≤ 8 / 6 / 4</text>
+<text x="85.2" y="431.2" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">keep if  Σ n_i·q_i(min) ≤ 2·n_O ≤ Σ n_i·q_i(max)     Li⁺  Al³⁺  Fe²⁺/³⁺  Mn²⁺/³⁺/⁴⁺  Ni²⁺/³⁺  V³⁺/⁴⁺/⁵⁺  O²⁻</text>
+<text x="85.2" y="448.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• each formula tagged with its anonymous formula and how many pool materials (R2) share it; formulas already in MP flagged</text>
+<rect x="56" y="380" width="22.2" height="17" rx="8.5" fill="#3B6E99"/>
+<text x="61.0" y="391.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">B1</text>
+<rect x="1356" y="371" width="600" height="128" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.25"/>
+<text x="1365.0" y="394.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#374151">Output: compositions.json</text>
+<text x="1365.0" y="414.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">4,463 formulas selected over 31 systems</text>
+<text x="1365.0" y="431.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">5 ternary 563 · 10 quaternary 1,500 · 10 quinary 1,500 · 5 senary 750 · 1 septenary 150</text>
+<text x="1365.0" y="448.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">example: Li–Al–V–O → Li₃Al₃V₂O₁₀ · Li–Al–Mn–O → Li₃MnAl₃O₈</text>
+<rect x="1974" y="371" width="578" height="128" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="1983.0" y="391.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="1983.0" y="410.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Standard charge-neutrality filter (SMACT-style): 229 selected formulas already exist in MP, so it</text>
+<text x="1983.0" y="427.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">yields real compounds; excludes Ni⁺, Mn⁷⁺</text>
+<text x="1983.0" y="444.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">6- and 7-element systems have no one-to-one template → Path B is required</text>
+<rect x="48" y="573" width="740" height="168" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="85.8" y="596.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Candidates</text>
+<text x="85.8" y="616.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">anonymous formula = amounts without element names: Li₃Al₃V₂O₁₀ → A₃B₃C₂D₁₀</text>
+<text x="85.8" y="633.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• oxide key = anonymous formula + O count, so O stays on O sites</text>
+<text x="85.8" y="650.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• candidates = pool materials (R2) with the same key and a different formula</text>
+<text x="85.8" y="668.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">stage cands → template_candidates.json</text>
+<rect x="56" y="582" width="22.8" height="17" rx="8.5" fill="#3B6E99"/>
+<text x="61.0" y="593.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">A2</text>
+<rect x="806" y="573" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="815.0" y="593.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="815.0" y="612.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">A₃B₃C₂D₁₀ | O10 → 24 candidates</text>
+<rect x="806" y="647" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="815.0" y="667.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="815.0" y="686.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Ceiling: the right framework is in the pool for 85.6% of 902 held-out materials</text>
+<text x="815.0" y="702.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">(90.9% with R2); CrystaLLM&#x27;s first sample is right 48.3%</text>
+<rect x="48" y="759" width="740" height="168" rx="5" fill="#E7F4EC" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="85.8" y="782.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F5A38">K-Ont ranking</text>
+<text x="85.8" y="802.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">query: &quot;Material: Li3Al3V2O10 (gen30k) · Type: substance · Chemical system: Al-Li-O-V · Sites: 36</text>
+<text x="85.8" y="818.5" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">(Li:6, Al:6, V:4, O:20)&quot;</text>
+<text x="85.8" y="835.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• query and each candidate sentence encoded by R1 and L2-normalised</text>
+<text x="85.8" y="852.2" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">score = cos(q, c);  sorted;  top 30 kept</text>
+<text x="85.8" y="869.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">stage score (.venv) → template_scores.json</text>
+<rect x="56" y="768" width="22.8" height="17" rx="8.5" fill="#2E7D4F"/>
+<text x="61.0" y="779.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">A3</text>
+<rect x="806" y="759" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="815.0" y="779.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="815.0" y="798.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Li₃Ti₂V₃O₁₀ 0.908 · Li₃V₃Cr₂O₁₀ 0.841 · Li₃Ti₂Mn₃O₁₀ 0.780 (all P-1)</text>
+<rect x="806" y="833" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="815.0" y="853.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="815.0" y="872.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">First pick right (902 held-out): K-Ont 60.5% vs Hautier 52.1% (+8.4 [5.5, 11.2]).</text>
+<text x="815.0" y="888.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">New formulas: first pick stable 51.8% vs random 43.3%</text>
+<rect x="48" y="945" width="740" height="168" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="85.8" y="968.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Element substitution and cell scaling</text>
+<text x="85.8" y="988.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• pair elements by amount in the formula, then by electronegativity</text>
+<text x="85.8" y="1005.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• replace species site by site; reject if the formula changes or O does not map to O</text>
+<text x="85.8" y="1022.3" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">V_new = V_old · Σ n·r³(new) / Σ n·r³(old)        r = atomic radius</text>
+<text x="85.8" y="1039.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">substitute() in gen30k_templates.py</text>
+<rect x="56" y="954" width="22.8" height="17" rx="8.5" fill="#3B6E99"/>
+<text x="61.0" y="965.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">A4</text>
+<rect x="806" y="945" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="815.0" y="965.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="815.0" y="984.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Ti → V, V → Al, Li → Li, O → O · 191.3 → 174.7 Å³</text>
+<rect x="806" y="1019" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="815.0" y="1039.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="815.0" y="1058.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Same accuracy as Hautier&#x27;s placement (60.4%) and an oxidation-state-aware rule</text>
+<text x="815.0" y="1074.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">(60.3%) vs ours 60.5%: errors come from the framework choice</text>
+<rect x="48" y="1131" width="740" height="168" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="85.8" y="1154.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Bond check and de-duplication</text>
+<text x="85.8" y="1174.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">stretch = max( floor / shortest distance )  over cation–O, O–O, cation–cation  (R4)</text>
+<text x="85.8" y="1191.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• ≤ 1: keep · ≤ 1.10: rescale the cell, record the stretch · &gt; 1.10: reject</text>
+<text x="85.8" y="1208.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• StructureMatcher (ltol 0.2, stol 0.3, 5°) removes duplicates; ≤ 5 per formula in K-Ont order</text>
+<text x="85.8" y="1225.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">stage build → templates/*.cif + templates_manifest.json</text>
+<rect x="56" y="1140" width="22.8" height="17" rx="8.5" fill="#3B6E99"/>
+<text x="61.0" y="1151.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">A6</text>
+<rect x="806" y="1131" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="815.0" y="1151.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="815.0" y="1170.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">shortest distance 1.79 Å · stretch 1.0 · kept as G025-Li-Al-V-O-0115</text>
+<rect x="806" y="1205" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="815.0" y="1225.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="815.0" y="1244.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">The earlier 0.5 Å clash check let through structures only 54% physical; with the</text>
+<text x="815.0" y="1260.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">floors 100% of the release passes</text>
+<rect x="1328" y="573" width="740" height="168" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="1365.2" y="596.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Hosts with the same Li : M : O ratio</text>
+<text x="1365.2" y="616.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• hosts in R3 whose Li : M : O ratio matches the formula</text>
+<text x="1365.2" y="633.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• supercell multiplicities that keep ≤ 48 atoms</text>
+<text x="1365.2" y="650.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• every split of the metal sites among the system&#x27;s metals that charge-balances</text>
+<text x="1365.2" y="668.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">stages hosts, plan → mixed_hosts.json, mixed_plan.json</text>
+<rect x="1336" y="582" width="22.2" height="17" rx="8.5" fill="#3B6E99"/>
+<text x="1341.0" y="593.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">B2</text>
+<rect x="2086" y="573" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="2095.0" y="593.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="2095.0" y="612.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Li₃MnAl₃O₈ → ratio 3 : 4 : 8 → 9 hosts</text>
+<rect x="2086" y="647" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="2095.0" y="667.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="2095.0" y="686.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Needed because multi-metal formulas rarely have a same-pattern compound:</text>
+<text x="2095.0" y="702.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">host-based templates give 82.5% of the release, all 6- and 7-element systems</text>
+<rect x="1328" y="759" width="740" height="168" rx="5" fill="#E7F4EC" stroke="#2E7D4F" stroke-width="1.25"/>
+<text x="1365.2" y="782.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F5A38">K-Ont host ranking</text>
+<text x="1365.2" y="802.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• same retriever (R1) and composition-only query as A3</text>
+<text x="1365.2" y="819.2" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">score = cos(q, host)</text>
+<text x="1365.2" y="836.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• top 3 hosts built; every host for one-metal formulas</text>
+<text x="1365.2" y="853.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">stage score (.venv) → mixed_scores.json</text>
+<rect x="1336" y="768" width="22.2" height="17" rx="8.5" fill="#2E7D4F"/>
+<text x="1341.0" y="779.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">B3</text>
+<rect x="2086" y="759" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="2095.0" y="779.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="2095.0" y="798.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Li₃Mn₄O₈ (Cm) 0.754 · Li₃Mn₄O₈ (C2/m) 0.643 · Li₃Ni₄O₈ 0.588</text>
+<rect x="2086" y="833" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="2095.0" y="853.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="2095.0" y="872.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">After relaxation the K-Ont host is lower in energy than a random host: +29.8</text>
+<text x="2095.0" y="888.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">[19.3, 39.8] (300 formulas)</text>
+<rect x="1328" y="945" width="740" height="168" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="1365.2" y="968.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Supercell and Ewald ordering</text>
+<text x="1365.2" y="988.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• supercell: all Hermite normal forms of multiplicity m; the most compact is kept</text>
+<text x="1365.2" y="1005.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• one average oxidation state per metal (same fraction of each allowed range)</text>
+<text x="1365.2" y="1022.3" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">F = Ewald matrix (unit charges, once per supercell);   E(q) = qᵀ F q</text>
+<text x="1365.2" y="1039.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• 32–64 random starts + greedy pair swaps; 3 lowest distinct orderings kept</text>
+<rect x="1336" y="954" width="22.2" height="17" rx="8.5" fill="#3B6E99"/>
+<text x="1341.0" y="965.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">B5</text>
+<rect x="2086" y="945" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="2095.0" y="965.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="2095.0" y="984.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">3 Al + 1 Mn on 4 metal sites: one distinct ordering (all equivalent)</text>
+<rect x="2086" y="1019" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="2095.0" y="1039.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="2095.0" y="1058.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Real ordering ranked 1st: 15.2% vs 6.4% random (+8.8 [6.2, 11.3], 657 known</text>
+<text x="2095.0" y="1074.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">oxides); F equals pymatgen&#x27;s Ewald sum (−462.5858)</text>
+<rect x="1328" y="1131" width="740" height="168" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="1365.2" y="1154.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Volume, bond check, de-duplication</text>
+<text x="1365.2" y="1174.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">V_new = V_host · Σ n·r³(new) / Σ n·r³(host)</text>
+<text x="1365.2" y="1191.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• same bond floors (R4) and ≤ 10% stretch as A6</text>
+<text x="1365.2" y="1208.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• StructureMatcher de-duplication across hosts and orderings</text>
+<text x="1365.2" y="1225.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• one metal (ternaries): plain swap M′ → M on every host (223 CIFs)</text>
+<rect x="1336" y="1140" width="22.2" height="17" rx="8.5" fill="#3B6E99"/>
+<text x="1341.0" y="1151.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">B6</text>
+<rect x="2086" y="1131" width="466" height="66" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="2095.0" y="1151.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#334155">Example</text>
+<text x="2095.0" y="1170.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">kept as G025-Li-Al-Mn-O-0399 · relaxed E_hull 0.029 eV/atom</text>
+<rect x="2086" y="1205" width="466" height="94" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="2095.0" y="1225.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#7A5410">Check</text>
+<text x="2095.0" y="1244.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">After relaxation the Ewald ordering is lower in energy than a random ordering for</text>
+<text x="2095.0" y="1260.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">130 of 300 formulas, higher for 13</text>
+<rect x="48" y="1381" width="1560" height="88" rx="5" fill="#FCEAF3" stroke="#B83280" stroke-width="1.25" stroke-dasharray="6,4"/>
+<text x="57.0" y="1404.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#86215D">Generative proposals (switched on per chemistry)</text>
+<text x="57.0" y="1424.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">prompt = &quot;data_&quot; + formula × Z   (Z ∈ {1, 2, 4}, ≤ 40 atoms) · 201.7 M parameters · T = 0.8, top-k 10 · 5 samples per formula</text>
+<text x="57.0" y="1441.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• each sample: parse → composition check → bond floors (A6) → de-duplication → candidate set</text>
+<rect x="1626" y="1381" width="926" height="88" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="1635.0" y="1401.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" font-weight="bold" fill="#7A5410">Check</text>
+<text x="1635.0" y="1420.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">Known materials: one answer right 61.7% → 69.3% with CrystaLLM (+7.6). New Li-oxide formulas: +2.5 [0.0, 5.8] at 16–97 s per sample → off for the 30k set</text>
+<rect x="48.0" y="1541" width="473.6" height="92" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.25"/>
+<text x="57.0" y="1564.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#374151">Candidate set per formula</text>
+<text x="57.0" y="1584.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">A6 + B6 outputs (+ CrystaLLM samples when on)</text>
+<text x="57.0" y="1601.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">K-Ont rank and score carried along</text>
+<rect x="555.6" y="1541" width="473.6" height="92" rx="5" fill="#F1ECF8" stroke="#6B4FA0" stroke-width="1.25"/>
+<text x="564.6" y="1564.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#4C3577">Single point (R6)</text>
+<text x="564.6" y="1584.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">e₀ = E_CHGNet(s) / N</text>
+<text x="564.6" y="1601.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">for every candidate; no relaxation</text>
+<rect x="1063.2" y="1541" width="473.6" height="92" rx="5" fill="#F1ECF8" stroke="#6B4FA0" stroke-width="1.25"/>
+<text x="1072.2" y="1564.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#4C3577">Rank by e₀, relax the top 3</text>
+<text x="1072.2" y="1584.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">FIRE, fmax 0.1 eV/Å, ≤ 300 steps</text>
+<text x="1072.2" y="1601.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">2.5 s each on the GPU; records e₁, steps, ΔV</text>
+<rect x="1570.8000000000002" y="1541" width="473.6" height="92" rx="5" fill="#F1ECF8" stroke="#6B4FA0" stroke-width="1.25"/>
+<text x="1579.8" y="1564.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#4C3577">Pick</text>
+<text x="1579.8" y="1584.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">ŝ = argmin e₁</text>
+<text x="1579.8" y="1601.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">K-Ont rank breaks ties ≤ 10 meV/atom (known-material pipeline)</text>
+<rect x="2078.4" y="1541" width="473.6" height="92" rx="5" fill="#F1ECF8" stroke="#6B4FA0" stroke-width="1.25"/>
+<text x="2087.4" y="1564.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#4C3577">Stability (R5)</text>
+<text x="2087.4" y="1584.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">E_hull = e₁ − E_hull-ref(composition)</text>
+<text x="2087.4" y="1601.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">stable if ≤ 0.1 eV/atom</text>
+<rect x="48" y="1645" width="2010" height="68" rx="5" fill="#FFF7E6" stroke="#C08A2B" stroke-width="1.25"/>
+<text x="57.0" y="1665.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" font-weight="bold" fill="#7A5410">Check (400 new one-to-one formulas, share stable ≤ 0.1 eV/atom)</text>
+<text x="57.0" y="1684.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">random 43.2% → K-Ont first pick 51.7% → CHGNet single-point 63.2% → + relax top 3 68.0% (pool ceiling 69.5%).  Known materials (300): full system 70.7% vs CrystaLLM × 8 + CHGNet 63.7%</text>
+<rect x="48" y="1786" width="611.0" height="150" rx="5" fill="#E8F0F8" stroke="#3B6E99" stroke-width="1.25"/>
+<text x="57.0" y="1809.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#264D6E">Selection</text>
+<text x="57.0" y="1829.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• knowledge sources interleaved best-first (K-Ont rank, Ewald rank)</text>
+<text x="57.0" y="1846.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• round-robin over formulas; quota 970 per system</text>
+<text x="57.0" y="1863.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• cross-source de-duplication</text>
+<text x="57.0" y="1881.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• formulas already in Materials Project flagged (286 formulas, 1,170 CIFs)</text>
+<rect x="679.0" y="1786" width="611.0" height="150" rx="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.8"/>
+<text x="688.0" y="1809.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#111827">Release: 26,193 CIFs</text>
+<text x="688.0" y="1829.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">970 × 26 multi-metal systems + 973 ternary</text>
+<text x="688.0" y="1846.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">4,595 one-to-one · 21,598 host-based</text>
+<text x="688.0" y="1863.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">10,675 formulas · 1,089 known frameworks</text>
+<text x="688.0" y="1881.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">100% pass the bond floors (R4)</text>
+<text x="688.0" y="1898.1" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">data/gen30k/release/&lt;system&gt;/*.cif</text>
+<rect x="1310.0" y="1786" width="611.0" height="150" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.25"/>
+<text x="1319.0" y="1809.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#334155">manifest.csv — one row per CIF</text>
+<text x="1319.0" y="1829.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">id · system · formula · formula_in_MP</text>
+<text x="1319.0" y="1845.5" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">source · template_id / host_id</text>
+<text x="1319.0" y="1862.0" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">kont_rank · kont_score · cell_stretch</text>
+<text x="1319.0" y="1878.5" font-family="Consolas, Cambria Math, monospace" font-size="12.5" fill="#1F2937">supercell · metal_counts · ewald_rank · path</text>
+<text x="1319.0" y="1895.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-style="italic" fill="#4B5563">every structure traceable to a known framework and the score that chose it</text>
+<rect x="1941.0" y="1786" width="611.0" height="150" rx="5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.25"/>
+<text x="1950.0" y="1809.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#111827">Hand-off</text>
+<text x="1950.0" y="1829.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• B7 on the full release (next step, ~1 day GPU)</text>
+<text x="1950.0" y="1846.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• DFT on the top ~100 by E_hull (planned, needs a server)</text>
+<text x="1950.0" y="1863.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">• head-to-head with a diffusion generator on the same formulas and checks (planned)</text>
+</svg>

@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,array,tabularx,enumitem,titlesec,amssymb}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}{../figs/}}
+\definecolor{kont}{HTML}{B3123F}\definecolor{ink}{HTML}{1D2129}\definecolor{muted}{HTML}{5B6472}
+\definecolor{win}{HTML}{2E8B57}\definecolor{loss}{HTML}{C0392B}\definecolor{tile}{HTML}{FBEAEF}\definecolor{tilec}{HTML}{F3F4F6}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{kont}\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\setlist{nosep,leftmargin=1.2em}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\tilebox}[3]{\colorbox{tile}{\parbox[t][1.75cm][t]{0.225\textwidth}{\centering\vspace{3pt}{\color{kont}\fontsize{17}{19}\selectfont\bfseries #1}\\[3pt]{\footnotesize\color{ink}#2}\\[1pt]{\scriptsize\color{muted}#3}}}}
+\newcommand{\verdict}[2]{\par\smallskip\noindent\colorbox{#1!10}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small\textbf{\color{#1}Verdict.} #2}}\par\medskip}
+\newcommand{\what}[1]{\noindent{\small\color{muted}\textbf{What was tested.} #1}\par\smallskip}
+\pagestyle{plain}
+\begin{document}
+
+\begin{center}
+{\color{kont}\Huge\bfseries K-Ont}\\[4pt]
+{\Large\color{ink} Main experiments: results at a glance}\\[3pt]
+{\small\color{muted} All numbers are means over 3 seeds unless stated; ``better / worse'' means significant (paired bootstrap, 95\%). 30 November 2026.}
+\end{center}
+\vspace{4pt}
+
+\noindent\tilebox{12 / 3 / 2}{wins / ties / losses vs the OnT family}{17 test sets, 5 KGs}\hfill
+\tilebox{10 / 2 / 5}{wins / ties / losses vs 5 graph networks}{R-GCN, CompGCN, JOIE, SAGE, GAT}\hfill
+\tilebox{10 of 17}{sets where K-Ont is the top model}{no other model tops more than 3}\hfill
+\tilebox{3 of 3}{type-inference sets won}{unseen individuals; GNNs 0.02--0.45}
+
+\vspace{6pt}
+\noindent\tilebox{17 of 17}{test sets answerable}{per-name models: 6 of 17}\hfill
+\tilebox{0.31--0.34}{GALEN prediction MRR kept}{released OnT: 0.339}\hfill
+\tilebox{16 / 16}{subclass axioms ordered in the ball}{starting model: 12 / 16}\hfill
+\tilebox{95\%}{held-out crystals in their own branch}{starting model: 30\%}
+
+\vspace{10pt}
+\noindent{\large\bfseries\color{ink} Scorecard}\par\smallskip
+\noindent\small
+\begin{tabularx}{\textwidth}{@{}l X c@{}}
+\toprule
+Category & Result & Verdict \\
+\midrule
+1. OnT's benchmark on individuals & Best or tied on most sets; large margins where the individual's text carries the signal & {\color{win}\textbf{strong}} \\
+2. vs baseline families & Beats OnT family (12/3/2), GNNs (10/2/5), SBERT (14/1/2); per-name models cannot answer unseen sets & {\color{win}\textbf{strong}} \\
+3. Ablations & Descriptions carry the gain; closure rows fix type inference & {\color{win}\textbf{confirms design}} \\
+4. Ontology kept (GALEN) & Prediction 0.31--0.34 vs 0.339, same cost as other OnT variants & {\color{win}\textbf{passed}} \\
+5. Hyperbolic vs Euclidean & Helps hierarchical inference and low dimension; neutral otherwise & {\color{muted}\textbf{mixed}} \\
+6. Hyperbolic space structure & Depth, branches and edges all follow the ontology & {\color{win}\textbf{strong}} \\
+7. Battery KG checks & Typing 100\% / 99.7\%; without axioms 64\% & {\color{win}\textbf{passed}} \\
+8. Other domains & Unseen individuals typed 80--100\% vs 0--39\% for OnT; as classifier features mixed & {\color{muted}\textbf{mixed}} \\
+Where K-Ont loses & Graph networks on structure-heavy sets (MUTAG, AIFB seen typing, WordNet typing) & {\color{loss}\textbf{reported}} \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\newpage
+\section{OnT's own benchmark, extended to individuals}
+\what{OnT's ranking tasks and score applied to the individuals of five KGs: type prediction (T1), relation prediction (T2) and type inference (T3, classes that hold only through the hierarchy), for individuals seen in training and never seen, plus DBpedia classes with no training individual --- 17 test sets. K-Ont against 12 baselines, same checkpoint and step budget for the OnT family.}
+\begin{center}\includegraphics[width=\textwidth]{heatmap.pdf}\end{center}
+{\footnotesize\color{muted} MRR of every model on every test set. Boxed: best in the column. n/a: the model cannot score individuals it was not trained on.}
+\begin{center}\includegraphics[width=\textwidth]{fig_main.pdf}\end{center}
+\begin{itemize}
+\item Unseen DBpedia entities: \textbf{0.91} vs 0.61 for released OnT; classes with no training individual \textbf{0.70} vs 0.58.
+\item Type inference on unseen individuals is won on all three datasets: DBpedia \textbf{0.74} vs 0.72, AIFB \textbf{0.88} vs 0.61, WordNet \textbf{0.09} vs 0.03.
+\item Battery relations \textbf{0.95} vs 0.94 (rewrite) and 0.31 (released OnT).
+\end{itemize}
+\verdict{win}{K-Ont is the top model on 10 of 17 sets; no other model tops more than 3.}
+
+\newpage
+\section{Against each baseline family}
+\what{K-Ont against the best model of each family on each test set, and how many sets each model can answer at all.}
+\begin{center}\includegraphics[width=\textwidth]{fig_tally.pdf}\end{center}
+\begin{itemize}
+\item \textbf{OnT family} (released, TBox-trained, Box2EL rewrite): 12 better, 3 tied, 2 worse.
+\item \textbf{Graph networks}: 10 better, 2 tied, 5 worse. They win where structure is the signal: MUTAG molecules (GraphSAGE 0.53--0.59 vs 0.33), AIFB's 9 seen typing queries (CompGCN 0.95), WordNet typing via synset edges (GAT 0.62 vs 0.50).
+\item \textbf{KG embeddings} (TransE, RotatE, ComplEx) and R-GCN, CompGCN, JOIE answer only the 6 seen-individual sets.
+\end{itemize}
+\verdict{win}{K-Ont leads on more sets than any baseline (10 of 17) and is the only ontology model that handles unseen individuals throughout.}
+
+\section{Ablations: what makes K-Ont work}
+\what{The same trained K-Ont queried with names instead of descriptions; K-Ont with and without closure rows (one row per class the reasoner entails).}
+\begin{center}\includegraphics[width=0.62\textwidth]{fig_ablation.pdf}\end{center}
+\begin{itemize}
+\item \textbf{Descriptions carry the gain}: with names only, K-Ont falls to the rewrite's level (DBpedia 0.30, WordNet 0.10).
+\item \textbf{Closure rows fix inference}: DBpedia 0.40 $\to$ \textbf{0.74}, AIFB 0.58 $\to$ \textbf{0.88}, WordNet 0.04 $\to$ \textbf{0.09}, at a small cost on direct types (WordNet $-0.05$ to $-0.14$).
+\end{itemize}
+\verdict{win}{Both design choices are necessary; the final recipe uses closure rows.}
+
+\newpage
+\section{The original ontology is kept (GALEN)}
+\what{After training on each KG, the model is scored on OnT's own GALEN benchmark with OnT's own evaluator (seed 0).}
+\begin{center}\includegraphics[width=\textwidth]{galen.pdf}\end{center}
+\begin{itemize}
+\item Prediction MRR \textbf{0.31--0.34} vs 0.339 for released OnT: the same small cost every OnT variant pays for training on a new TBox.
+\item Inference MRR is low for every model under OnT's unfiltered protocol (0.008--0.030 vs 0.022).
+\end{itemize}
+\verdict{win}{Learning individuals does not erase the ontology the model started from.}
+
+\section{Is hyperbolic geometry the reason?}
+\what{The same rows, loss, steps, checkpoint and dimension, trained once in a Poincar\'e ball and once in Euclidean space; three matched pairs (SBERT start 384-d, OnT start 384-d, SBERT start 32-d).}
+\begin{center}\includegraphics[width=0.55\textwidth]{fig_geo.pdf}\end{center}
+\begin{itemize}
+\item Hyperbolic better on 2 / 2 / 4 sets, tied on 10 / 11 / 6, worse on 5 / 4 / 7.
+\item Clear gains on hierarchical inference: AIFB unseen \textbf{+0.13}, \textbf{+0.11}, \textbf{+0.14}; DBpedia inference at 32-d \textbf{+0.03}.
+\item Cost on flat relations at 32-d (battery $-0.10$).
+\end{itemize}
+\verdict{gray}{Hyperbolic space helps hierarchical inference and compact embeddings, as theory predicts; it is not an advantage everywhere.}
+
+\newpage
+\section{The learned hyperbolic space follows the ontology}
+\what{K-Ont's Poincar\'e ball on the battery KG versus the starting OnT model: depth, branch placement of held-out individuals, and whether the ontology graph can be recovered from distances.}
+\begin{center}\includegraphics[width=\textwidth]{fig_disk.pdf}\end{center}
+\begin{center}\includegraphics[width=0.48\textwidth]{fig_depth.pdf}\end{center}
+\begin{center}\includegraphics[width=\textwidth]{space_metrics.pdf}\end{center}
+\verdict{win}{General classes sit near the centre, specific ones farther out, individuals at the edge in their own branch; the ontology's edges can be rebuilt from distances (MAP 0.94).}
+
+\newpage
+\section{Battery KG: typing, roles, families and the role of the axioms}
+\what{5,000-material battery KG, 1,018 held-out materials. Role and family are predicted with those lines removed from the description. Ablation: the same training without the ontology's TBox rows.}
+\begin{center}\includegraphics[width=\textwidth]{battery.pdf}\end{center}
+\begin{itemize}
+\item Unseen materials typed \textbf{100\%}, crystals \textbf{99.7\%}; role \textbf{100\%} and family \textbf{98.8\%} from chemistry alone (majority 84\% / 47\%).
+\item Without the TBox rows typing falls to \textbf{64\%} and the ontology MRR from 0.97 to \textbf{0.31}, while roles and families survive.
+\end{itemize}
+\verdict{win}{All pre-registered pass criteria met; the ablation shows the ontology is what gives K-Ont its type reasoning. (Role and family labels are rule-based, so near-perfect scores partly reflect the rules.)}
+
+\section{Other domains: heart disease, AIFB, MUTAG, PE malware}
+\what{Each record or entity embedded as a KG individual, then (a) placed under its ontology class when unseen, and (b) used as a classifier feature (5 classifiers, 5-fold $\times$ 2), against OnT's concept vectors and an untrained encoder reading the same text.}
+\begin{center}\includegraphics[width=\textwidth]{domains_typing.pdf}\end{center}
+\begin{center}\includegraphics[width=\textwidth]{domains_auc.pdf}\end{center}
+\begin{itemize}
+\item \textbf{Placing unseen individuals} in the ontology: K-Ont \textbf{100\%} (heart, MUTAG) and \textbf{80\%} (AIFB) vs 0--39\% for OnT.
+\item \textbf{Missing information}: with heart-disease columns hidden, adding K-Ont raises AUC on all 5 classifiers (+4.3 on average with 3 columns hidden).
+\item \textbf{As a plain classifier feature} the picture is mixed: K-Ont beats OnT on heart (+2.2 AUC) and AIFB, loses on MUTAG and malware, and does not beat an untrained encoder reading the same sentence.
+\end{itemize}
+\verdict{gray}{K-Ont always wins at placing unseen individuals in the ontology; as a feature for a downstream classifier it helps only when the classifier's input lacks the graph's information.}
+
+\end{document}

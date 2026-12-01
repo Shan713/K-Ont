@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="1040" height="340" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F"></text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563"></text>
+<polyline points="240,67.0 285,67.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="490,67.0 535,67.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="740,67.0 785,67.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="240,187.0 285,187.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="490,187.0 535,187.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="740,187.0 785,187.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="887.5,104 887.5,127 137.5,127 137.5,150" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="616.5" y="119" width="87.0" height="15" fill="white"/>
+<text x="619.5" y="129.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">bond-checked CIFs</text>
+<polyline points="137.5,262 137.5,224" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="148.1" y="235" width="58.9" height="15" fill="white"/>
+<text x="151.1" y="245.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">same funnel</text>
+<rect x="35" y="30" width="205" height="74" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="99.9" y="63.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">battgpt:kg</text>
+<text x="63.1" y="83.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Ontology + populated KG</text>
+<rect x="285" y="30" width="205" height="74" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="335.9" y="63.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">K-Ont Encoder</text>
+<text x="297.0" y="83.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">OnT extended to KG individuals</text>
+<rect x="535" y="30" width="205" height="74" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="564.5" y="63.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Framework Retrieval</text>
+<text x="547.3" y="83.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">K-Ont ranks known frameworks</text>
+<rect x="785" y="30" width="205" height="74" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="813.0" y="63.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Template Generation</text>
+<text x="817.3" y="83.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">one-to-one · host-based</text>
+<rect x="35" y="150" width="205" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="81.8" y="183.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">MLFF Screening</text>
+<text x="49.2" y="203.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">CHGNet · MatterSim relaxation</text>
+<rect x="285" y="150" width="205" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="329.0" y="183.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">S.U.N. Screening</text>
+<text x="325.1" y="203.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">stable · unique · novel</text>
+<rect x="535" y="150" width="205" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="585.4" y="183.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">DFT Validation</text>
+<text x="578.4" y="203.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">first-principles E_hull</text>
+<rect x="785" y="150" width="205" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="801.5" y="183.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Electrochemical Analysis</text>
+<text x="838.0" y="203.8" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">voltage · capacity</text>
+<rect x="35" y="262" width="205" height="62" rx="5" fill="#EFEFEF" stroke="#9A9A9A" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="48.4" y="289.3" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">OS-conditioned MatterGen</text>
+<text x="56.4" y="309.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">data-driven comparison track</text>
+<rect x="300" y="266" width="16" height="14" rx="1" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.25"/>
+<text x="324.0" y="277.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#374151">knowledge-guided generation (this work)</text>
+<rect x="300" y="288" width="16" height="14" rx="1" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.25" stroke-dasharray="6,4"/>
+<text x="324.0" y="299.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#374151">shared screening and validation</text>
+<rect x="300" y="310" width="16" height="14" rx="1" fill="#EFEFEF" stroke="#9A9A9A" stroke-width="1.25" stroke-dasharray="6,4"/>
+<text x="324.0" y="321.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#374151">data-driven comparison track (team)</text>
+</svg>

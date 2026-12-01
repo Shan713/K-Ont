@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="725" viewBox="0 0 1040 725" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="1040" height="725" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F"></text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563"></text>
+<rect x="15" y="15" width="1010" height="128" rx="4" fill="#FFFFFF" stroke="#3F8F88" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="910.0" y="34.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-weight="bold" fill="#3F8F88">Knowledge Layer</text>
+<rect x="15" y="163" width="1010" height="128" rx="4" fill="#FFFFFF" stroke="#C08A1E" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="828.6" y="182.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-weight="bold" fill="#C08A1E">Representation Layer — K-Ont</text>
+<rect x="15" y="311" width="1010" height="128" rx="4" fill="#FFFFFF" stroke="#B0305E" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="705.8" y="330.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-weight="bold" fill="#B0305E">Generation Layer — Knowledge-Guided Templates</text>
+<rect x="15" y="459" width="1010" height="128" rx="4" fill="#FFFFFF" stroke="#4A69AA" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="915.8" y="478.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-weight="bold" fill="#4A69AA">Validation Layer</text>
+<rect x="15" y="607" width="1010" height="105" rx="4" fill="#FFFFFF" stroke="#7D5BB0" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="693.9" y="626.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-weight="bold" fill="#7D5BB0">Comparison Track — Data-Driven Generation (team)</text>
+<polyline points="225,87.0 300,87.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="243.9" y="62" width="56.2" height="15" fill="white"/>
+<text x="246.9" y="72.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">raw records</text>
+<polyline points="485,87.0 560,87.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="505.6" y="62" width="52.8" height="15" fill="white"/>
+<text x="508.6" y="72.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">RDF triples</text>
+<polyline points="745,87.0 820,87.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="761.7" y="62" width="60.7" height="15" fill="white"/>
+<text x="764.7" y="72.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">OWL axioms</text>
+<polyline points="205,235.0 235,235.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="405,235.0 435,235.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="605,235.0 635,235.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="805,235.0 835,235.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="652.5,124 652.5,153 120.0,153 120.0,198" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="369.4" y="145" width="61.3" height="15" fill="white"/>
+<text x="372.4" y="155.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">TBox + ABox</text>
+<polyline points="205,383.0 235,383.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="405,383.0 435,383.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="605,383.0 635,383.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="805,383.0 835,383.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="920.0,272 920.0,301 520.0,301 520.0,346" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="679.2" y="293" width="81.6" height="15" fill="white"/>
+<text x="682.2" y="303.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">framework scores</text>
+<polyline points="205,531.0 235,531.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="405,531.0 435,531.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="605,531.0 635,531.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="805,531.0 835,531.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="920.0,420 920.0,449 120.0,449 120.0,494" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="476.5" y="441" width="87.0" height="15" fill="white"/>
+<text x="479.5" y="451.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">bond-checked CIFs</text>
+<polyline points="405,670.0 435,670.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="605,670.0 635,670.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="235,670.0 120.0,670 120.0,568" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="90.6" y="590" width="58.9" height="15" fill="white"/>
+<text x="93.6" y="600.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="10" font-style="italic" fill="#4B5563">same funnel</text>
+<path d="M40,57 L40,117 A92.5,7 0 0 0 225,117 L225,57" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<ellipse cx="132.5" cy="57" rx="92.5" ry="7" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="86.5" y="74.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Data Sources</text>
+<text x="84.7" y="95.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Materials Project</text>
+<text x="81.5" y="112.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">EMMO · BattINFO</text>
+<rect x="300" y="50" width="185" height="74" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="341.5" y="74.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">KG Population</text>
+<text x="330.9" y="95.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">select · fetch · analyse</text>
+<text x="332.2" y="112.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">label · build · validate</text>
+<path d="M560,57 L560,117 A92.5,7 0 0 0 745,117 L745,57" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<ellipse cx="652.5" cy="57" rx="92.5" ry="7" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="614.9" y="74.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">battgpt:kg</text>
+<text x="609.3" y="95.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Ontology + KG</text>
+<text x="617.1" y="112.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">5.6 M triples</text>
+<rect x="820" y="50" width="185" height="74" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="844.4" y="74.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Consistency Checks</text>
+<text x="876.6" y="95.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">ELK · HermiT</text>
+<text x="848.0" y="112.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">competency questions</text>
+<rect x="35" y="198" width="170" height="74" rx="5" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="84.7" y="222.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Verbaliser</text>
+<text x="44.8" y="243.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">individual → “Label: value”</text>
+<text x="91.8" y="260.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">sentences</text>
+<rect x="235" y="198" width="170" height="74" rx="5" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="269.7" y="222.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Training Rows</text>
+<text x="251.6" y="243.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">TBox axioms · type rows</text>
+<text x="282.9" y="260.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">relation rows</text>
+<rect x="435" y="198" width="170" height="74" rx="5" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="471.6" y="222.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">K-Ont Trainer</text>
+<text x="483.1" y="243.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">OnT losses +</text>
+<text x="467.1" y="260.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">in-batch negatives</text>
+<rect x="635" y="198" width="170" height="74" rx="5" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="653.0" y="222.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Retrieval Fine-tune</text>
+<text x="654.3" y="243.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">“has the framework of”</text>
+<text x="698.2" y="260.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">relation</text>
+<path d="M835,205 L835,265 A85.0,7 0 0 0 1005,265 L1005,205" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<ellipse cx="920.0" cy="205" rx="85.0" ry="7" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="868.4" y="222.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">K-Ont Encoder</text>
+<text x="883.3" y="243.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Poincaré ball</text>
+<text x="862.1" y="260.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">classes + individuals</text>
+<rect x="35" y="346" width="170" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="47.2" y="370.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Formula Enumerator</text>
+<text x="72.0" y="391.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">charge-balanced</text>
+<text x="71.4" y="408.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Li–M–O formulas</text>
+<rect x="235" y="346" width="170" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="266.4" y="370.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Candidate Pool</text>
+<text x="281.8" y="391.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">KG templates</text>
+<text x="281.2" y="408.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Li–M–O hosts</text>
+<rect x="435" y="346" width="170" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="472.1" y="370.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">K-Ont Ranker</text>
+<text x="466.6" y="391.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">orders frameworks</text>
+<text x="486.5" y="408.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">per formula</text>
+<rect x="635" y="346" width="170" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="659.8" y="370.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Structure Builder</text>
+<text x="651.2" y="391.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">one-to-one substitution</text>
+<text x="665.5" y="408.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">host-based (Ewald)</text>
+<rect x="835" y="346" width="170" height="74" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="857.1" y="370.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Bond-Floor Check</text>
+<text x="873.3" y="391.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">real-oxide floors</text>
+<text x="868.9" y="408.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">≤ 10% cell stretch</text>
+<rect x="35" y="494" width="170" height="74" rx="5" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="61.7" y="518.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">MLFF Relaxation</text>
+<text x="61.6" y="539.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">CHGNet · MatterSim</text>
+<text x="85.2" y="556.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">E above hull</text>
+<rect x="235" y="494" width="170" height="74" rx="5" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="261.5" y="518.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">S.U.N. Screening</text>
+<text x="278.1" y="539.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">stable · unique</text>
+<text x="304.4" y="556.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">novel</text>
+<rect x="435" y="494" width="170" height="74" rx="5" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="467.9" y="518.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">DFT Validation</text>
+<text x="461.8" y="539.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">Quantum ESPRESSO</text>
+<text x="456.8" y="556.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">E_hull ≤ 0.03 eV/atom</text>
+<rect x="635" y="494" width="170" height="74" rx="5" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="661.3" y="518.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Electrochemistry</text>
+<text x="674.4" y="539.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">average voltage</text>
+<text x="696.7" y="556.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">capacity</text>
+<path d="M835,501 L835,561 A85.0,7 0 0 0 1005,561 L1005,501" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<ellipse cx="920.0" cy="501" rx="85.0" ry="7" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="858.1" y="518.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Candidate Report</text>
+<text x="877.9" y="539.2" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">structures with</text>
+<text x="886.5" y="556.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" fill="#1F2937">provenance</text>
+<rect x="235" y="638" width="170" height="64" rx="5" fill="#EEE6F6" stroke="#9474C0" stroke-width="1.4"/>
+<text x="246.6" y="666.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">MatterGen Sampling</text>
+<text x="275.2" y="686.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">chemical system</text>
+<rect x="435" y="638" width="170" height="64" rx="5" fill="#EEE6F6" stroke="#9474C0" stroke-width="1.4"/>
+<text x="462.7" y="666.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">OS Enumeration</text>
+<text x="457.8" y="686.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">charge-neutral configs</text>
+<rect x="635" y="638" width="170" height="64" rx="5" fill="#EEE6F6" stroke="#9474C0" stroke-width="1.4"/>
+<text x="663.7" y="666.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">OS-Conditioned</text>
+<text x="663.6" y="686.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#1F2937">MatterGen (adapter)</text>
+<text x="830.0" y="662.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">structures enter the same screening</text>
+<text x="830.0" y="677.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#4B5563">for a like-for-like comparison</text>
+</svg>

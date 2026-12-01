@@ -130,3 +130,27 @@ export_package/
 /data/kg_ext/
 data/malware/
 .venv-mattersim/
+
+# --- Large local data (Steps 69-80): keep summaries/results, not raw data or models ---
+/.presentation-build/
+/tmp/
+/data/expA/*/*
+!/data/expA/*/results.json
+/data/aifb/*/
+/data/mutag/*/
+/data/dbpedia/*
+!/data/dbpedia/hyper_eval.json
+/data/wordnet/*
+!/data/wordnet/hyper_eval.json
+/data/hit_ref/
+/data/mattergen_ref/
+/data/kont_export/**/*.npz
+/data/kont_export/**/*.npy
+/data/gen30k/*
+!/data/gen30k/bondcheck.json
+!/data/gen30k/compositions.json
+!/data/gen30k/crystallm_manifest.json
+!/data/gen30k/mixed_backtest.json
+!/data/gen30k/mixed_hosts.json
+!/data/gen30k/mixed_scores.json
+!/data/gen30k/mp_flags.json

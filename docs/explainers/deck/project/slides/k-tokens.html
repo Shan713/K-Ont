@@ -1,0 +1,10 @@
+<section id="k-tokens" class="alt">
+<p class="eyebrow">K-Ont · step 2 of 5</p>
+<h2>Step 2: 207 tokens, lower-cased</h2>
+<div class="toks"><p class="tok">[CLS]</p><p class="tok">material</p><p class="tok">:</p><p class="tok hl">life</p><p class="tok hl">##po</p><p class="tok hl">##4</p><p class="tok">(</p><p class="tok">mp</p><p class="tok">-</p><p class="tok">1901</p><p class="tok">##7</p><p class="tok">)</p><p class="tok">type</p><p class="tok">:</p><p class="tok">substance</p><p class="tok">formula</p><p class="tok">:</p><p class="tok hl">life</p><p class="tok hl">##po</p><p class="tok hl">##4</p><p class="tok">chemical</p><p class="tok">system</p><p class="tok">:</p><p class="tok">fe</p><p class="tok">-</p><p class="tok">li</p><p class="tok">-</p><p class="tok">o</p><p class="tok">-</p><p class="tok">p</p><p class="tok">metallic</p><p class="tok">:</p><p class="tok">false</p><p class="tok">stable</p><p class="tok">:</p><p class="tok">true</p><p class="tok">band</p><p class="tok">gap</p><p class="tok">:</p><p class="tok">3</p><p class="tok" style="background:#FBFBF8; border-color:#FBFBF8;">⋯</p><p class="tok">o</p><p class="tok">:</p><p class="tok">16</p><p class="tok">,</p><p class="tok">fe</p><p class="tok">:</p><p class="tok">4</p><p class="tok">)</p><p class="tok">[SEP]</p></div>
+<div class="grid2">
+<div class="card"><h3>WordPiece, real output</h3><p>First 40 and last 10 of 207 tokens. The limit is 256, so this description fits whole.</p></div>
+<div class="card orange"><h3>The formula is split</h3><p>LiFePO4 becomes “life ##po ##4” (highlighted). Chemistry is read from the other lines, such as “fe - li - o - p” and “fe : 4”.</p></div>
+</div>
+<aside>The tokenizer is uncased, so element symbols in a formula are not seen as elements on that line. The model still learns chemistry from the chemical-system line, the site counts and training. The [CLS] and [SEP] markers are added by the tokenizer.</aside>
+</section>

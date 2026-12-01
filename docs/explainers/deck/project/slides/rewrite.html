@@ -1,0 +1,15 @@
+<section id="rewrite" class="alt">
+<p class="eyebrow">The shared step</p>
+<h2>Shared step: facts become class axioms</h2>
+<table>
+<tr><th style="width:30%">Fact in the knowledge graph</th><th style="width:35%">Box2EL axiom (nominal {a})</th><th style="width:35%">K-Ont training row (description V(a))</th></tr>
+<tr><td>mp-19017 is a Substance · C(a)</td><td>{mp-19017} ⊑ Substance</td><td>V(mp-19017) ⊑ “substance”</td></tr>
+<tr><td>mp-19017 hasStructure its crystal · r(a,b)</td><td>{mp-19017} ⊑ ∃hasStructure.{cr-19017}</td><td>V(mp-19017) ⊑ ∃hasStructure.V(cr-19017)</td></tr>
+<tr><td>band gap 3.92 eV, formula, lattice, sites…</td><td>no axiom: a number is not an individual</td><td>written into the text V(mp-19017)</td></tr>
+</table>
+<div class="grid2">
+<div class="card blue"><h3>Nominal {a}</h3><p>The class whose only member is a. It lets a fact about one thing be written as “X is inside Y”, the only form these models train on.</p></div>
+<div class="card orange"><h3>Description V(a)</h3><p>A fixed-template text of the individual’s facts. K-Ont puts it where Box2EL puts {a}; the encoder turns it into a point.</p></div>
+</div>
+<aside>This is the key slide for “does K-Ont follow Box2EL”. Yes for the logic: the two rewrite rules are the same. No for the representation: Box2EL’s {a} is a learned point; K-Ont’s V(a) is text that gets encoded. Numbers and other small facts go into the text rather than becoming axioms.</aside>
+</section>

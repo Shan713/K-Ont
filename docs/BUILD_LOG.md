@@ -2582,3 +2582,390 @@ Li-Al-O 50, Li-Ni-O 166, Li-Fe-O 168, Li-V-O 279, Li-Mn-O 310. 10,675 formulas, 
 
 Every CIF now comes from a real framework (no generative-model coordinates). Times: template score + build ≈ 25 min,
 mixed score + build 18.5 + 3 min, select ≈ 17 min, release ≈ 15 min.
+
+## Step 69 — Audit: what does K-Ont's ranking contribute to the 30k set? (2026-11-11)
+
+Question: in the 30k set K-Ont only *ranks* real frameworks (templates in P2, hosts in P3). Does that ranking pick
+better structures than a random or a rule-based pick? Script `abox/gen30k_audit.py`, outputs in `data/gen30k/audit/`.
+
+**1. Bond validity by K-Ont rank** (`--stage bonds`, 10,166 v1 template CIFs). Pass rate of the real-oxide floors
+(after ≤ 10% stretch): rank 1 51.7%, rank 2 49.3%, rank 3 49.8%, rank 4 44.4%, rank 5 50.7%, rank 6+ 53.2%.
+K-Ont's rank does not predict whether the substituted structure has sane bond lengths.
+
+**2. Host choice on known materials** (`--stage hosts`, 92 known multi-metal Li–M–O oxides with ≥ 2 hosts of which
+some but not all give the true structure; Step 65 backtest data).
+
+| Host picked by | Right host first | In top 3 |
+|---|---|---|
+| K-Ont | 46.7% | 87.0% |
+| Random | 42.9% | — |
+| Lowest host E_hull | 65.2% | 84.8% |
+
+K-Ont − random +3.9 [−5.2, +13.1] (not-in-training subset, 82: +6.1 [−3.5, +15.8]). Rank fusion of the two gives
+no gain over the hull rule alone.
+
+**3. How often K-Ont selects anything.** Mixed-site: 9,261 formulas, median 3 hosts; the build takes the top 3,
+so K-Ont changes the outcome only for the 3,684 formulas (40%) with ≥ 4 hosts. Templates: 3,338 formulas, median 5
+candidates, 1,764 with ≥ 5.
+
+**4. Relaxed energy, same formula** (`--stage table`, `--stage report`). CHGNet relaxation (fmax 0.1, ≤ 300 steps)
+of several candidate frameworks per formula: K-Ont's first 4, the lowest-E_hull one, 3 random; 400 template formulas
+(2,821 structures) and 300 mixed-site formulas with ≥ 4 hosts (2,014 structures); 3.6 h on the laptop GPU.
+E above hull against 2,566 Materials Project entries (GGA/GGA+U) of Li-Al-Fe-Mn-Ni-V-O. Tie = 5 meV/atom.
+
+| | Templates (400) | | | Mixed-site (300) | | |
+|---|---|---|---|---|---|---|
+| Pick | K-Ont | Lowest E_hull | Random | K-Ont | Lowest E_hull | Random |
+| E_hull ≤ 0.1 eV/atom | **51.8%** | 41.0% | 43.3% | **83.3%** | 72.0% | 79.3% |
+| Median E_hull (eV/atom) | 0.097 | 0.119 | 0.111 | 0.076 | 0.082 | 0.078 |
+| Median energy drop on relaxing (meV/atom) | 144 | 244 | 180 | 32 | 61 | 33 |
+| Median volume change | 6.9% | 10.1% | 7.6% | 2.6% | 8.2% | 2.9% |
+
+Paired, lower relaxed energy (wins − losses, % of formulas where the picks differ):
+- Templates: K-Ont vs random 167–99, 94 ties, **+18.9 [10.0, 27.5]**; K-Ont vs hull rule 179–97, +22.0 [13.2, 30.4];
+  hull rule vs random +0.8 [−7.5, 9.2].
+- Mixed-site: K-Ont vs random 68–20, 73 ties, **+29.8 [19.3, 39.8]**; K-Ont vs hull rule 115–56, +21.2 [11.9, 30.2];
+  hull rule vs random −7.4 [−16.7, 1.9].
+- Ewald ordering vs a random ordering on the same host: lower 130, higher 13, tie 157 of 300.
+- Best of all relaxed candidates: 69.5% (templates) and 89.3% (mixed) under 0.1 eV/atom.
+
+**Reading.** K-Ont's first pick relaxes to a lower energy than a random or lowest-E_hull pick, in both sources, with
+intervals clear of zero. The energy margin is small (median 2 meV/atom) and the stable-share gain is +8.5 points
+(templates) and +4 points (mixed) over random. The hull rule, which looked best in test 2, is not better than random
+on energy: test 2 scores "same framework as the known compound", test 4 scores energy of new compositions.
+A 52-formula first run of test 4 had pointed the other way (−12 [−38, +12]); it was too small.
+Weak points that stay: rank is blind to bond validity (1), K-Ont decides nothing for 60% of mixed formulas (3),
+and template structures move a lot on relaxation (144 meV/atom, 7% volume), so the released template CIFs are
+starting points, not relaxed structures.
+
+## Step 70 — Stronger selection: K-Ont proposes, CHGNet picks (2026-11-11)
+
+Same energy table as Step 69, no new relaxations. Script `abox/gen30k_rerank.py` → `data/gen30k/audit/rerank_report.json`.
+Rankers compared on the same candidates per formula; learned rankers are 5-fold cross-validated with folds split by
+formula. Stable = relaxed E_hull ≤ 0.1 eV/atom.
+
+| Ranker (what it needs) | Templates: stable, top 1 | best of top 3 relaxed | Mixed: stable, top 1 | best of top 3 relaxed |
+|---|---|---|---|---|
+| Random | 43.2% | — | 75.1% | — |
+| Lowest E_hull | 41.2% | 57.5% | 75.0% | 88.0% |
+| K-Ont (as built) | 51.7% | 62.7% | 83.3% | 88.3% |
+| Boosted trees on K-Ont score, E_hull, stretch, size | 56.8% | 67.0% | 87.3% | 88.7% |
+| CHGNet energy before relaxation (one single-point) | **63.2%** | 68.0% | 84.7% | 88.3% |
+| Boosted trees + that energy | 63.0% | 68.2% | **88.0%** | 89.3% |
+| Best candidate (ceiling) | 69.5% | | 89.3% | |
+
+Against K-Ont's pick (stable share, points): single-point energy +11.5 [8.0, 15.2] templates, +1.3 [−1.3, 4.0] mixed;
+boosted trees +5.0 [1.5, 8.5] and +4.0 [1.3, 6.7]; boosted trees + energy +11.2 [7.8, 14.8] and +4.7 [2.0, 7.3].
+Relaxing K-Ont's top 2 / 3 / 4 and keeping the lowest: 60.0 / 62.7 / 64.8% (templates), 86.0 / 88.3 / 88.7% (mixed).
+
+K-Ont as proposer, equal budget: best relaxed of K-Ont's top 3 against best of 3 random candidates, same formula —
+templates (280 formulas) lower 79, higher 59, tie 142, +7.1 [−1.1, 15.4], stable 69.3% vs 67.1%;
+mixed (148) lower 20, higher 8, +8.1 [1.4, 14.9], stable 91.2% vs 90.5%.
+
+**Reading.** The cheapest strong change is to keep K-Ont as the proposer and let CHGNet choose: one single-point
+energy per candidate lifts the template stable share from 51.7% to 63.2%, and relaxing the top 3 reaches 68%, next
+to the 69.5% ceiling of this candidate pool. For mixed-site the small learned re-ranker is enough (83.3% → 87.3%).
+K-Ont's advantage is in the first pick; once three candidates are relaxed, a random three do almost as well, so the
+remaining gap to close is in the candidate pool (frameworks and site assignment), not in the ranking.
+Caveats: the candidate pool holds K-Ont's top 4 plus 4 others, so "share that is the best candidate" favours K-Ont
+and is not quoted; stability is CHGNet against the MP hull, not DFT; 320 template candidates outside K-Ont's kept
+top 30 have no score.
+
+Next: apply this selection to the release (single-point every candidate, relax the top 3, keep the lowest) and
+report the stable share of the rebuilt set.
+
+## Step 71 — CrystaLLM-large as a second proposer for the 30k compositions (2026-11-12)
+
+Step 68 dropped CrystaLLM on the small KG-fine-tuned model (2% bond pass). Step 70 says the candidate pool is the
+limit, so the published large model (`crystallm_v1_large`, 201.7M parameters, already on disk) was tested on formulas
+of the Step 69 table. `abox/gen30k_large.py`: 5 samples per formula (prompt = formula × Z, ≤ 40 atoms, no space
+group, temperature 0.8, top-k 10), same bond floors (≤ 10% stretch), duplicates removed, CHGNet relaxation as in
+Step 69. Test fixed before the run: CrystaLLM-large returns to the pipeline if best of (K-Ont top 3 + CrystaLLM) has
+a higher stable share than best of K-Ont top 3 with the 95% interval clear of zero.
+
+| | Template formulas (120) | Mixed-site formulas (20) |
+|---|---|---|
+| Samples | 600 | 100 |
+| Parses / right composition | 95.8% / 93.2% | 77.0% / 62.0% |
+| Passes bond floors (without stretch) | 20.5% (17.7%) | 7.0% (6.0%) |
+| Kept (passes and distinct) | 10.7% | 2.0% |
+| Formulas with ≥ 1 kept sample | 38.3% | 10.0% |
+| Seconds per sample (RTX 4060) | 16 | 97 |
+
+Stable share (relaxed E_hull ≤ 0.1 eV/atom), same formulas:
+
+| | Templates (120) | Mixed (20) |
+|---|---|---|
+| CrystaLLM-large, best of 5 samples | 21.7% | 10.0% |
+| K-Ont first pick | 48.3% | 75.0% |
+| K-Ont top 3 relaxed | 60.8% | 80.0% |
+| K-Ont top 3 + CrystaLLM-large | 63.3% | 80.0% |
+
+Top 3 + CrystaLLM − top 3: **+2.5 [0.0, 5.8]** (templates), 0.0 (mixed). Where both exist (46 template formulas):
+CrystaLLM lower 6, K-Ont top 3 lower 22, tie 18.
+
+**Reading.** The large model is far better than the small one (20.5% vs 2% bond pass) but repeats itself (half of
+the passing samples are duplicates) and gives a usable structure for 38% of template formulas. Alone it reaches
+21.7% stable against 48.3% for K-Ont's single pick. Added to K-Ont's top 3 it rescues 3 of 120 formulas; the
+interval touches zero, so the fixed test is **not met**. For mixed-site cells (33–48 atoms, 4–7 elements) it gives
+almost nothing and overflows the 8 GB GPU (97 s per sample); generation was stopped after 20 of the planned 80
+mixed formulas, so that column is a small sample.
+Decision: CrystaLLM-large is not a default proposer for this chemical space. On known materials it does add to
+K-Ont (one answer on 300 known materials: templates alone 61.7%, templates + CrystaLLM 69.3%, Steps 48 and 61), so the K-Ont + CrystaLLM + CHGNet architecture stands there; for
+new multi-metal Li oxides the proposals come from K-Ont and CHGNet picks.
+
+## Step 72 — Retriever fine-tuned on relaxed energies (2026-11-12)
+
+`abox/gen30k_ft.py`. The P2/P3 retriever (`kont_fw_minimal_plain`) fine-tuned on the Step 69 table: per formula, the
+model's softmax over the candidates against softmax(−gap / 20 meV), gap = relaxed energy above the formula's best
+candidate. 700 formulas (400 template + 300 mixed, 4,535 candidates), 5 epochs, lr 2e-5, 5-fold cross-validation
+split by formula (every score comes from a model that never saw that formula); 7.5 min per init on the laptop GPU.
+Same fine-tune from the plain OnT encoder (`OnT-MiniLM-L12-galen`) as the control. Test fixed before the run: the
+fine-tuned ranker replaces the as-built one if its first pick has a higher stable share on templates, interval clear
+of zero. Stable = relaxed E_hull ≤ 0.1 eV/atom.
+
+| First pick by | Templates (400): stable | best of top 3 | Mixed (300): stable | best of top 3 |
+|---|---|---|---|---|
+| K-Ont retriever as built | 51.7% | 62.7% | 83.3% | 88.3% |
+| Fine-tuned on energies, from the K-Ont retriever | 55.5% | 66.5% | 86.3% | 88.7% |
+| Fine-tuned on energies, from plain OnT | **60.8%** | 67.2% | 86.3% | 88.7% |
+| (Step 70) CHGNet single-point energy | 63.2% | 68.0% | 84.7% | 88.3% |
+| (Step 70) boosted trees on K-Ont score, E_hull, stretch, size | 56.8% | 67.0% | 87.3% | 88.7% |
+
+Against the as-built pick, lower relaxed energy (wins − losses) and stable share:
+- From the K-Ont retriever: templates +11.0 [4.2, 17.8], stable +3.8 [0.0, 7.5]; mixed +18.7 [13.0, 24.7], stable +3.0 [0.7, 5.7].
+- From plain OnT: templates +15.8 [9.2, 22.5], stable **+9.0 [5.5, 12.8]**; mixed +15.7 [10.0, 21.7], stable +3.0 [0.3, 5.7].
+- K-Ont init vs plain init: templates −7.5 [−12.8, −2.5], stable −5.2 [−7.8, −2.8]; mixed +2.0 [−1.7, 6.0], stable 0.0.
+
+**Reading.** Energy supervision improves the ranker: its picks are lower in energy in both sources, with intervals
+clear of zero. On the fixed test (template stable share) the fine-tune from the K-Ont retriever misses narrowly
+(+3.8, interval touching zero); the same fine-tune from the plain OnT encoder passes (+9.0) and is better than the
+K-Ont start on templates. So for this task the gain comes from the energy labels, not from K-Ont's earlier
+training; the retriever's framework fine-tune (same space group as a similar known compound) seems to be a prior
+that 5 epochs on 560 formulas do not undo. One CHGNet single-point per candidate (63.2%) is still at least as good
+as any learned ranker on templates and needs no training, and after relaxing three candidates all rankers land at
+66–68% (templates) and 88–89% (mixed).
+Caveats: one seed; 700 formulas; labels and test are both CHGNet; candidates are the Step 69 pool (K-Ont's top 4
+plus 4 others), not the full candidate list.
+
+**Where the method stands after Steps 69–72** (stable share, CHGNet, same formulas):
+templates: random 43 → K-Ont pick 52 → energy-trained ranker 56–61 → K-Ont proposes + CHGNet single-point 63 →
+top 3 relaxed 63–68 (pool ceiling 69.5); CrystaLLM-large alone 22. Mixed-site: random 75–79 → K-Ont 83 →
+energy-trained 86 → top 3 relaxed 88–89 (ceiling 89).
+Not done: applying the selection to the 26,193-CIF release (planned Step 73), more candidates per formula to lift
+the ceiling, DFT confirmation.
+
+## Step 73 — K-Ont vs OnT on two public RDF benchmarks: MUTAG and AIFB (2026-11-13)
+
+Asked for by the guide: a comparison on datasets other than GALEN and PE malware. `bench/kont_rdf.py` (stages prep /
+ont / folds / eval), the heart protocol (Step 52-heart, `heart/kont_heart.py`) on two graphs we did not build. Data:
+the R-GCN benchmark copies (github.com/tkipf/relational-gcn; Ristoski et al. 2016), label relation already stripped;
+`mutag_stripped.nt.gz` 577 KB, `aifb_stripped.nt.gz` 568 KB, six .tsv label files, in gitignored-by-rule `data/mutag`,
+`data/aifb` (never commit). TBox for OnT built from each graph's own class hierarchy with OnT's `tbox.prepare`
+(needs `JAVA_HOME` = Temurin 25 under AppData/Local/Programs/Eclipse Adoptium).
+
+- **MUTAG**: 340 compounds, 74,227 triples, 142 classes, 138 subclass axioms; label mutagenic (129) or not (211).
+  Sentence per compound: atom types and counts, bond types, ring / functional-group structures, charge range, lab test
+  flags (none agrees with the label above chance: 36–62%).
+- **AIFB**: 176 people, 29,043 triples, 54 classes, 47 named subclass axioms; label = research group (73 / 28 / 60 / 15).
+  Every triple touching a research-group node dropped. Sentence: position, publication counts by type, years, topics,
+  projects.
+OnT: trained on the class hierarchy (20 epochs); an individual = mean OnT encoding of each group of its concept names,
+concatenated. K-Ont: retrained inside each of 10 folds on that fold's training individuals (3 epochs, in-batch
+negatives, ~3 min per fold). Embeddings → tangent space → PCA 16. Five classifiers, stratified 5-fold × 2, Wilcoxon.
+
+| | MUTAG OnT | MUTAG K-Ont | AIFB OnT | AIFB K-Ont |
+|---|---|---|---|---|
+| Held-out individual typed under its class (top of all classes) | 39.4% | **100%** | 0.0% | **80.4%** |
+| Distinct points for the individuals | 282 / 340 | 339 / 340 | 133 / 176 | 135 / 176 |
+| Embedding alone, ROC-AUC: LogReg | 0.707 | 0.694 | 0.908 | 0.929 |
+| Random forest | **0.777** | 0.708 | 0.901 | **0.928** |
+| SVM | **0.759** | 0.715 | 0.911 | 0.934 |
+| Gradient boosting | 0.760 | 0.687 | 0.889 | **0.914** |
+| MLP | 0.636 | 0.627 | 0.757 | **0.839** |
+
+K-Ont − OnT, embedding alone (AUC): **MUTAG −0.009 to −0.073** (significant for random forest p 0.014 and SVM p 0.049;
+OnT better); **AIFB +0.021 to +0.082** (p < 0.05 for LogReg, random forest, gradient boosting, MLP; SVM p 0.11).
+K-Ont − untrained encoder on the same sentence: MUTAG −0.008 to −0.048 (LogReg, SVM significant); AIFB −0.006 to
++0.071, none significant. Raw table + K-Ont vs raw table: MUTAG no gain except the MLP (+0.052, p 0.049); AIFB
++0.011 to +0.078, significant for SVM, gradient boosting, MLP. Raw table alone: MUTAG AUC 0.72–0.86, AIFB 0.79–0.94.
+
+**Reading.** On both graphs K-Ont does what OnT cannot: it places unseen individuals under their class (100% and 80%
+against 39% and 0%). As a feature vector for a classifier the result is mixed: better than OnT on AIFB, worse than
+OnT on MUTAG, and on neither better than an untrained encoder reading the same sentence. This matches heart and PE
+malware: K-Ont's training organises individuals in the ontology's geometry (typing, relations), but that training does
+not by itself add label information; where the individuals are described by counts of many concept types (MUTAG:
+atom and bond types), the mean of OnT's concept vectors is the better descriptor. One seed, small datasets.
+
+## Step 74 — Preliminary comparison with OS-conditioned MatterGen on the same 31 Li-oxide systems (2026-11-12)
+
+`bench/compare_mattergen.py`; MatterGen numbers from the team's draft (main_v2.pdf; summary statistics only). K-Ont: 1,240
+release structures, 40 per system at random (seed 0), CHGNet relaxation (fmax 0.1, ≤ 300 steps), E above **MatterGen's
+own reference hull** (Alex-MP-20, MP2020 correction; `bench/mattergen_reference.py`, 3,398 Li-Al-Fe-Mn-Ni-V-O entries,
+downloaded 873 MB, sha256 verified; corrected energies equal our MP entries, median difference 0.0). Novelty against the
+same reference with StructureMatcher; oxidation states with BVAnalyzer, as in the draft. Remaining difference: CHGNet
+(ours) vs MatterSim (theirs). 1,239 of 1,240 relaxed.
+
+| Metric | K-Ont (1,239) | MatterGen (15,980) |
+|---|---|---|
+| E_hull median (eV/atom) | **0.089** [0.087, 0.093] | 0.129 |
+| E_hull ≤ 0.1 | **59.3%** [56.6, 62.0] | 28.4% [27.7, 29.1] |
+| E_hull ≤ 0.05 | **11.8%** [10.1, 13.7] | 4.2% |
+| ≤ 0.1 by elements 3 / 4 / 5 / 6 / 7 | 63 / 73 / 58 / 38 / 25% | 45 / 36 / 27 / 13 / 3% |
+| Novel among stable | 94.1% | 92.4% |
+| Stable and novel per structure | 55.9% | 18.8% (also requires the target OS) |
+| BVS single / mixed / not assignable | 42.3 / 53.4 / 4.4% | 63.0 / 16.3 / 20.7% (unconditioned pool) |
+
+MP-only hull instead: median 0.084, 66.5% ≤ 0.1 (the Alexandria phases raise E_hull by 5.5 meV/atom on average).
+By source: host-based 62.3% ≤ 0.1, one-to-one 46.4%, host substitution 80.0%. Relaxation: median drop 42 meV/atom,
+|ΔV| 3.9%. Six of MatterGen's ten ranked formulas are in the K-Ont release; K-Ont's best CHGNet E_hull for them is
+0.043–0.103 (5 of 6 ≤ 0.1); theirs are DFT values (−0.005 to 0.023), not comparable.
+
+**Reading.** On the same systems, hull and novelty reference, the K-Ont structures are about twice as often within
+0.1 eV/atom, in every element count. Two limits: (1) the median gap, 40 meV/atom, is of the order of known differences
+between universal force fields, so CHGNet vs MatterSim could account for part of it; DFT on a random subset of each
+pipeline decides. (2) By the draft's oxidation-state criterion K-Ont is weaker: 53% of its structures are mixed valence,
+because its formulas were built allowing mixed valence (e.g. Mn³⁺/Mn⁴⁺).
+
+## Step 77 — Framework coverage funnel and a flag for "framework not in the pool" (2026-11-13)
+
+No new training; counted from existing files (`data/crystallm/kg_pool.json`, `kg_ext_scores.json`,
+`kg_ext_candidates.json`, `data/gen30k/release/manifest.csv`). Script: `bench/coverage_flag.py`.
+
+| Held-out materials (K-Ont-unseen, usable CIF) | n | share |
+|---|---|---|
+| all | 952 | 100% |
+| same anonymous formula exists in the pool | 902 | 94.7% (50 have no candidate) |
+| some candidate has the true space group (coverage) | 772 | 85.6% of 902 (90.9% with the extended pool) |
+| true structure within K-Ont's first 8 / first pick | 644 / 546 | 71.4% / 60.5% of 902 |
+
+Uncovered (130 of 902) vs covered (772): median K-Ont top-1 score 0.55 vs 0.62 (AUC 0.71), median number of
+candidates 13.5 vs 58 (AUC 0.73). The lowest-scoring 10% of targets is 51% uncovered (base rate 14.4%), lowest 20%
+34%. A usable low-confidence flag, not a detector; not yet applied to the release.
+
+Release set: 10,675 formulas, 1,089 frameworks; the 100 most used frameworks give 78.9% of structures; one-to-one
+templates exist for 321/344 ternary, 1,206/3,561 quaternary, 604/4,370 quinary, 0 senary/septenary formulas (the
+rest are host-based only); 14,369 of 26,193 structures are P1 after metal ordering (103 space groups).
+
+Figure labels in `abox/hyperbolic_plots.py` changed to "Before: OnT, not trained on the battery graph" /
+"After: K-Ont, trained on the battery graph" (the old "never saw the battery graph" read as if no individuals were
+shown; OnT encodes our sentences, it was just never trained on them). Panel deck: slides 5.2-5.6 added.
+
+## Step 78 — MatterSim S.U.N. screen of both generators; integrated K-Ont -> MatterGen architecture (2026-11-14)
+
+Team HPC run (`sun_summary.py`, MatterSim relaxation, S = E_hull <= 0.1 eV/atom) on the full K-Ont release and the team's
+OS-conditioned MatterGen set for the same 31 systems. Per-system tables transcribed into `bench/mattersim_sun_compare.py`
+(sums checked against the printed totals) -> `data/gen30k/mattersim_sun/summary.json`, `docs/diagrams/report/F5_mattersim_sun.png`.
+
+| Same 31 systems, MatterSim, same script | K-Ont (26,193) | MatterGen (31,744) |
+|---|---|---|
+| on target (Li, O, every system element) | 100% | 58.7% |
+| stable / novel | 56.3% / 98.0% | 46.8% / 82.2% |
+| unique among stable & novel | 98.2% | 38.8% |
+| S.U.N. | **53.5%** (14,013) | 11.9% (3,780) |
+| at or below hull (E_hull <= 0); S.U.N. at/below | 11 (4.2 per 10k); 10 | **204 (64.3 per 10k); 145** |
+| S.U.N. by elements 3/4/5/6/7 | 37/65/54/38/25% | 16/14/10/8/9% |
+
+K-Ont by source: host-based 58.5% S.U.N., one-to-one 31.3%, host substitution 26.5%; formulas already in MP 38.2%,
+new 54.2%. 17 of the 20 distinct compositions among MatterGen's 29 DFT-stable candidates (incl. synthesised
+Li3Mn2NiO6) are in the K-Ont formula set (missing: Li4Mn3O5, Li2Mn2Ni5O9, Li3Mn2Ni3O7).
+
+Reading: by the criteria in use (MLFF/S.U.N. E_hull <= 0.1, DFT <= 0.03 eV/atom) K-Ont leads on every measure; the
+E_hull <= 0 columns are not a selection criterion and are not used. Templates are bound to 1,089 known frameworks;
+MatterGen is not, which is the case for integration. Integrated architecture for the external review (`docs/diagrams/make_integrated_diagrams.py`):
+K-Ont S.U.N. formulas + bond-valence oxidation states become MatterGen CSP conditions; single-valence K-Ont S.U.N.
+structures extend the OS-adapter training set (MP Li-TM-O); both streams share MatterSim -> S.U.N. -> DFT. Status:
+both integration runs not yet done.
+
+## Step 80 — Experiment A: OnT's own benchmark extended to individuals, 5 datasets x 3 arms x 3 seeds (2026-11-26)
+
+Code in `expA/` (build, train, evaluate, galen, report, queue; design in `expA/README.md`); data and results in
+gitignored `data/expA/` (`report.md`, `summary.json`). Question: on OnT's own ranking tasks and score, applied to
+individuals, does K-Ont beat OnT as published and OnT with the ABox converted the way OnT's paper points to (Box2EL
+rewrite, `{a}` named by its label, rows written by OnT's own `prepare_ontology_data` rules)?
+
+Protocol. All arms start from `Hui97/OnT-MiniLM-L12-galen`, batch 32, 15% TBox replay, identical optimiser steps
+(one pass over steps x 32 tiled rows, so OnT's epoch-scaled warm-up is identical; steps = K-Ont's max(2 epochs, 600)),
+seeds 0-2. Descriptions never contain a test target (type and target-relation lines removed); training facts pointing
+to non-training individuals dropped; lambda tuned per model and input on validation individuals; the T2 scorer
+(rotation vs "r some B" text) chosen per model on validation; every model scored with names and with descriptions.
+Ranks filtered. Paired bootstrap (2,000) on per-query reciprocal rank averaged over seeds. 45 trainings, 23:46-04:06,
+none failed; evaluation 12 min; GALEN 4.4 h.
+
+MRR (3 seeds; main table: released OnT and TBox-trained OnT fed descriptions, rewrite fed names, K-Ont fed descriptions):
+
+| Dataset / task / setting (n) | OnT released | OnT TBox-trained | OnT + Box2EL rewrite | **K-Ont** | K-Ont − rewrite [95%] |
+|---|---|---|---|---|---|
+| DBpedia type prediction, unseen individuals (3,000) | 0.610 | 0.255 | 0.333 | **0.927** | +0.594 [+0.579, +0.610] |
+| DBpedia type prediction, unseen classes (440) | 0.578 | 0.178 | 0.341 | **0.768** | +0.427 [+0.383, +0.468] |
+| DBpedia type inference, seen (3,000) | 0.355 | **0.714** | 0.256 | 0.397 | +0.141; vs TBox-trained −0.317 |
+| DBpedia type inference, unseen (3,000) | 0.363 | **0.722** | 0.258 | 0.404 | +0.145; vs TBox-trained −0.318 |
+| WordNet type prediction, seen (315) | 0.191 | 0.260 | 0.132 | **0.509** | +0.377 [+0.319, +0.433] |
+| WordNet type prediction, unseen (1,365) | 0.280 | 0.355 | 0.203 | **0.556** | +0.353 [+0.324, +0.381] |
+| WordNet part-of prediction, seen (578) | 0.339 | 0.342 | 0.265 | **0.557** | +0.292 [+0.255, +0.330] |
+| WordNet part-of prediction, unseen (594) | 0.393 | 0.399 | 0.262 | **0.633** | +0.371 [+0.331, +0.409] |
+| WordNet type inference, seen / unseen (3,000 each) | 0.012 / 0.012 | 0.029 / 0.027 | 0.020 / 0.019 | **0.040 / 0.041** | +0.020 / +0.022 (all near zero, 74k classes) |
+| AIFB type prediction, seen (9) | 0.020 | 0.020 | **0.856** | 0.844 | −0.012 [−0.074, +0.056] |
+| AIFB type prediction, unseen (53) | 0.222 | 0.612 | 0.893 | **0.953** | +0.060 [+0.010, +0.114] |
+| AIFB relation prediction, seen (242) | 0.187 | 0.168 | 0.148 | **0.256** | +0.108 [+0.066, +0.151] |
+| AIFB relation prediction, unseen (462) | 0.239 | 0.202 | 0.154 | **0.254** | +0.100; vs released +0.015 [−0.014, +0.046] |
+| AIFB type inference, seen (110) | 0.102 | 0.421 | **0.528** | 0.515 | −0.012 [−0.050, +0.026] |
+| AIFB type inference, unseen (64) | 0.113 | 0.415 | **0.610** | 0.580 | −0.031 [−0.095, +0.031] |
+| MUTAG has-structure, seen (241) | 0.204 | 0.219 | **0.346** | 0.330 | −0.016 [−0.044, +0.011] |
+| MUTAG has-structure, unseen (567) | 0.249 | 0.275 | **0.355** | 0.329 | −0.026 [−0.046, −0.008] |
+| Battery relations, seen (1,028) | 0.306 | 0.274 | 0.937 | **0.953** | +0.016 [+0.007, +0.024] |
+| Battery relations, unseen (1,480) | 0.315 | 0.271 | 0.933 | **0.951** | +0.017 [+0.011, +0.024] |
+
+(T1 is skipped where a dataset has fewer than 3 direct types: MUTAG, battery.) Input check: the rewrite fed
+descriptions does worse than fed names nearly everywhere (e.g. battery 0.30 vs 0.94), and K-Ont fed names loses most
+of its advantage (DBpedia 0.30, WordNet 0.04-0.25), except AIFB type inference, where K-Ont with names is best (0.64 /
+0.69): the description is what carries K-Ont's gain.
+
+GALEN (OnT's evaluator, seed-0 model per arm and dataset, "sentence_combined"): prediction MRR released 0.339; trained
+models 0.321-0.346 (K-Ont 0.321-0.335, rewrite 0.325-0.346, TBox-trained 0.327-0.342). Inference MRR released 0.022
+(= Step 49); K-Ont 0.008-0.027, rewrite 0.018-0.023, TBox-trained 0.011-0.028. Low inference numbers are OnT's protocol,
+not a bug: the evaluator is unfiltered and the query concept is among its own candidates, so nf1 H@1 is 0 for every
+model.
+
+Reading. K-Ont wins wherever the individual's text carries the signal (DBpedia, WordNet: +0.29 to +0.59 MRR over the
+rewrite, +0.2 to +0.3 over released OnT, including classes with no training individuals), matches the rewrite where
+names already identify the target (AIFB, MUTAG seen, battery; slightly ahead on battery, slightly behind on MUTAG
+unseen), and keeps GALEN prediction like the other arms. Weak point: DBpedia type inference, where OnT trained on the
+TBox only is far ahead (0.71 vs 0.40) — training on direct types pulls the individual toward its leaf class.
+
+Follow-up (same day, `expA/followup_anc.sh`, arm `kanc`): K-Ont + one training row per entailed ancestor class of each
+training individual (the reasoner's closure, random non-true negative), same 1,657-step budget, 3 seeds, DBpedia only.
+
+| DBpedia (MRR, 3 seeds) | OnT TBox-trained | K-Ont | K-Ont + ancestor rows | +ancestors − TBox-trained [95%] |
+|---|---|---|---|---|
+| type inference, unseen individuals | 0.722 | 0.404 | **0.737** | +0.015 [+0.000, +0.030] |
+| type prediction, unseen individuals | 0.255 | **0.927** | 0.906 | +0.651 |
+| type prediction, unseen classes | 0.178 | **0.768** | 0.702 | +0.524 |
+| GALEN prediction / inference MRR (seed 0) | 0.327 / 0.017 | 0.321 / 0.016 | 0.308 / 0.018 | |
+
+(Type inference on seen individuals, 0.737, is not inference for this arm: those classes are stated in training.)
+The gap was the training rows, not the encoder: with the closure K-Ont matches or edges OnT on ancestors (H@10 100%)
+and keeps a +0.65 lead on direct types, at a cost of −0.02 on direct types, −0.07 on unseen classes and −0.013 on
+GALEN prediction. Recommended K-Ont recipe: include closure rows when ancestor recall matters.
+
+Follow-up part 2 (`expA/followup_anc_all.sh`, 11:50-14:50): `kanc` on the other four datasets, 3 seeds, same budgets.
+MUTAG and battery have no ancestor above any direct type, so `kanc` = `kont` there (identical rows and models). On
+WordNet the closure is 70,798 distinct rows (vs 15,313) in the same 958 steps, so each row is seen < 0.5 times.
+
+| MRR, 3 seeds | best baseline | K-Ont | K-Ont + ancestors | + ancestors − best baseline [95%] | − K-Ont |
+|---|---|---|---|---|---|
+| WordNet type, seen / unseen | 0.260 / 0.355 | 0.509 / 0.556 | 0.374 / 0.503 | +0.114 / +0.148 | −0.135 / −0.053 |
+| WordNet part-of, seen / unseen | 0.342 / 0.399 | 0.557 / 0.633 | 0.557 / 0.623 | +0.215 / +0.224 | 0.000 / −0.010 |
+| WordNet type inference, unseen | 0.027 | 0.041 | 0.092 | +0.064 | +0.050 |
+| AIFB type, seen (n = 9) / unseen | 0.856 / 0.893 (rewrite) | 0.844 / 0.953 | 0.691 ± 0.179 / 0.893 | −0.166 [−0.250, −0.073] / 0.000 | −0.153 / −0.060 |
+| AIFB relation, seen / unseen | 0.187 / 0.239 | 0.256 / 0.254 | 0.256 / 0.251 | +0.068 / +0.013 (n.s.) | 0 |
+| AIFB type inference, unseen | 0.610 (rewrite) | 0.580 | **0.882** | +0.272 [+0.203, +0.345] | +0.302 |
+| GALEN prediction / inference (seed 0) | 0.339 / 0.022 (released) | 0.321-0.335 / 0.008-0.027 | 0.308-0.335 / 0.008-0.030 | | |
+
+Test sets only (seen-individual inference excluded for `kanc`, it is trained on those classes), 17 sets, vs the
+strongest baseline per set: K-Ont 11 wins / 4 ties / 2 losses (DBpedia inference −0.32, MUTAG unseen −0.026);
+K-Ont + ancestors 12 / 3 / 2 (AIFB seen typing −0.17 on 9 queries with seed sd 0.18, MUTAG unseen −0.026).
+Decision: final recipe = K-Ont + ancestor (closure) rows. It removes the only large loss and wins inference on
+every dataset (DBpedia 0.74, AIFB 0.88, WordNet 0.09), at a cost on direct types (WordNet −0.05 to −0.14, DBpedia
+unseen classes −0.07, AIFB −0.06 to −0.15) that leaves it above every baseline except AIFB seen typing. Plain K-Ont
+is reported as the ablation. Slides: `deliverables/G025_KOnt_ExperimentA.pptx` (8).

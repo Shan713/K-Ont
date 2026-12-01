@@ -1,0 +1,11 @@
+<section id="k-life" class="dark">
+<p class="eyebrow">K-Ont · the whole life of an individual</p>
+<h2>Rows, then training, then a frozen encoder</h2>
+<div class="grid3">
+<div class="card" style="background:#1E2C4D; border-color:#3B4F78;"><p class="tag" style="color:#93C5FD;">Phase 1 · build rows, no model</p><h3 style="color:#FFFFFF;">Facts → text rows</h3><p style="color:#B7C4D8;">Extract facts, write each description V(a), apply the nominal-style rewrite, merge with OnT’s class rows. 62,355 type rows and 5,740 relation rows, all plain text.</p></div>
+<div class="card" style="background:#1E2C4D; border-color:#3B4F78;"><p class="tag" style="color:#93C5FD;">Phase 2 · training, 6,876 steps</p><h3 style="color:#FFFFFF;">Encode → rotate → losses</h3><p style="color:#B7C4D8;">Each step encodes every text in the batch with the current weights, measures distances, and updates the shared encoder. No point is ever stored.</p></div>
+<div class="card" style="background:#1E2C4D; border-color:#3B4F78;"><p class="tag" style="color:#93C5FD;">Phase 3 · after training</p><h3 style="color:#FFFFFF;">Encode on demand</h3><p style="color:#B7C4D8;">Checks (typing, relations, neighbours), export of every vector, and template retrieval for new compositions.</p></div>
+</div>
+<p class="lead">Box2EL updates row 4512. K-Ont updates the encoder, and mp-19017’s point is recomputed from its text every time.</p>
+<aside>The order matters. The nominal-style rewrite only writes text rows; nothing is placed in space then. Training encodes and adjusts the shared weights. After training the frozen encoder turns any description, seen or new, into a point. Release run: 3 epochs of 2,292 steps, batch 32, learning rate 1e-5, starting from OnT’s released GALEN checkpoint, about 2.3 hours.</aside>
+</section>

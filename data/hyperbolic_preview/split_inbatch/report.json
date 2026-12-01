@@ -1,0 +1,513 @@
+{
+ "run": "data/runs/full_split_inbatch",
+ "base_model": "Hui97/OnT-MiniLM-L12-galen",
+ "curvature": 0.0026041900273412466,
+ "ball_radius": 19.59583005027522,
+ "lambda": 0.0,
+ "k": 10,
+ "base": {
+  "depth": {
+   "class level 2": {
+    "median": 13.419,
+    "min": 12.432,
+    "max": 13.873,
+    "n": 9
+   },
+   "class level 0": {
+    "median": 11.773,
+    "min": 10.632,
+    "max": 12.551,
+    "n": 7
+   },
+   "class level 1": {
+    "median": 13.073,
+    "min": 12.407,
+    "max": 14.09,
+    "n": 7
+   },
+   "individuals: elements": {
+    "median": 16.544,
+    "min": 16.153,
+    "max": 16.828,
+    "n": 75
+   },
+   "individuals: materials": {
+    "median": 14.206,
+    "min": 13.487,
+    "max": 14.98,
+    "n": 250
+   },
+   "individuals: crystals": {
+    "median": 13.99,
+    "min": 13.439,
+    "max": 14.567,
+    "n": 250
+   }
+  },
+  "depth_per_class": {
+   "argyrodite structure": 13.42,
+   "battery role": 12.551,
+   "crystal structure": 11.935,
+   "crystal system": 12.324,
+   "electrolyte role": 12.487,
+   "garnet structure": 13.283,
+   "LGPS type structure": 12.835,
+   "layered oxide structure": 12.432,
+   "NASICON structure": 13.55,
+   "negative electrode role": 13.111,
+   "olivine structure": 13.419,
+   "oxide structure family": 12.407,
+   "perovskite structure": 13.873,
+   "polyanion structure family": 13.462,
+   "positive electrode role": 13.073,
+   "rock salt structure": 13.507,
+   "separator role": 12.661,
+   "space group": 11.773,
+   "spinel structure": 13.11,
+   "structure family": 11.558,
+   "sulfide structure family": 14.09,
+   "chemical element": 11.556,
+   "substance": 10.632
+  },
+  "depth_spearman_trees_plus_individuals": 0.666,
+  "order_tbox_child_farther": {
+   "held": 12,
+   "of": 16,
+   "violations": [
+    [
+     "olivine structure",
+     "polyanion structure family"
+    ],
+    [
+     "argyrodite structure",
+     "sulfide structure family"
+    ],
+    [
+     "electrolyte role",
+     "battery role"
+    ],
+    [
+     "LGPS type structure",
+     "sulfide structure family"
+    ]
+   ]
+  },
+  "order_individual_farther_than_type": {
+   "substance": 1.0,
+   "crystal structure": 1.0,
+   "chemical element": 1.0,
+   "crystal farther than its family class": 1.0
+  },
+  "typing_heldout_top1": {
+   "substance": {
+    "n": 51,
+    "top1": 0.0
+   },
+   "crystal structure": {
+    "n": 51,
+    "top1": 0.9804
+   },
+   "chemical element": {
+    "n": 75,
+    "top1": 0.9733
+   }
+  },
+  "branch_heldout": {
+   "family_plain_distance_to_class": {
+    "n": 12,
+    "acc": 0.75,
+    "balanced_acc": 0.6667,
+    "majority": 0.25,
+    "chance_balanced": 0.1667
+   },
+   "role_plain_distance_to_class": {
+    "n": 23,
+    "acc": 0.6522,
+    "balanced_acc": 0.5833,
+    "majority": 0.913,
+    "chance_balanced": 0.5
+   },
+   "family_confusion": {
+    "labels": [
+     "ArgyroditeStructure",
+     "GarnetStructure",
+     "LGPSTypeStructure",
+     "LayeredOxideStructure",
+     "NASICONStructure",
+     "OlivineStructure",
+     "PerovskiteStructure",
+     "SpinelStructure"
+    ],
+    "matrix": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "scored_by": "plain distance"
+   }
+  },
+  "neighbours_heldout": {
+   "crystal_family": {
+    "n_queries": 12,
+    "pool": 55,
+    "same_label_in_kNN": 0.725,
+    "chance": 0.204
+   },
+   "material_role": {
+    "n_queries": 23,
+    "pool": 97,
+    "same_label_in_kNN": 0.9174,
+    "chance": 0.7989
+   },
+   "material_chemical_system": {
+    "n_queries": 51,
+    "pool": 250,
+    "same_label_in_kNN": 0.049,
+    "chance": 0.0068
+   }
+  },
+  "graph_faithfulness": {
+   "nodes": 18,
+   "edges": 16,
+   "pairs_connected": 88,
+   "spearman_shortest_path_vs_distance": 0.428,
+   "MAP_edge_reconstruction": 0.404,
+   "MAP_random": 0.235
+  },
+  "map_quality": {
+   "points": 403,
+   "sammon_stress": 0.2171,
+   "spearman_pairwise_distance": 0.739,
+   "10NN_preserved": 0.135,
+   "radius": "exact (distance from the origin)"
+  }
+ },
+ "kont": {
+  "depth": {
+   "class level 2": {
+    "median": 16.638,
+    "min": 15.979,
+    "max": 17.137,
+    "n": 9
+   },
+   "class level 0": {
+    "median": 14.295,
+    "min": 11.743,
+    "max": 15.923,
+    "n": 7
+   },
+   "class level 1": {
+    "median": 14.663,
+    "min": 13.065,
+    "max": 15.806,
+    "n": 7
+   },
+   "individuals: elements": {
+    "median": 18.241,
+    "min": 17.982,
+    "max": 18.413,
+    "n": 75
+   },
+   "individuals: materials": {
+    "median": 17.024,
+    "min": 16.56,
+    "max": 17.442,
+    "n": 250
+   },
+   "individuals: crystals": {
+    "median": 16.956,
+    "min": 16.361,
+    "max": 17.501,
+    "n": 250
+   }
+  },
+  "depth_per_class": {
+   "argyrodite structure": 16.589,
+   "battery role": 12.673,
+   "crystal structure": 13.239,
+   "crystal system": 15.618,
+   "electrolyte role": 15.036,
+   "garnet structure": 16.137,
+   "LGPS type structure": 16.681,
+   "layered oxide structure": 17.137,
+   "NASICON structure": 17.104,
+   "negative electrode role": 15.806,
+   "olivine structure": 16.882,
+   "oxide structure family": 13.065,
+   "perovskite structure": 16.638,
+   "polyanion structure family": 14.663,
+   "positive electrode role": 13.932,
+   "rock salt structure": 16.286,
+   "separator role": 15.075,
+   "space group": 14.968,
+   "spinel structure": 15.979,
+   "structure family": 11.743,
+   "sulfide structure family": 13.783,
+   "chemical element": 15.923,
+   "substance": 14.295
+  },
+  "depth_spearman_trees_plus_individuals": 0.747,
+  "order_tbox_child_farther": {
+   "held": 16,
+   "of": 16,
+   "violations": []
+  },
+  "order_individual_farther_than_type": {
+   "substance": 1.0,
+   "crystal structure": 1.0,
+   "chemical element": 1.0,
+   "crystal farther than its family class": 0.5273
+  },
+  "typing_heldout_top1": {
+   "substance": {
+    "n": 51,
+    "top1": 1.0
+   },
+   "crystal structure": {
+    "n": 51,
+    "top1": 0.7647
+   },
+   "chemical element": {
+    "n": 75,
+    "top1": 1.0
+   }
+  },
+  "branch_heldout": {
+   "family_plain_distance_to_class": {
+    "n": 12,
+    "acc": 1.0,
+    "balanced_acc": 1.0,
+    "majority": 0.25,
+    "chance_balanced": 0.1667
+   },
+   "family_via_relation_rotation": {
+    "n": 12,
+    "acc": 1.0,
+    "balanced_acc": 1.0,
+    "majority": 0.25,
+    "chance_balanced": 0.1667
+   },
+   "role_via_relation_rotation": {
+    "n": 23,
+    "acc": 1.0,
+    "balanced_acc": 1.0,
+    "majority": 0.913,
+    "chance_balanced": 0.5
+   },
+   "role_plain_distance_to_class": {
+    "n": 23,
+    "acc": 0.913,
+    "balanced_acc": 0.5,
+    "majority": 0.913,
+    "chance_balanced": 0.5
+   },
+   "family_confusion": {
+    "labels": [
+     "ArgyroditeStructure",
+     "GarnetStructure",
+     "LGPSTypeStructure",
+     "LayeredOxideStructure",
+     "NASICONStructure",
+     "OlivineStructure",
+     "PerovskiteStructure",
+     "SpinelStructure"
+    ],
+    "matrix": [
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "scored_by": "relation rotation"
+   }
+  },
+  "neighbours_heldout": {
+   "crystal_family": {
+    "n_queries": 12,
+    "pool": 55,
+    "same_label_in_kNN": 0.7833,
+    "chance": 0.204
+   },
+   "material_role": {
+    "n_queries": 23,
+    "pool": 97,
+    "same_label_in_kNN": 0.987,
+    "chance": 0.7989
+   },
+   "material_chemical_system": {
+    "n_queries": 51,
+    "pool": 250,
+    "same_label_in_kNN": 0.0216,
+    "chance": 0.0068
+   }
+  },
+  "graph_faithfulness": {
+   "nodes": 18,
+   "edges": 16,
+   "pairs_connected": 88,
+   "spearman_shortest_path_vs_distance": 0.84,
+   "MAP_edge_reconstruction": 0.984,
+   "MAP_random": 0.235
+  },
+  "map_quality": {
+   "points": 403,
+   "sammon_stress": 0.1758,
+   "spearman_pairwise_distance": 0.751,
+   "10NN_preserved": 0.142,
+   "radius": "exact (distance from the origin)"
+  }
+ }
+}

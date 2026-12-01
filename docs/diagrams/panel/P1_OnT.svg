@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="410" viewBox="0 0 1320 410" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="1320" height="410" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F"></text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563"></text>
+<rect x="10" y="10" width="1300" height="120" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="24.0" y="31.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">INPUT</text>
+<rect x="10" y="145" width="1300" height="255" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="24.0" y="166.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">MODEL</text>
+<polyline points="240,80.0 285,80.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="495,80.0 540,80.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="240,220.0 285,220.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="495,220.0 540,220.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="750,220.0 795,220.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1005,220.0 1050,220.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="240,335.0 285,335.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="495,335.0 540,335.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="750,335.0 900.0,333 900.0,255" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="645.0,115 645.0,137 156,137 156.0,185" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="45" width="210" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="76.3" y="76.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Ontology (TBox)</text>
+<text x="64.4" y="96.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">classes and axioms (OWL)</text>
+<rect x="285" y="45" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="354.7" y="76.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Verbaliser</text>
+<text x="318.8" y="96.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">axiom → English sentence</text>
+<rect x="540" y="45" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="591.3" y="76.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Training triples</text>
+<text x="567.1" y="96.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">child · parent · wrong parent</text>
+<rect x="30" y="185" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="72.4" y="216.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Sentence encoder</text>
+<text x="54.1" y="236.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">MiniLM-L12 · 384 dimensions</text>
+<rect x="285" y="185" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="340.8" y="216.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Mean pooling</text>
+<text x="323.7" y="236.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">one vector per sentence</text>
+<rect x="540" y="185" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="599.5" y="216.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Poincaré ball</text>
+<text x="590.3" y="236.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">the vector is a point</text>
+<rect x="795" y="185" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="843.1" y="216.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Hierarchy losses</text>
+<text x="840.9" y="236.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">same branch + depth</text>
+<rect x="1050" y="185" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="1087.3" y="216.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Subsumption score</text>
+<text x="1071.4" y="236.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">ranks the parents of a concept</text>
+<rect x="30" y="300" width="210" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="84.1" y="331.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Relation name</text>
+<text x="96.6" y="351.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">e.g. “has part”</text>
+<rect x="285" y="300" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="341.4" y="331.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Relation layer</text>
+<text x="324.3" y="351.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">name → rotation angles</text>
+<rect x="540" y="300" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="593.3" y="331.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Rotated target</text>
+<text x="579.1" y="351.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">point for “has r some C”</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="330" viewBox="0 0 1060 330" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="1060" height="330" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F"></text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563"></text>
+<rect x="15" y="15" width="1030" height="140" rx="4" fill="#FFFFFF" stroke="#3F8F88" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="696.5" y="34.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-weight="bold" fill="#3F8F88">One-to-one template (formula pattern exists in the KG)</text>
+<rect x="15" y="175" width="1030" height="140" rx="4" fill="#FFFFFF" stroke="#7D5BB0" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="655.3" y="194.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13" font-weight="bold" fill="#7D5BB0">Host-based template (multi-metal formula, no pattern match)</text>
+<polyline points="215,94.0 235,94.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="420,94.0 440,94.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="625,94.0 645,94.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="830,94.0 850,94.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="215,254.0 235,254.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="420,254.0 440,254.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="625,254.0 645,254.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="830,254.0 850,254.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="52" width="185" height="84" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="72.8" y="82.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Target formula</text>
+<text x="77.6" y="101.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">e.g. Li3Al3V2O10</text>
+<text x="70.1" y="117.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">pattern A3B3C2D10</text>
+<rect x="235" y="52" width="185" height="84" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="291.1" y="82.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Candidates</text>
+<text x="271.3" y="101.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">KG materials with the</text>
+<text x="270.5" y="117.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">same formula pattern</text>
+<rect x="440" y="52" width="185" height="84" rx="5" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="485.5" y="82.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">K-Ont ranking</text>
+<text x="469.2" y="101.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">composition-only query</text>
+<text x="483.7" y="117.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">vs full descriptions</text>
+<rect x="645" y="52" width="185" height="84" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="697.0" y="82.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Substitution</text>
+<text x="657.2" y="101.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">elements matched by amount,</text>
+<text x="679.9" y="117.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">then electronegativity</text>
+<rect x="850" y="52" width="185" height="84" rx="5" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="919.8" y="82.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Checks</text>
+<text x="886.5" y="101.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">composition, clashes,</text>
+<text x="911.8" y="117.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">bond floors</text>
+<rect x="30" y="212" width="185" height="84" rx="5" fill="#DDF0EE" stroke="#4E9F98" stroke-width="1.4"/>
+<text x="72.8" y="242.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Target formula</text>
+<text x="94.7" y="261.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">2-5 metals</text>
+<text x="64.7" y="277.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">e.g. Li-Al-Fe-Mn-Ni-O</text>
+<rect x="235" y="212" width="185" height="84" rx="5" fill="#FFF1D2" stroke="#D4A23C" stroke-width="1.4"/>
+<text x="270.9" y="242.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Host frameworks</text>
+<text x="274.2" y="261.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">single-metal Li-M-O</text>
+<text x="263.9" y="277.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">oxides, ranked by K-Ont</text>
+<rect x="440" y="212" width="185" height="84" rx="5" fill="#EEE6F6" stroke="#9474C0" stroke-width="1.4"/>
+<text x="486.6" y="242.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">HNF supercell</text>
+<text x="463.3" y="261.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">smallest cells whose metal</text>
+<text x="481.5" y="277.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">sites fit the formula</text>
+<rect x="645" y="212" width="185" height="84" rx="5" fill="#FBE3EB" stroke="#C0396B" stroke-width="1.4"/>
+<text x="688.0" y="242.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Metal ordering</text>
+<text x="676.6" y="261.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">heuristic search for low</text>
+<text x="702.3" y="277.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">Ewald energy</text>
+<rect x="850" y="212" width="185" height="84" rx="5" fill="#E2E9F7" stroke="#5B7DBF" stroke-width="1.4"/>
+<text x="919.8" y="242.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="14" font-weight="bold" fill="#1F2937">Checks</text>
+<text x="886.5" y="261.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">composition, clashes,</text>
+<text x="911.8" y="277.7" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" fill="#1F2937">bond floors</text>
+</svg>

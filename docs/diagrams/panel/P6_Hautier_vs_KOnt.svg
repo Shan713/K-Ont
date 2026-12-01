@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="300" viewBox="0 0 1320 300" font-family="Segoe UI, Cambria Math, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect width="1320" height="300" fill="white"/>
+<text x="30.0" y="44.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="26" font-weight="bold" fill="#1F3A5F"></text>
+<text x="30.0" y="69.5" font-family="Segoe UI, Cambria Math, sans-serif" font-size="13.5" fill="#4B5563"></text>
+<rect x="10" y="10" width="1300" height="135" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="24.0" y="31.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">HAUTIER SUBSTITUTION (2011)</text>
+<rect x="10" y="155" width="1300" height="135" fill="#FAFBFC" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="24.0" y="176.0" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">K-ONT TEMPLATE GENERATION</text>
+<polyline points="240,93.0 285,93.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="495,93.0 540,93.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="750,93.0 795,93.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1005,93.0 1050,93.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="240,238.0 285,238.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="495,238.0 540,238.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="750,238.0 795,238.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1005,238.0 1050,238.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="58" width="210" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="73.0" y="89.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">New composition</text>
+<text x="96.2" y="109.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">e.g. NaMnPO₄</text>
+<rect x="285" y="58" width="210" height="70" rx="1" fill="#F3EDE2" stroke="#B48A4A" stroke-width="1.3"/>
+<text x="332.6" y="89.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Oxidation states</text>
+<text x="329.8" y="109.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">must be assigned first</text>
+<rect x="540" y="58" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="566.1" y="89.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Ion-swap probabilities</text>
+<text x="587.2" y="109.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">mined from the ICSD</text>
+<rect x="795" y="58" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="818.9" y="89.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Rank known structures</text>
+<text x="819.4" y="109.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">product of swap probabilities</text>
+<rect x="1050" y="58" width="210" height="70" rx="1" fill="#E1EDEF" stroke="#4A7F8C" stroke-width="1.3"/>
+<text x="1102.1" y="89.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Substitute ions</text>
+<text x="1102.6" y="109.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">predicted structure</text>
+<rect x="30" y="203" width="210" height="70" rx="1" fill="#ECEDEF" stroke="#7B8088" stroke-width="1.3"/>
+<text x="73.0" y="234.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">New composition</text>
+<text x="96.2" y="254.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">e.g. NaMnPO₄</text>
+<rect x="285" y="203" width="210" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="311.9" y="234.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Composition sentence</text>
+<text x="315.3" y="254.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">no oxidation states needed</text>
+<rect x="540" y="203" width="210" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="581.5" y="234.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">K-Ont embedding</text>
+<text x="564.2" y="254.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">ontology + knowledge graph</text>
+<rect x="795" y="203" width="210" height="70" rx="1" fill="#E2E6EE" stroke="#1F3A5F" stroke-width="2.6"/>
+<text x="818.9" y="226.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Rank known structures</text>
+<text x="817.1" y="246.4" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">learned similarity of the whole</text>
+<text x="877.7" y="262.9" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">material</text>
+<rect x="1050" y="203" width="210" height="70" rx="1" fill="#E1EEE6" stroke="#2F6B45" stroke-width="1.3"/>
+<text x="1080.6" y="234.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="15" font-weight="bold" fill="#1F2937">Substitute + CHGNet</text>
+<text x="1069.4" y="254.6" font-family="Segoe UI, Cambria Math, sans-serif" font-size="12.5" fill="#4B5563">physics picks the final structure</text>
+</svg>

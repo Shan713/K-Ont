@@ -1,0 +1,22 @@
+<section id="k-rel" class="alt">
+<p class="eyebrow">K-Ont · relations</p>
+<h2>Relations: a rotation from the role name</h2>
+<div class="pipe">
+<div class="step"><h3>1 · Role text</h3><p>“has structure” → 384 numbers → 192 angles</p></div>
+<div class="step"><h3>2 · Crystal</h3><p>Its description → 384 numbers</p></div>
+<div class="step"><h3>3 · Rotate</h3><p>Pair coordinate i with i + 192; turn each pair by its angle</p></div>
+<div class="step"><h3>4 · Pull</h3><p>Material and rotated crystal pulled together, both ways</p></div>
+<div class="step"><h3>5 · Push</h3><p>Other rows’ crystals and a same-system crystal pushed away</p></div>
+</div>
+<div class="row" style="gap:40px;">
+<div class="col" style="flex:1.2;">
+<table>
+<tr><th style="width:40%">LiFePO4 to…</th><th style="width:30%">Own crystal</th><th style="width:30%">7 other Fe-Li-P-O</th></tr>
+<tr><td>before rotation</td><td>22.42</td><td>24.5 – 26.0</td></tr>
+<tr><td>after rotation</td><td style="color:#15803D">10.54</td><td>15.50 – 17.56</td></tr>
+</table>
+</div>
+<div class="callout" style="flex:1;">A rotation about the centre keeps depth: the crystal’s d0 is 18.908 before and after. The relation moves it sideways, not up or down the hierarchy.</div>
+</div>
+<aside>Real numbers from the release model. The angles are π·tanh of a linear layer on the role’s encoding, so a different relation name gives different angles. OnT’s paper also has a scaling factor; the released code computes it but does not apply it. Three relations get rows: hasStructure 3,982, belongsToElectrode 1,399, hasStructureFamily 359; all others reach the model only as text. Caveat: removing the shared symmetry lines dropped the hasStructure MRR from 0.651 to 0.093 (Step 23).</aside>
+</section>

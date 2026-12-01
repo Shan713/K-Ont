@@ -1,0 +1,19 @@
+{
+ "variant": "full",
+ "n_abox_type": 62355,
+ "n_tbox_type_raw": 19,
+ "n_tbox_type_fanned": 174,
+ "n_tbox_type_dropped_self_negative": 16,
+ "type_oversample_factor": 63,
+ "n_tbox_type_oversampled": 10962,
+ "n_merged_type": 73317,
+ "n_abox_exist": 5740,
+ "n_tbox_exist_raw": 3,
+ "exist_oversample_factor": 101,
+ "n_tbox_exist_oversampled": 303,
+ "n_merged_exist": 11088,
+ "tbox_type_share": 0.15,
+ "tbox_exist_share": 0.05,
+ "step46_framework_rows": 5045,
+ "step46_role": "has the framework of"
+}

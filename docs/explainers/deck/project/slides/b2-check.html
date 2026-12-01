@@ -1,0 +1,18 @@
+<section id="b2-check">
+<p class="eyebrow">Box2EL · checking every pair</p>
+<h2>Both bumped points must land inside</h2>
+<div class="row" style="gap:48px;">
+<div class="fig" style="padding:10px;"><img src="/_blob/5e12a0054fb2a1ed83dcc839608b8074" alt="Four panels: head and tail checks for the two true pairs land inside the boxes; for the two false pairs the bumped points land outside, by 0.5 on the head side and 1.5 on the tail side." style="width:740px; height:620px;"></div>
+<div class="col">
+<table>
+<tr><th style="width:34%">Pair</th><th style="width:22%">Head</th><th style="width:22%">Tail</th><th style="width:22%">Verdict</th></tr>
+<tr><td>mp-1 → cr-1</td><td>inside</td><td>inside</td><td style="color:#15803D">linked</td></tr>
+<tr><td>mp-2 → cr-2</td><td>inside</td><td>inside</td><td style="color:#15803D">linked</td></tr>
+<tr><td>mp-1 → cr-2</td><td>out 0.5</td><td>out 1.5</td><td style="color:#B91C1C">not linked</td></tr>
+<tr><td>mp-2 → cr-1</td><td>out 0.5</td><td>out 1.5</td><td style="color:#B91C1C">not linked</td></tr>
+</table>
+<p>Head side: the material is moved by the crystal’s bump. Tail side: the crystal is moved by the material’s bump.</p>
+</div>
+</div>
+<aside>Walk through one true pair: mp-1 at (1,0) plus Bump(cr-1) (0.5,1.5) lands at (1.5,1.5), inside the Head box [1,4] × [1,2]. cr-1 at (7,1) plus Bump(mp-1) (0.5,1.5) lands at (7.5,2.5), inside the Tail box [7,9] × [2,3]. Both inside, so linked.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="k-pool">
+<p class="eyebrow">K-Ont · steps 3 and 4 of 5</p>
+<h2>Steps 3–4: encode, then average</h2>
+<div class="pipe">
+<div class="step"><h3>Tokens in</h3><p>Each of 207 tokens starts as 384 numbers</p></div>
+<div class="step"><h3>12 layers</h3><p>Every token reads every other (12 attention heads)</p></div>
+<div class="step"><h3>Facts combine</h3><p>“3.92 eV” is read with “Band gap”; “Fe-Li-O-P” with “Stable”</p></div>
+<div class="step"><h3>Average</h3><p>207 × 384 → one vector of 384 numbers</p></div>
+<div class="step"><h3>No normalising</h3><p>Length is kept free, so it can carry depth</p></div>
+</div>
+<div class="fig"><img src="/_blob/282495eabe842a335a2223751fc38464" alt="Mean pooling: a matrix of token vectors is averaged column by column into one 384-number vector; the real first eight values for LiFePO4 are 0.28, −0.75, −0.25, 0.31, 0.25, −0.18, 0.58, 0.46." style="width:1200px; height:360px;"></div>
+<aside>MiniLM-L12 has about 33 million weights shared by every text. Mean pooling averages the 207 token vectors into one. The sentence model’s usual normalising layer is removed (OnT/ont/hit.py), so the vector’s length can encode how general or specific the text is.</aside>
+</section>

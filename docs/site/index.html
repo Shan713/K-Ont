@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cathode Discovery Project</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+  <button type="button" class="theme" id="theme" role="switch" aria-checked="false" aria-label="Dark mode" data-mode="light">
+      <span class="knob">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </span>
+    </button>
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <a href="#overview">Overview</a>
+    <a href="#ontology">battGPT ontology</a>
+    <a href="#kg">Knowledge graph</a>
+    <a href="#hyperbolic">Hyperbolic embedding</a>
+    <a href="#kont">K-Ont</a>
+    <a href="#generation">Structure generation</a>
+    <a href="#mattergen">Oxidation-state aware MatterGen</a>
+    <a href="#architecture">System architecture</a>
+    <a href="#repos">Repositories &amp; team</a>
+  </nav>
+  </div>
+
+  <main>
+    <header>
+      <div class="eyebrow">Team 25 · 23CSE498 · Amrita Vishwa Vidyapeetham, Coimbatore</div>
+      <h1>Knowledge-Driven Representation and Analysis of Battery Cathode Materials for Accelerated Discovery</h1>
+      <p class="lede">An ontology and knowledge graph of battery materials, a hyperbolic encoder that guides crystal structure generation, and an oxidation-state aware generation pipeline that screens candidates down to DFT-validated cathodes that can be made in the lab.</p>
+      <div class="meta">
+        <span>Guide <b>Dr. Gowtham R</b>, Dept. of CSE</span>
+        <span>Co-guide <b>Dr. M. Ulaganathan</b>, Dept. of Physics</span>
+        <span>Akshay KS · R.D. Tarun · S Ajeth · Sarvesha NK · Shantharam P</span>
+      </div>
+
+      <div class="highlight">
+        <div>
+          <span class="tag">Synthesized</span>
+          <div class="formula">Li<sub>3</sub>Mn<sub>2</sub>NiO<sub>6</sub></div>
+          <p style="margin-top:14px">A novel lithium-rich cathode discovered by the oxidation-state aware generation pipeline, confirmed stable by DFT, then synthesized and characterized by X-ray diffraction.</p>
+        </div>
+        <dl>
+          <dt>Theoretical capacity</dt><dd>281.74 mAh g⁻¹</dd>
+          <dt>Average voltage</dt><dd>3.59 V vs Li/Li⁺</dd>
+          <dt>Energy above hull</dt><dd>0.0227 eV/atom (DFT)</dd>
+          <dt>Characterization</dt><dd>X-ray diffraction</dd>
+          <dt>Selected from</dt><dd>29 DFT-stable novel candidates</dd>
+        </dl>
+      </div>
+    </header>
+
+    <section id="overview">
+      <div class="eyebrow">Overview</div>
+      <h2>How the project fits together</h2>
+      <p>Discovering cathode materials by trial and error is slow, and most candidates fail on structural or chemical grounds that domain knowledge could rule out early. The project has three parts:</p>
+      <ul class="plain">
+        <li><b>Knowledge layer.</b> The battGPT ontology extends EMMO and BattINFO with crystallography and a structural-family vocabulary; a population pipeline fills it with real materials from the Materials Project.</li>
+        <li><b>K-Ont and CrystaLLM.</b> K-Ont embeds the ontology together with its individual materials in hyperbolic space and retrieves known frameworks for a new composition; with CrystaLLM it produces candidate crystal structures.</li>
+        <li><b>Oxidation-state aware MatterGen.</b> A diffusion model conditioned on every feasible oxidation-state configuration generates structures that are screened with a force field, stable–unique–novel criteria, DFT and electrochemical analysis.</li>
+      </ul>
+    </section>
+
+    <section id="ontology">
+      <div class="eyebrow">Knowledge layer</div>
+      <h2>battGPT ontology</h2>
+      <p>battGPT (namespace <span class="mono">https://ontology.amrita.edu/battgpt/kg#</span>, pre-release) is an OWL 2 DL extension of the European Materials Modelling Ontology (EMMO) and the Battery Interface Ontology (BattINFO). It reuses EMMO's mature battery, electrochemistry and chemical-substance domains and defines locally what crystal generation needs but EMMO does not provide.</p>
+
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 760 300" role="img" aria-label="battGPT reuses three EMMO domains and does not import the draft crystallography domain">
+            <defs><marker id="m1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker>
+            <marker id="m1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah a" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="imp" x="295" y="14" width="170" height="44" rx="4"/>
+            <text class="b" x="380" y="33" text-anchor="middle">EMMO</text><text class="s" x="380" y="49" text-anchor="middle">upper ontology</text>
+            <rect class="imp" x="15" y="112" width="165" height="44" rx="4"/><text x="97" y="138" text-anchor="middle">domain-battery</text>
+            <rect class="imp" x="200" y="112" width="165" height="44" rx="4"/><text x="282" y="138" text-anchor="middle">domain-electrochemistry</text>
+            <rect class="imp" x="385" y="112" width="175" height="44" rx="4"/><text x="472" y="138" text-anchor="middle">domain-chemical-substance</text>
+            <rect class="gap" x="580" y="112" width="165" height="44" rx="4"/>
+            <text x="662" y="131" text-anchor="middle">domain-crystallography</text><text class="s" x="662" y="147" text-anchor="middle">draft v0.1.0, not imported</text>
+            <path class="ed" d="M380,58 L97,110" marker-end="url(#m1)"/>
+            <path class="ed" d="M380,58 L282,110" marker-end="url(#m1)"/>
+            <path class="ed" d="M380,58 L472,110" marker-end="url(#m1)"/>
+            <path class="ed d a" d="M380,58 L662,110" marker-end="url(#m1a)"/>
+            <rect class="loc" x="190" y="212" width="380" height="58" rx="4"/>
+            <text class="b" x="380" y="236" text-anchor="middle">battGPT</text>
+            <text class="s" x="380" y="254" text-anchor="middle">reuses the three mature domains · adds crystallography and structure families</text>
+            <path class="ed" d="M97,156 L330,210" marker-end="url(#m1)"/>
+            <path class="ed" d="M282,156 L370,210" marker-end="url(#m1)"/>
+            <path class="ed" d="M472,156 L410,210" marker-end="url(#m1)"/>
+          </svg>
+        </div>
+        <div class="legend"><span><i class="l2"></i>EMMO, reused as-is</span><span><i class="l3"></i>draft, not usable</span><span><i class="l1"></i>defined by battGPT</span></div>
+        <figcaption>Where battGPT sits in the EMMO family. EMMO's crystallography domain is an unreleased draft that no ontology imports, so crystallography is modelled locally.</figcaption>
+      </figure>
+
+      <h3>Extension I · Crystallographic structure</h3>
+      <p>Positional and chemical structure, aligned with what DFT computes. Bonds are reified so that each bond carries its own distance and determination method.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 780 400" role="img" aria-label="CrystalStructure has a unit cell, space group and bonds; unit cells have sites; sites have species and coordination geometry; DFT properties attach to the material">
+            <defs><marker id="m2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="loc" x="285" y="14" width="170" height="38" rx="4"/><text class="b" x="370" y="38" text-anchor="middle">CrystalStructure</text>
+            <rect class="loc" x="30" y="112" width="150" height="46" rx="4"/><text x="105" y="132" text-anchor="middle">UnitCell</text><text class="s" x="105" y="148" text-anchor="middle">a, b, c, α, β, γ</text>
+            <rect class="loc" x="225" y="112" width="140" height="46" rx="4"/><text x="295" y="132" text-anchor="middle">SpaceGroup</text><text class="s" x="295" y="148" text-anchor="middle">symbol, number</text>
+            <rect class="loc" x="410" y="112" width="150" height="46" rx="4"/><text x="485" y="132" text-anchor="middle">CrystalBond</text><text class="s" x="485" y="148" text-anchor="middle">distance, method</text>
+            <rect class="loc" x="30" y="214" width="150" height="46" rx="4"/><text x="105" y="234" text-anchor="middle">Site</text><text class="s" x="105" y="250" text-anchor="middle">fractional x, y, z</text>
+            <rect class="loc" x="10" y="306" width="120" height="36" rx="4"/><text x="70" y="328" text-anchor="middle">Species</text>
+            <rect class="loc" x="150" y="306" width="180" height="36" rx="4"/><text x="240" y="328" text-anchor="middle">CoordinationGeometry</text>
+            <rect class="imp" x="10" y="358" width="170" height="36" rx="4"/><text x="95" y="380" text-anchor="middle">emmo:ChemicalElement</text>
+            <path class="ed" d="M330,52 L120,110" marker-end="url(#m2)"/><text class="e" x="200" y="74">hasUnitCell</text>
+            <path class="ed" d="M360,52 L300,110" marker-end="url(#m2)"/><text class="e" x="333" y="92">hasSpaceGroup</text>
+            <path class="ed" d="M400,52 L470,110" marker-end="url(#m2)"/><text class="e" x="446" y="74">hasBond</text>
+            <path class="ed" d="M105,158 L105,212" marker-end="url(#m2)"/><text class="e" x="112" y="190">hasSite</text>
+            <path class="ed" d="M85,260 L72,304" marker-end="url(#m2)"/><text class="e" x="12" y="286">hasSpecies</text>
+            <path class="ed" d="M135,260 L215,304" marker-end="url(#m2)"/><text class="e" x="182" y="278">hasCoordinationGeometry</text>
+            <path class="ed" d="M45,342 L45,356" marker-end="url(#m2)"/><text class="e" x="134" y="354">hasElement</text>
+            <path class="ed d" d="M485,158 C485,210 300,237 182,237" marker-end="url(#m2)"/><text class="e" x="350" y="208">source / target site</text>
+            <text class="s" x="680" y="98" text-anchor="middle">DFT properties of the material</text>
+            <rect class="loc" x="605" y="112" width="150" height="34" rx="4"/><text x="680" y="133" text-anchor="middle">BandGap</text>
+            <rect class="loc" x="605" y="154" width="150" height="34" rx="4"/><text x="680" y="175" text-anchor="middle">FormationEnergy</text>
+            <rect class="loc" x="605" y="196" width="150" height="34" rx="4"/><text x="680" y="217" text-anchor="middle">EnergyAboveHull</text>
+            <rect class="loc" x="605" y="238" width="150" height="34" rx="4"/><text x="680" y="259" text-anchor="middle">BulkModulus</text>
+            <rect class="loc" x="605" y="280" width="150" height="34" rx="4"/><text x="680" y="301" text-anchor="middle">ShearModulus</text>
+            <path class="ed d" d="M455,33 L680,33 L680,86" marker-end="url(#m2)"/><text class="e" x="560" y="27">emmo:hasProperty</text>
+          </svg>
+        </div>
+        <figcaption>Extension I. CrystalStructure is grounded directly under owl:Thing; the DFT property classes sit under EMMO quantities so they stay interoperable with plain EMMO tools.</figcaption>
+      </figure>
+
+      <h3>Extension II · Structural classification</h3>
+      <p>A StructureFamily taxonomy that no EMMO domain defines. It is the deepest hierarchy in the ontology and the vocabulary the encoder and the generators are conditioned on. All nine leaf classes are declared mutually disjoint.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 900 215" role="img" aria-label="StructureFamily taxonomy with nine disjoint leaf classes">
+            <defs><marker id="m3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="loc" x="360" y="10" width="180" height="34" rx="4"/><text class="b" x="450" y="32" text-anchor="middle">StructureFamily</text>
+            <rect class="loc" x="85" y="82" width="130" height="38" rx="4"/><text x="150" y="105" text-anchor="middle">Oxide</text>
+            <rect class="loc" x="335" y="82" width="130" height="38" rx="4"/><text x="400" y="105" text-anchor="middle">Polyanion</text>
+            <rect class="key" x="472" y="82" width="96" height="38" rx="4"/><text x="520" y="105" text-anchor="middle">Garnet</text>
+            <rect class="key" x="590" y="82" width="100" height="38" rx="4"/><text x="640" y="105" text-anchor="middle">Perovskite</text>
+            <rect class="loc" x="735" y="82" width="130" height="38" rx="4"/><text x="800" y="105" text-anchor="middle">Sulfide</text>
+            <rect class="key" x="4" y="164" width="92" height="36" rx="4"/><text x="50" y="186" text-anchor="middle">Layered oxide</text>
+            <rect class="key" x="104" y="164" width="92" height="36" rx="4"/><text x="150" y="186" text-anchor="middle">Spinel</text>
+            <rect class="key" x="204" y="164" width="92" height="36" rx="4"/><text x="250" y="186" text-anchor="middle">Rock salt</text>
+            <rect class="key" x="304" y="164" width="92" height="36" rx="4"/><text x="350" y="186" text-anchor="middle">Olivine</text>
+            <rect class="key" x="404" y="164" width="92" height="36" rx="4"/><text x="450" y="186" text-anchor="middle">NASICON</text>
+            <rect class="key" x="704" y="164" width="92" height="36" rx="4"/><text x="750" y="186" text-anchor="middle">LGPS-type</text>
+            <rect class="key" x="804" y="164" width="92" height="36" rx="4"/><text x="850" y="186" text-anchor="middle">Argyrodite</text>
+            <path class="ed" d="M450,44 L150,80" marker-end="url(#m3)"/>
+            <path class="ed" d="M450,44 L400,80" marker-end="url(#m3)"/>
+            <path class="ed" d="M450,44 L520,80" marker-end="url(#m3)"/>
+            <path class="ed" d="M450,44 L640,80" marker-end="url(#m3)"/>
+            <path class="ed" d="M450,44 L800,80" marker-end="url(#m3)"/>
+            <path class="ed" d="M150,120 L50,162" marker-end="url(#m3)"/>
+            <path class="ed" d="M150,120 L150,162" marker-end="url(#m3)"/>
+            <path class="ed" d="M150,120 L250,162" marker-end="url(#m3)"/>
+            <path class="ed" d="M400,120 L350,162" marker-end="url(#m3)"/>
+            <path class="ed" d="M400,120 L450,162" marker-end="url(#m3)"/>
+            <path class="ed" d="M800,120 L750,162" marker-end="url(#m3)"/>
+            <path class="ed" d="M800,120 L850,162" marker-end="url(#m3)"/>
+          </svg>
+        </div>
+        <div class="legend"><span><i class="l1"></i>family</span><span><i class="l4"></i>leaf class (pairwise disjoint)</span></div>
+        <figcaption>Extension II. Families classify a crystal by structural prototype; a CrystalStructure is linked to its family by hasStructureFamily.</figcaption>
+      </figure>
+
+      <h3>Competency questions</h3>
+      <div class="cols">
+        <div>
+          <p class="small" style="margin-bottom:6px"><b>Crystallographic structure</b></p>
+          <ul class="plain">
+            <li>What are the unit cell parameters and space group of a crystal?</li>
+            <li>Which species occupy which sites, at what fractional coordinates and in what coordination geometry?</li>
+            <li>Which bonds exist between sites, at what distance, and how were they determined?</li>
+            <li>What DFT properties does a material have, and under which method?</li>
+          </ul>
+        </div>
+        <div>
+          <p class="small" style="margin-bottom:6px"><b>Classification and battery chemistry</b></p>
+          <ul class="plain">
+            <li>Which structural family does a structure belong to, and is that classification unique and reasoner-checkable?</li>
+            <li>What role does a material play in a cell: positive electrode, negative electrode, electrolyte or separator?</li>
+            <li>What are a cell's rated electrochemical properties?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>battGPT v0.3.2</th><th class="r">Count</th></tr></thead>
+        <tbody>
+          <tr><td>Triples</td><td class="r">894</td></tr>
+          <tr><td>Classes</td><td class="r">32</td></tr>
+          <tr><td>Object / datatype properties</td><td class="r">28 / 30</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Every ontology change is checked with the ELK reasoner (EL profile) and HermiT (full consistency).</p>
+    </section>
+
+    <section id="kg">
+      <div class="eyebrow">Knowledge layer</div>
+      <h2>Knowledge graph population</h2>
+      <p>The ontology defines what kinds of things exist; the knowledge graph records which specific materials exist and what is true about them. The battGPT pipeline ingests Materials Project records and writes individuals against the ontology.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 800 120" role="img" aria-label="Population pipeline: Materials Project, ingestion, analysis, RDF construction, export">
+            <defs><marker id="m4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="imp" x="5" y="30" width="140" height="56" rx="4"/><text x="75" y="54" text-anchor="middle">Materials Project</text><text class="s" x="75" y="71" text-anchor="middle">structures, DFT data</text>
+            <rect class="loc" x="170" y="30" width="140" height="56" rx="4"/><text x="240" y="54" text-anchor="middle">Ingestion</text><text class="s" x="240" y="71" text-anchor="middle">cached or live API</text>
+            <rect class="loc" x="335" y="30" width="150" height="56" rx="4"/><text x="410" y="50" text-anchor="middle">Analysis</text><text class="s" x="410" y="66" text-anchor="middle">pymatgen, CrystalNN bonds,</text><text class="s" x="410" y="79" text-anchor="middle">SMACT, family + role rules</text>
+            <rect class="loc" x="510" y="30" width="130" height="56" rx="4"/><text x="575" y="54" text-anchor="middle">RDF graph</text><text class="s" x="575" y="71" text-anchor="middle">triples + validation</text>
+            <rect class="imp" x="665" y="30" width="130" height="56" rx="4"/><text x="730" y="54" text-anchor="middle">Export</text><text class="s" x="730" y="71" text-anchor="middle">Turtle, RDF/XML, JSON-LD</text>
+            <path class="ed" d="M145,58 L168,58" marker-end="url(#m4)"/><path class="ed" d="M310,58 L333,58" marker-end="url(#m4)"/>
+            <path class="ed" d="M485,58 L508,58" marker-end="url(#m4)"/><path class="ed" d="M640,58 L663,58" marker-end="url(#m4)"/>
+          </svg>
+        </div>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>Knowledge graph</th><th class="r">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Materials (Li/Na, ≤ 0.15 eV/atom above hull, ≤ 40 sites, 2–5 elements)</td><td class="r">5,000</td></tr>
+          <tr><td>Polymorph groups</td><td class="r">527</td></tr>
+          <tr><td>Triples</td><td class="r">5.6 M</td></tr>
+          <tr><td>Further materials in the extended graph</td><td class="r">5,267</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Each material is linked to its crystal, elements and properties (band gap, formation energy, hull distance, moduli, magnetization) and by the relations has structure, has structure family and belongs to electrode.</p>
+    </section>
+
+    <section id="hyperbolic">
+      <div class="eyebrow">Representation</div>
+      <h2>Hyperbolic ontology embedding</h2>
+      <p>A model that computes over an ontology needs two things at once: the natural-language meaning of class names such as "layered oxide", and the strict, asymmetric hierarchy between them. Flat Euclidean space crowds deep hierarchies together; hyperbolic space has room for them, because its volume grows exponentially with radius, just as the number of nodes in a tree grows with depth.</p>
+      <div class="cols">
+        <figure style="margin:0">
+          <div class="fig narrow">
+            <svg viewBox="0 0 340 330" role="img" aria-label="A Poincaré ball with the general concept near the centre, families and leaf classes further out, and individual materials near the boundary">
+              <circle class="disk" cx="170" cy="165" r="150"/>
+              <circle class="ring" cx="170" cy="165" r="60"/>
+              <circle class="ring" cx="170" cy="165" r="105"/>
+              <path class="geo" d="M170,165 L170,105 M170,165 L118,195 M170,165 L222,195"/>
+              <path class="geo" d="M170,105 L205.9,66.3 M170,105 L134.1,66.3 M118,195 L66.6,183.2 M118,195 L102.5,245.4 M222,195 L237.5,245.4 M222,195 L273.4,183.2"/>
+              <path class="geo" d="M205.9,66.3 L213.8,44.7 M66.6,183.2 L43.9,187.2 M237.5,245.4 L252.3,263.1" style="stroke-dasharray:2 2"/>
+              <circle class="dot0" cx="170" cy="165" r="5"/>
+              <circle class="dot1" cx="170" cy="105" r="4"/><circle class="dot1" cx="118" cy="195" r="4"/><circle class="dot1" cx="222" cy="195" r="4"/>
+              <circle class="dot2" cx="205.9" cy="66.3" r="3"/><circle class="dot2" cx="134.1" cy="66.3" r="3"/><circle class="dot2" cx="66.6" cy="183.2" r="3"/>
+              <circle class="dot2" cx="102.5" cy="245.4" r="3"/><circle class="dot2" cx="237.5" cy="245.4" r="3"/><circle class="dot2" cx="273.4" cy="183.2" r="3"/>
+              <circle class="ind" cx="213.8" cy="44.7" r="3.2"/><circle class="ind" cx="43.9" cy="187.2" r="3.2"/><circle class="ind" cx="252.3" cy="263.1" r="3.2"/>
+              <text class="s" x="170" y="181" text-anchor="middle">StructureFamily</text>
+              <text class="s" x="178" y="118">Oxide</text>
+              <text class="s" x="80" y="214">Polyanion</text>
+              <text class="s" x="228" y="214">Sulfide</text>
+              <text class="s" x="214" y="74">Layered</text>
+              <text class="s" x="96" y="74">Spinel</text>
+              <text class="s" x="62" y="173" text-anchor="end">Olivine</text>
+              <text class="s" x="96" y="262" text-anchor="end">NASICON</text>
+              <text class="s" x="242" y="241">LGPS</text>
+              <text class="s" x="278" y="180">Argyrodite</text>
+              <text x="222" y="40">LiCoO₂</text>
+              <text x="38" y="206" text-anchor="end">LiFePO₄</text>
+              <text x="258" y="280">Li₁₀GeP₂S₁₂</text>
+            </svg>
+          </div>
+          <figcaption>A Poincaré ball. General concepts sit near the centre, specific classes further out, and K-Ont's individual materials (open circles) near the boundary under the class they belong to.</figcaption>
+        </figure>
+        <div>
+          <h3 style="margin-top:0">OnT</h3>
+          <p>OnT (Yang et al., ISWC 2025) fine-tunes a sentence encoder so that the names of ontology concepts land in a Poincaré ball. A concept's distance from the origin encodes its depth; the hyperbolic distance between concepts encodes how related they are. A subsumption C ⊑ D is scored by</p>
+          <div class="eq">s(C, D) = −( d<sub>c</sub>(f(C), f(D)) + λ (‖f(D)‖ − ‖f(C)‖) )</div>
+          <p>so that a parent must be close to its child and nearer the origin. Existential restrictions ∃r.D are modelled by a learned rotation of f(D) for each role r, and training combines a contrastive hierarchy loss with a centripetal loss.</p>
+          <p>OnT embeds the TBox only: classes, hierarchy and axioms. A class embedding is shared by every member, so LiFePO₄ and LiCoO₂ would look the same as instances of "substance". The individual materials are what K-Ont adds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kont">
+      <div class="eyebrow">Representation</div>
+      <h2>K-Ont: the ontology and its individuals in one space</h2>
+      <p>K-Ont keeps OnT's model and objective and adds the ABox. Every material, crystal and element of the knowledge graph is verbalized as a short multi-line description (formula, chemical system, properties, space group, lattice, sites) and trained together with the ontology's axioms, typing facts and relation facts in the same Poincaré ball.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 820 260" role="img" aria-label="K-Ont training: ontology axioms, and verbalized knowledge-graph individuals as typing and relation rows, train one hyperbolic encoder">
+            <defs><marker id="m5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="loc" x="10" y="20" width="175" height="48" rx="4"/><text x="97" y="40" text-anchor="middle">Battery ontology</text><text class="s" x="97" y="57" text-anchor="middle">TBox: classes, axioms</text>
+            <rect class="loc" x="10" y="172" width="175" height="48" rx="4"/><text x="97" y="192" text-anchor="middle">Knowledge graph</text><text class="s" x="97" y="209" text-anchor="middle">ABox: materials, crystals, elements</text>
+            <rect class="imp" x="220" y="172" width="165" height="48" rx="4"/><text x="302" y="192" text-anchor="middle">Verbalizer</text><text class="s" x="302" y="209" text-anchor="middle">individual → description</text>
+            <rect class="n" x="420" y="22" width="195" height="44" rx="4"/><text x="517" y="40" text-anchor="middle">Axiom rows</text><text class="s" x="517" y="56" text-anchor="middle">C ⊑ D,  C ⊑ ∃r.D</text>
+            <rect class="n" x="420" y="136" width="195" height="44" rx="4"/><text x="517" y="154" text-anchor="middle">Typing rows</text><text class="s" x="517" y="170" text-anchor="middle">material ⊑ substance</text>
+            <rect class="n" x="420" y="196" width="195" height="44" rx="4"/><text x="517" y="214" text-anchor="middle">Relation rows</text><text class="s" x="517" y="230" text-anchor="middle">material ⊑ ∃has structure.crystal</text>
+            <rect class="key" x="650" y="96" width="160" height="80" rx="4"/><text class="b" x="730" y="122" text-anchor="middle">K-Ont encoder</text>
+            <text class="s" x="730" y="140" text-anchor="middle">MiniLM-L12, OnT start</text><text class="s" x="730" y="154" text-anchor="middle">hyperbolic + role losses</text><text class="s" x="730" y="168" text-anchor="middle">in-batch negatives</text>
+            <path class="ed" d="M185,44 L418,44" marker-end="url(#m5)"/>
+            <path class="ed" d="M185,196 L218,196" marker-end="url(#m5)"/>
+            <path class="ed" d="M385,188 L418,160" marker-end="url(#m5)"/>
+            <path class="ed" d="M385,206 L418,216" marker-end="url(#m5)"/>
+            <path class="ed" d="M615,44 C640,44 640,110 648,116" marker-end="url(#m5)"/>
+            <path class="ed" d="M615,158 L648,140" marker-end="url(#m5)"/>
+            <path class="ed" d="M615,218 C640,218 640,170 648,162" marker-end="url(#m5)"/>
+          </svg>
+        </div>
+        <figcaption>The three kinds of training rows. Axiom rows are oversampled so the ontology keeps its weight beside thousands of individuals; relation rows add an in-batch contrastive term so an individual prefers its own filler.</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>On 1,018 held-out materials</th><th class="r">K-Ont</th><th class="r">Without ontology axioms</th></tr></thead>
+        <tbody>
+          <tr><td>Material typing (hits@1)</td><td class="r">1.000</td><td class="r">0.641</td></tr>
+          <tr><td>Crystal typing (hits@1)</td><td class="r">0.997</td><td class="r">0.639</td></tr>
+          <tr><td>Battery role (majority class 0.84)</td><td class="r">1.000</td><td class="r">1.000</td></tr>
+          <tr><td>Structure family (majority class 0.47)</td><td class="r">0.988</td><td class="r">0.977</td></tr>
+          <tr><td>Hierarchy (TBox MRR)</td><td class="r">0.969</td><td class="r">0.313</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="plain">
+        <li>Without the ontology's axioms, typing falls to 64% and the hierarchy score from 0.97 to 0.31: the ontology is what gives K-Ont its type reasoning.</li>
+        <li>A retention objective over knowledge-graph descriptions, original ontology concepts and relation phrases lets one model keep OnT's GALEN axiom-prediction score (MRR 0.334–0.339 vs 0.339) while also retrieving crystal frameworks.</li>
+        <li>The method transfers to other domains: on 303 heart-disease patients, K-Ont patient embeddings beat OnT's by +2.2 AUC on average across five classifiers.</li>
+      </ul>
+    </section>
+
+    <section id="generation">
+      <div class="eyebrow">Generation</div>
+      <h2>Structure generation with K-Ont and CrystaLLM</h2>
+      <p>CrystaLLM is a GPT that writes crystals as CIF text, token by token, either from a bare formula or from a richer prompt that fixes the space group. Most new materials reuse a framework that already exists in some known material, so K-Ont is used to find that framework: for a new composition it ranks the knowledge-graph materials with the same formula pattern, and the target's elements are placed on the top framework's sites to give a template structure.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 820 200" role="img" aria-label="A composition goes to K-Ont ranking and element substitution for templates, and to CrystaLLM for samples; CHGNet relaxes all and picks the lowest energy">
+            <defs><marker id="m6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="n" x="8" y="78" width="135" height="46" rx="4"/><text x="75" y="97" text-anchor="middle">New composition</text><text class="s" x="75" y="113" text-anchor="middle">e.g. NaFePO₄</text>
+            <rect class="key" x="180" y="18" width="175" height="46" rx="4"/><text x="267" y="37" text-anchor="middle">K-Ont ranking</text><text class="s" x="267" y="53" text-anchor="middle">KG frameworks, same pattern</text>
+            <rect class="loc" x="390" y="18" width="175" height="46" rx="4"/><text x="477" y="37" text-anchor="middle">Element substitution</text><text class="s" x="477" y="53" text-anchor="middle">template structures</text>
+            <rect class="imp" x="180" y="138" width="385" height="46" rx="4"/><text x="372" y="157" text-anchor="middle">CrystaLLM samples</text><text class="s" x="372" y="173" text-anchor="middle">crystal language model, fine-tuned on the KG</text>
+            <rect class="n" x="600" y="78" width="212" height="46" rx="4"/><text x="706" y="97" text-anchor="middle">CHGNet relaxation</text><text class="s" x="706" y="113" text-anchor="middle">lowest energy → one structure</text>
+            <path class="ed" d="M143,92 L178,48" marker-end="url(#m6)"/>
+            <path class="ed" d="M143,110 L178,156" marker-end="url(#m6)"/>
+            <path class="ed" d="M355,41 L388,41" marker-end="url(#m6)"/>
+            <path class="ed" d="M565,41 L598,90" marker-end="url(#m6)"/>
+            <path class="ed" d="M565,161 L598,112" marker-end="url(#m6)"/>
+          </svg>
+        </div>
+        <figcaption>Template generation. Templates reuse proven frameworks; CrystaLLM samples cover compositions whose framework is not in the graph; a machine-learned force field commits to one answer.</figcaption>
+      </figure>
+      <h3>Reference structure recovered at the first attempt</h3>
+      <p class="small">902 held-out materials; match within pymatgen StructureMatcher tolerances 0.2 / 0.3 / 5°. Bars on a 0–100% scale.</p>
+      <div class="bars" role="list">
+        <div class="bar" role="listitem"><span class="lbl">CrystaLLM, fine-tuned</span><span class="track"><span class="fill" style="width:48.3%"></span></span><span class="v">48.3%</span></div>
+        <div class="bar" role="listitem"><span class="lbl">Composition rule</span><span class="track"><span class="fill" style="width:51.3%"></span></span><span class="v">51.3%</span></div>
+        <div class="bar" role="listitem"><span class="lbl">Hautier substitution</span><span class="track"><span class="fill" style="width:52.1%"></span></span><span class="v">52.1%</span></div>
+        <div class="bar key" role="listitem"><span class="lbl">K-Ont templates</span><span class="track"><span class="fill" style="width:60.5%"></span></span><span class="v">60.5%</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Result</th><th class="r">CrystaLLM alone</th><th class="r">With K-Ont templates</th></tr></thead>
+        <tbody>
+          <tr><td>Right within 8 attempts</td><td class="r">68.3%</td><td class="r">77.3%</td></tr>
+          <tr><td>One committed answer (CHGNet energy pick)</td><td class="r">63.7%</td><td class="r">69.3%</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Novel cathode compositions</h3>
+      <p>On 199 cathode compositions that are not in the Materials Project, three K-Ont templates were added to CrystaLLM-large's ten samples. By CHGNet energy, the templates gave a lower-energy structure for 34 compositions and a higher one for none. For those 34, an independent energy-above-hull calculation compared the K-Ont template with the CrystaLLM-large structure of the same composition:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Energy above hull, 34 compositions</th><th class="r">CrystaLLM-large</th><th class="r">K-Ont template</th></tr></thead>
+        <tbody>
+          <tr><td>Median</td><td class="r">0.087 eV/atom</td><td class="r">0.025 eV/atom</td></tr>
+          <tr><td>Within 50 meV/atom of the hull</td><td class="r">13</td><td class="r">23</td></tr>
+          <tr><td>Within 100 meV/atom of the hull</td><td class="r">19</td><td class="r">27</td></tr>
+          <tr><td>More stable of the two (1 tie within 1 meV/atom)</td><td class="r">1</td><td class="r">32</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Closest to the hull (eV/atom)</th><th class="r">CrystaLLM-large</th><th class="r">K-Ont template</th></tr></thead>
+        <tbody>
+          <tr><td>Rb<sub>2</sub>NaFe<sub>3</sub>F<sub>12</sub></td><td class="r">0.088</td><td class="r">−0.009</td></tr>
+          <tr><td>Li<sub>2</sub>MoOF<sub>5</sub></td><td class="r">−0.007</td><td class="r">−0.007</td></tr>
+          <tr><td>Rb<sub>2</sub>LiV<sub>3</sub>F<sub>12</sub></td><td class="r">0.010</td><td class="r">−0.006</td></tr>
+          <tr><td>LiTiVP<sub>3</sub>O<sub>12</sub></td><td class="r">0.117</td><td class="r">0.004</td></tr>
+          <tr><td>NaLaScMoO<sub>6</sub></td><td class="r">0.017</td><td class="r">0.005</td></tr>
+          <tr><td>KLiV<sub>2</sub>Si<sub>4</sub>O<sub>12</sub></td><td class="r">0.121</td><td class="r">0.005</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">The one composition where CrystaLLM-large is lower is LiTiOF<sub>3</sub> (0.009 vs 0.012 eV/atom). LiCo<sub>2</sub>BiO<sub>4</sub> is 4.0 (template) and 4.5 eV/atom (CrystaLLM-large), not a plausible structure for either method.</p>
+      <h3>Knowledge inside the generator</h3>
+      <p>K-Ont knowledge can also be given to CrystaLLM directly: as a soft prompt, where the embedding of a retrieved analogue becomes prefix tokens and gated per-layer adapters, or as a hard prompt, where the template's space group and cell open the CIF. The soft prompt steers which framework is generated (21 points between a retrieved and a random analogue). Because the model still writes every coordinate itself, the knowledge adds most when it enters as a template.</p>
+    </section>
+
+    <section id="mattergen">
+      <div class="eyebrow">Generation</div>
+      <h2>Oxidation-state aware MatterGen</h2>
+      <p>The redox couple sets a cathode's voltage, and each cation's oxidation state decides its coordination, ionic radius and Jahn–Teller activity. A single composition can admit several charge-neutral oxidation-state configurations, but existing generators never condition the structure on them. This pipeline enumerates every feasible configuration and generates structures for each composition–oxidation-state pair.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 820 200" role="img" aria-label="Eight-stage pipeline from MatterGen generation to electrochemical analysis">
+            <defs><marker id="m7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="imp" x="8" y="18" width="182" height="52" rx="4"/><text x="99" y="39" text-anchor="middle">MatterGen</text><text class="s" x="99" y="56" text-anchor="middle">chemical-system conditioned</text>
+            <rect class="n" x="215" y="18" width="182" height="52" rx="4"/><text x="306" y="39" text-anchor="middle">Chemical validation</text><text class="s" x="306" y="56" text-anchor="middle">Li, O, a transition metal; neutral</text>
+            <rect class="n" x="422" y="18" width="182" height="52" rx="4"/><text x="513" y="39" text-anchor="middle">Oxidation-state enumeration</text><text class="s" x="513" y="56" text-anchor="middle">all integer configurations</text>
+            <rect class="key" x="629" y="18" width="182" height="52" rx="4"/><text x="720" y="39" text-anchor="middle">OS-conditioned MatterGen</text><text class="s" x="720" y="56" text-anchor="middle">adapter fine-tuned, 20 per pair</text>
+            <rect class="n" x="629" y="128" width="182" height="52" rx="4"/><text x="720" y="149" text-anchor="middle">MatterSim relaxation</text><text class="s" x="720" y="166" text-anchor="middle">E_hull ≤ 0.1 eV/atom</text>
+            <rect class="n" x="422" y="128" width="182" height="52" rx="4"/><text x="513" y="149" text-anchor="middle">S.U.N. screening</text><text class="s" x="513" y="166" text-anchor="middle">stable, unique, novel</text>
+            <rect class="n" x="215" y="128" width="182" height="52" rx="4"/><text x="306" y="149" text-anchor="middle">DFT validation</text><text class="s" x="306" y="166" text-anchor="middle">Quantum ESPRESSO, E_hull ≤ 0.03</text>
+            <rect class="n" x="8" y="128" width="182" height="52" rx="4"/><text x="99" y="149" text-anchor="middle">Electrochemistry</text><text class="s" x="99" y="166" text-anchor="middle">voltage, capacity</text>
+            <path class="ed" d="M190,44 L213,44" marker-end="url(#m7)"/><path class="ed" d="M397,44 L420,44" marker-end="url(#m7)"/><path class="ed" d="M604,44 L627,44" marker-end="url(#m7)"/>
+            <path class="ed" d="M720,70 L720,126" marker-end="url(#m7)"/>
+            <path class="ed" d="M629,154 L606,154" marker-end="url(#m7)"/><path class="ed" d="M422,154 L399,154" marker-end="url(#m7)"/><path class="ed" d="M215,154 L192,154" marker-end="url(#m7)"/>
+          </svg>
+        </div>
+        <figcaption>The oxidation-state aware discovery pipeline: generation, chemistry filtering, enumeration, conditioned generation, and hierarchical screening.</figcaption>
+      </figure>
+
+      <h3>Oxidation-state conditioning</h3>
+      <p>The oxidation-state configuration of a crystal is a multi-hot vector over states such as Li⁺, Mn³⁺, Mn⁴⁺, Ni²⁺ and O²⁻. It is embedded and injected into every message-passing layer of MatterGen's frozen GemNet-T network through an adapter with a zero-initialized mix-in, so training starts from the exact pretrained model and only the adapters learn.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 820 130" role="img" aria-label="Oxidation-state vector to embedding to adapter MLP to zero-initialized mix-in, added to the frozen GemNet-T layer">
+            <defs><marker id="m8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="n" x="8" y="38" width="140" height="52" rx="4"/><text x="78" y="59" text-anchor="middle">Oxidation states</text><text class="s" x="78" y="76" text-anchor="middle">multi-hot vector o</text>
+            <rect class="n" x="172" y="38" width="130" height="52" rx="4"/><text x="237" y="59" text-anchor="middle">Embedding</text><text class="s" x="237" y="76" text-anchor="middle">g = E o</text>
+            <rect class="key" x="326" y="38" width="130" height="52" rx="4"/><text x="391" y="59" text-anchor="middle">Adapter MLP</text><text class="s" x="391" y="76" text-anchor="middle">trainable</text>
+            <rect class="key" x="480" y="38" width="140" height="52" rx="4"/><text x="550" y="59" text-anchor="middle">Mix-in layer</text><text class="s" x="550" y="76" text-anchor="middle">zero-initialized</text>
+            <rect class="imp" x="644" y="30" width="168" height="68" rx="4"/><text x="728" y="56" text-anchor="middle">GemNet-T layer</text><text class="s" x="728" y="73" text-anchor="middle">frozen backbone</text><text class="s" x="728" y="87" text-anchor="middle">H′ = H + mix-in(adapter(g))</text>
+            <path class="ed" d="M148,64 L170,64" marker-end="url(#m8)"/><path class="ed" d="M302,64 L324,64" marker-end="url(#m8)"/>
+            <path class="ed" d="M456,64 L478,64" marker-end="url(#m8)"/><path class="ed" d="M620,64 L642,64" marker-end="url(#m8)"/>
+          </svg>
+        </div>
+      </figure>
+
+      <h3>Screening funnel, Li–Cr–Ni–Mn–V–P–Ti–O</h3>
+      <p class="small">Bar length on a logarithmic scale (10 to 10,000 structures).</p>
+      <div class="bars" role="list">
+        <div class="bar" role="listitem"><span class="lbl">Initial generation</span><span class="track"><span class="fill" style="width:69.3%"></span></span><span class="v">1,200</span></div>
+        <div class="bar" role="listitem"><span class="lbl">Chemical validation</span><span class="track"><span class="fill" style="width:39.4%"></span></span><span class="v">152</span></div>
+        <div class="bar" role="listitem"><span class="lbl">Composition–OS pairs</span><span class="track"><span class="fill" style="width:43.8%"></span></span><span class="v">206</span></div>
+        <div class="bar" role="listitem"><span class="lbl">OS-conditioned (×20)</span><span class="track"><span class="fill" style="width:87.2%"></span></span><span class="v">4,120</span></div>
+        <div class="bar" role="listitem"><span class="lbl">OS-consistent</span><span class="track"><span class="fill" style="width:79.7%"></span></span><span class="v">2,467</span></div>
+        <div class="bar" role="listitem"><span class="lbl">MatterSim, E<sub>hull</sub> ≤ 0.1</span><span class="track"><span class="fill" style="width:66.2%"></span></span><span class="v">970</span></div>
+        <div class="bar" role="listitem"><span class="lbl">Stable, unique, novel</span><span class="track"><span class="fill" style="width:33.9%"></span></span><span class="v">104</span></div>
+        <div class="bar key" role="listitem"><span class="lbl">DFT, E<sub>hull</sub> ≤ 0.03</span><span class="track"><span class="fill" style="width:15.4%"></span></span><span class="v">29</span></div>
+      </div>
+      <ul class="plain">
+        <li>60% of conditioned structures reproduce the requested oxidation states. P, Ti, V and Cr are matched reliably; Mn and Ni, which take several valences in similar environments, are harder.</li>
+        <li>DFT energies are placed on the Materials Project reference by relaxing the elemental ground states with the same settings and shifting each compound's energy accordingly.</li>
+        <li>The 29 DFT-stable candidates span average voltages of 2.40–4.06 V and theoretical capacities of 84–532 mAh g⁻¹. Several Li–Mn–Ni–O candidates combine more than 3.5 V with useful capacity, among them Li<sub>3</sub>Mn<sub>2</sub>NiO<sub>6</sub>.</li>
+      </ul>
+    </section>
+
+    <section id="architecture">
+      <div class="eyebrow">Integration</div>
+      <h2>System architecture</h2>
+      <p>Structures from K-Ont and CrystaLLM enter the same MatterSim, stable–unique–novel and DFT stages as the MatterGen structures, and validated structures from the K-Ont track serve as additional fine-tuning data for the oxidation-state conditioned MatterGen.</p>
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 820 250" role="img" aria-label="battGPT feeds K-Ont, which with CrystaLLM produces structures; these and the MatterGen structures enter shared screening and then synthesis; validated structures feed MatterGen fine-tuning">
+            <defs><marker id="m9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker>
+            <marker id="m9a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah a" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <rect class="loc" x="8" y="22" width="150" height="52" rx="4"/><text x="83" y="43" text-anchor="middle">battGPT</text><text class="s" x="83" y="60" text-anchor="middle">ontology + KG</text>
+            <rect class="key" x="195" y="22" width="150" height="52" rx="4"/><text x="270" y="43" text-anchor="middle">K-Ont</text><text class="s" x="270" y="60" text-anchor="middle">hyperbolic encoder</text>
+            <rect class="n" x="382" y="22" width="200" height="52" rx="4"/><text x="482" y="43" text-anchor="middle">Templates + CrystaLLM</text><text class="s" x="482" y="60" text-anchor="middle">knowledge-guided structures</text>
+            <rect class="n" x="382" y="168" width="200" height="52" rx="4"/><text x="482" y="189" text-anchor="middle">Oxidation-state aware</text><text class="s" x="482" y="206" text-anchor="middle">MatterGen</text>
+            <rect class="imp" x="620" y="96" width="192" height="52" rx="4"/><text x="716" y="117" text-anchor="middle">Shared screening</text><text class="s" x="716" y="134" text-anchor="middle">MatterSim → S.U.N. → DFT</text>
+            <rect class="key" x="650" y="190" width="132" height="44" rx="4"/><text x="716" y="217" text-anchor="middle">Synthesis + XRD</text>
+            <path class="ed" d="M158,48 L193,48" marker-end="url(#m9)"/>
+            <path class="ed" d="M345,48 L380,48" marker-end="url(#m9)"/>
+            <path class="ed" d="M582,48 C605,48 610,108 618,112" marker-end="url(#m9)"/>
+            <path class="ed" d="M582,194 C605,194 610,136 618,132" marker-end="url(#m9)"/>
+            <path class="ed" d="M716,148 L716,188" marker-end="url(#m9)"/>
+            <path class="ed d a" d="M482,74 L482,166" marker-end="url(#m9a)"/>
+            <text class="e" x="492" y="124">validated structures</text><text class="e" x="492" y="138">as fine-tuning data</text>
+            <rect class="n" x="195" y="168" width="150" height="52" rx="4"/><text x="270" y="189" text-anchor="middle">Chemical system</text><text class="s" x="270" y="206" text-anchor="middle">target elements</text>
+            <path class="ed" d="M345,194 L380,194" marker-end="url(#m9)"/>
+          </svg>
+        </div>
+        <figcaption>End-to-end architecture. Every candidate passes the same screening before synthesis.</figcaption>
+      </figure>
+    </section>
+
+    <section id="repos">
+      <div class="eyebrow">Code</div>
+      <h2>Repositories &amp; team</h2>
+      <div class="repo">
+        <a href="https://github.com/Battery-Cathode-Discovery/battGPT"><span class="n">battGPT</span><div class="d">The battGPT ontology (EMMO/BattINFO extension) and the Materials Project knowledge-graph population pipeline.</div></a>
+        <a href="https://github.com/Battery-Cathode-Discovery/K-Ont"><span class="n">K-Ont</span><div class="d">The K-Ont encoder, template generation, CrystaLLM experiments and evaluations.</div></a>
+        <a href="https://github.com/Battery-Cathode-Discovery"><span class="n">Battery-Cathode-Discovery</span><div class="d">The project organization on GitHub.</div></a>
+      </div>
+      <div class="cols" style="margin-top:28px">
+        <div>
+          <h3>Team</h3>
+          <p>Akshay KS · CB.SC.U4CSE23104<br>R.D. Tarun · CB.SC.U4CSE23138<br>S Ajeth · CB.SC.U4CSE23142<br>Sarvesha NK · CB.SC.U4CSE23145<br>Shantharam P · CB.SC.U4CSE23146</p>
+        </div>
+        <div>
+          <h3>Manuscripts</h3>
+          <p>K-Ont: Hyperbolic Embeddings of Ontologies and Their Knowledge-Graph Individuals, with Application to Ontology-Guided Crystal Structure Generation.</p>
+          <p>Oxidation-State Aware AI-Accelerated Novel Cathode Material Discovery.</p>
+        </div>
+      </div>
+      <h3>Key references</h3>
+      <ul class="plain small">
+        <li>H. Yang et al., "Language Models as Ontology Encoders," The Semantic Web – ISWC 2025, LNCS 16140, pp. 443–461.</li>
+        <li>L. M. Antunes, K. T. Butler, R. Grau-Crespo, "Crystal Structure Generation with Autoregressive Large Language Modeling," Nature Communications 15, 10570, 2024.</li>
+        <li>C. Zeni et al., "A Generative Model for Inorganic Materials Design," Nature 639, 624–632, 2025.</li>
+        <li>S. Clark et al., "Toward a Unified Description of Battery Data," Advanced Energy Materials 12(17), 2102702, 2022.</li>
+        <li>B. Deng et al., "CHGNet as a Pretrained Universal Neural Network Potential for Charge-Informed Atomistic Modelling," Nature Machine Intelligence 5, 1031–1041, 2023.</li>
+        <li>A. Jain et al., "Commentary: The Materials Project," APL Materials 1, 011002, 2013.</li>
+      </ul>
+    </section>
+
+    <footer>Dept. of Computer Science and Engineering and Dept. of Physics, Amrita Vishwa Vidyapeetham, Coimbatore.</footer>
+  </main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  var dark = function () { return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  try { var t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  if (!root.dataset.theme) root.dataset.theme = 'light';  // light by default; the switch (remembered) chooses dark
+  var sync = function () { var d = dark(); btn.dataset.mode = d ? 'dark' : 'light'; btn.setAttribute('aria-checked', d); };
+  sync();
+  btn.addEventListener('click', function () {
+    var next = dark() ? 'light' : 'dark';
+    root.dataset.theme = next; sync();
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

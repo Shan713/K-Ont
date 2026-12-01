@@ -1,0 +1,11 @@
+<section id="b2-bumps">
+<p class="eyebrow">Box2EL · bumps</p>
+<h2>Bumps: learned arrows lent to partners</h2>
+<div class="grid3">
+<div class="card blue"><h3>What it is</h3><p>One more vector of n numbers per class or individual, in the same space as the points. Idea from BoxE (Abboud et al., NeurIPS 2020).</p></div>
+<div class="card orange"><h3>“Bump space”</h3><p>Not a separate space. What gets tested is the bumped position: a point moved by its partner’s arrow, e_a + Bump(b).</p></div>
+<div class="card green"><h3>How it is calculated</h3><p>Not from any feature. It starts random and is learned by gradient descent, with a small penalty on its length.</p></div>
+</div>
+<div class="fig"><img src="/_blob/5e8a08839bb0b4ac83ab35cc3a8011c3" alt="Four bump arrows: Bump(cr-1) = (0.5, 1.5), Bump(cr-2) = (0.5, 0.5), Bump(mp-1) = (0.5, 1.5), Bump(mp-2) = (0.5, -0.5)." style="width:1200px; height:312px;"></div>
+<aside>Box2EL adds a regulariser that sums the length of every bump over classes and individuals so the arrows do not grow without limit. Each role axiom involving b sends a gradient into Bump(b).</aside>
+</section>
